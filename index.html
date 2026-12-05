@@ -27,7 +27,8 @@ button,select{font:inherit}button{cursor:pointer}.primary,.secondary,.danger{bor
 .horizon{position:absolute;left:0;right:0;top:47%;height:3px;background:#9aa1a9;opacity:.55}
 .road{position:absolute;left:50%;top:46%;width:100%;height:100%;transform:translateX(-50%);background:linear-gradient(90deg,#33373c 0%,#26282c 26%,#131415 44%,#0e0e0f 50%,#131415 56%,#26282c 74%,#33373c 100%);clip-path:polygon(42% 0,58% 0,100% 100%,0 100%)}
 .lane{position:absolute;top:50%;bottom:-10%;left:50%;width:3px;background:repeating-linear-gradient(to bottom,#d5d8d9 0 20px,transparent 20px 42px);transform:perspective(120px) rotateX(25deg);opacity:.8}
-.trackcar{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);width:112px;transition:bottom .08s linear;filter:drop-shadow(0 8px 8px #000a)}.trackcar svg{display:block;width:100%;height:auto}
+.trackcar{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);width:136px;transition:bottom .08s linear;filter:drop-shadow(0 8px 8px #000a)}
+.trackcar img{display:block;width:100%;height:auto}.trackcar svg{display:block;width:100%;height:auto}
 
 
 .lights{position:absolute;top:10px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;gap:5px;background:linear-gradient(180deg,#17181a,#0c0d0f);border:2px solid #565d66;border-radius:10px;padding:7px 6px;box-shadow:0 4px 10px #000a;z-index:3}.light{width:17px;height:17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#6a7178,#33373c 70%);border:1px solid #787f88;transition:box-shadow .12s linear,background .12s linear}.light.on{background:radial-gradient(circle at 35% 30%,#ffe9a8,#ffb700 65%,#c77f00);box-shadow:0 0 16px #ffb700,0 0 4px #ffb700}
@@ -76,22 +77,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 <div><label class="small">距離</label><select id="distance"><option value="402">1/4 MILE · 402m</option><option value="804">1/2 MILE · 804m</option></select></div>
 <div><label class="small">操作方式</label><select id="transmission"><option value="manual">MANUAL · MT</option><option value="auto">AUTOMATIC · AT</option></select></div>
 </div>
-<div class="track" style="margin-top:12px"><div class="horizon"></div><div class="road"></div><div class="lane"></div><div class="lights"><i class="light" id="l1"></i><i class="light" id="l2"></i><i class="light" id="l3"></i></div><div class="starter-box"><img class="starter" id="starterImg" src="friday-starter.webp" alt="スターター：フライデー"><br><span class="starter-plate">STARTER · FRIDAY</span></div><div class="trackcar" id="trackCar"><svg viewBox="0 0 200 130" role="img" aria-label="car rear">
-<ellipse cx="100" cy="120" rx="86" ry="7" fill="#000" opacity=".35"/>
-<rect x="22" y="24" width="156" height="8" rx="3" fill="#14161a"/>
-<rect x="52" y="32" width="6" height="11" fill="#14161a"/>
-<rect x="142" y="32" width="6" height="11" fill="#14161a"/>
-<rect x="12" y="76" width="30" height="42" rx="9" fill="#0a0b0d"/>
-<rect x="158" y="76" width="30" height="42" rx="9" fill="#0a0b0d"/>
-<path d="M28 108 L34 62 C36 46 52 36 76 33 L124 33 C148 36 164 46 166 62 L172 108 C172 114 166 118 158 118 L42 118 C34 118 28 114 28 108 Z" fill="var(--car,#e8a33d)"/>
-<rect x="58" y="44" width="84" height="20" rx="6" fill="#1d2733"/>
-<rect x="40" y="72" width="120" height="9" rx="4" fill="#e63946"/>
-<rect x="40" y="72" width="120" height="9" rx="4" fill="#fff" opacity=".12"/>
-<rect x="84" y="87" width="32" height="12" rx="2" fill="#f2f0eb" opacity=".9"/>
-<rect x="44" y="102" width="112" height="9" rx="3" fill="#14161a"/>
-<circle cx="64" cy="113" r="5" fill="#565d66" stroke="#0c0d0f" stroke-width="2"/>
-<circle cx="136" cy="113" r="5" fill="#565d66" stroke="#0c0d0f" stroke-width="2"/>
-</svg></div></div>
+<div class="track" style="margin-top:12px"><div class="horizon"></div><div class="road"></div><div class="lane"></div><div class="lights"><i class="light" id="l1"></i><i class="light" id="l2"></i><i class="light" id="l3"></i></div><div class="starter-box"><img class="starter" id="starterImg" src="friday-starter.webp" alt="スターター：フライデー"><br><span class="starter-plate">STARTER · FRIDAY</span></div><div class="trackcar" id="trackCar"><img id="trackCarImg" src="car-raven-rear.webp" alt="car rear"></div></div>
 <div class="racehud"><div class="stat"><span class="small">SPEED</span><b><span id="speed">0</span> km/h</b></div><div class="stat"><span class="small">GEAR</span><b id="gearNow">N</b></div><div class="stat"><span class="small">DISTANCE</span><b><span id="distanceNow">0</span> m</b></div></div>
 <div class="small">ENGINE RPM · <span id="rpmText">0</span></div><div class="rpmbar"><div class="rpmfill" id="rpmFill"></div></div>
 <div class="shift-zone"><div><div class="small">BEST SHIFT ZONE</div><b id="shiftHint">スタート準備</b></div><button class="primary shift" id="raceButton">RACE START</button></div>
@@ -187,10 +173,10 @@ function renderScenario(){
   }
 }
 function render(){
- $('money').textContent=fmt(money);$('carName').textContent=car().name;$('carDesc').textContent=car().desc;$('garageCar').style.setProperty('--car',car().color);$('garageCarImg').src='car-'+car().id+'.webp';$('trackCar').style.setProperty('--car',car().color);
+ $('money').textContent=fmt(money);$('carName').textContent=car().name;$('carDesc').textContent=car().desc;$('garageCar').style.setProperty('--car',car().color);$('garageCarImg').src='car-'+car().id+'.webp';$('trackCarImg').src='car-'+car().id+'-rear.webp';$('trackCar').style.setProperty('--car',car().color);
  $('powerStat').textContent=power()+' hp';$('weightStat').textContent=car().weight+' kg';$('zeroStat').textContent=(Math.max(2.4,car().zero-(power()-car().power)*.006)).toFixed(1)+' s';
  $('upgradeStat').textContent=parts.reduce((s,p)=>s+level(p.id),0)+' / 25';
- $('carList').innerHTML=cars.map(c=>`<div class="carrow ${c.id===selected?'selected':''}"><div><b>${c.name}</b><div class="small">${c.power} hp · ${c.weight} kg</div></div><button class="${owned.has(c.id)?'secondary':'primary'}" data-car="${c.id}">${owned.has(c.id)?(c.id===selected?'SELECTED':'SELECT'):'¢ '+fmt(c.price)}</button></div>`).join('');
+ $('carList').innerHTML=cars.map(c=>`<div class="carrow ${c.id===selected?'selected':''}"><div><b>${c.name}</b><div class="small">${c.power} hp · ${c.weight} kg</div></div><img src="car-${c.id}.webp" alt="" style="width:88px;height:auto;border-radius:8px;flex:none"><button class="${owned.has(c.id)?'secondary':'primary'}" data-car="${c.id}">${owned.has(c.id)?(c.id===selected?'SELECTED':'SELECT'):'¢ '+fmt(c.price)}</button></div>`).join('');
  $('upgradeList').innerHTML=parts.map(p=>{let lv=level(p.id),cost=p.base*(lv+1);return `<div class="carrow"><div><b>${p.name}</b><div class="small">LEVEL ${lv}/5 · ${p.power?`+${p.power} hp / level`:'handling & drivetrain'}</div></div><button class="primary" data-up="${p.id}" ${lv>=5?'disabled':''}>¢ ${fmt(cost)}</button></div>`}).join('');
  $('gear').value=gearRatio;$('gearValue').textContent=gearRatio.toFixed(2);$('grip').value=grip;$('gripValue').textContent=['','低','標準','高'][grip];
 }
