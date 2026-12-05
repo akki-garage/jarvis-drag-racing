@@ -170,7 +170,7 @@ function renderScenario(){
       ?'進行状況：Stage 01 挑戦可能'
       :'進行状況：Stage 00';
   if(scenario_state.best_time!==null){
-    $('scenarioStatus').textContent+=' · BEST '+scenario_state.best_time.toFixed(2)+' SEC';
+    $('scenarioStatus').textContent+=' · BEST '+scenario_state.best_time.toFixed(3)+' SEC';
   }
 }
 function render(){
@@ -206,7 +206,7 @@ $('resetRace').onclick=resetRace;
 function startRace(isScenario=false){
   resetRace();
   scenario_race_active=!!isScenario;
-  let dist=+$('distance').value,mode=$('transmission').value;
+  let dist=isScenario?402:+$('distance').value,mode=$('transmission').value;
   race={state:'count',count:0,dist,mode,meters:0,speed:0,rpm:0,gear:1,elapsed:0,nitro:false,done:false,shiftPenalty:0};$('pgoal').textContent=dist+'m';
   $('raceButton').disabled=false;
   $('raceButton').textContent=mode==='manual'?'SHIFT / LAUNCH':'LAUNCH';
@@ -236,13 +236,13 @@ function finish(){
   $('money').textContent=fmt(money);
   $('result').classList.remove('hidden');
   $('result').innerHTML=
-    `${time.toFixed(2)} SEC<br>
+    `${time.toFixed(3)} SEC<br>
     <span class="small">BASE ¢ ${fmt(baseReward)} · TIME BONUS +¢ ${fmt(timeBonus)}<br>
     FINISH · REWARD ¢ ${fmt(reward)}</span>`;
   if(scenario_race_active){
-    const cleared=time<=SCENARIO_TARGET_TIME;
-    if(scenario_state.best_time===null||time<scenario_state.best_time){
-      scenario_state.best_time=time;
+    const judged=parseFloat(time.toFixed(3));const cleared=judged<=SCENARIO_TARGET_TIME;
+    if(scenario_state.best_time===null||judged<scenario_state.best_time){
+      scenario_state.best_time=judged;
     }
     if(cleared){
       scenario_state.stage_01_cleared=true;
