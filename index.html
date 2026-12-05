@@ -261,6 +261,7 @@ function loop(now){if(!race||race.state==='done')return;let dt=Math.min(.05,(now
 $('raceButton').addEventListener('click',()=>{if(race&&race.state==='run'&&race.mode==='manual'&&race.gear===1&&race.elapsed<.15){race.rpm=6200}});
 loadGame();
 loadScenario();
+$('transmission').value='manual';
 render();
 renderScenario();
 switchTab('garage');
