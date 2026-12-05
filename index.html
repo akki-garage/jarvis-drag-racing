@@ -44,7 +44,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 <header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
 <main>
 <nav class="tabs">
-<button class="tab active" data-tab="garage">GARAGE</button><button class="tab" data-tab="tuning">TUNING</button><button class="tab" data-tab="race">RACE</button>
+<button class="tab active" data-tab="garage">GARAGE</button><button class="tab" data-tab="tuning">TUNING</button><button class="tab" data-tab="race">RACE</button><button class="tab" data-tab="scenario">SCENARIO</button>
 </nav>
 <section id="garage" class="view">
 <div class="panel">
@@ -73,6 +73,33 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 <div id="result" class="result hidden"></div>
 </div>
 </section>
+<section id="scenario" class="view hidden">
+  <div class="panel">
+    <h2>SCENARIO MODE</h2>
+    <p class="muted">専用レーシング施設を舞台にしたオリジナルストーリー。</p>
+    <div id="scenarioStage00">
+      <h3>STAGE 00 — ガレージへの招待</h3>
+      <p>閉鎖されたレーシング施設で開かれる、招待制のタイムアタックイベント。あなたの走りを見たいという人物から、最初の招待が届いた。</p>
+      <p>まずは愛車の状態を確認し、実力テストに挑もう。</p>
+      <button class="primary wide" id="scenarioContinue">招待を受ける</button>
+    </div>
+    <div id="scenarioStage01" class="hidden">
+      <h3>STAGE 01 — 実力テスト</h3>
+      <p>指定された距離は402m。既存のレース機能を使い、目標タイムを突破しよう。</p>
+      <div class="stat">
+        <span class="small">TARGET TIME</span>
+        <b>10.50 SEC</b>
+      </div>
+      <p class="small">MT・ATのどちらでも挑戦できます。ニトロの使用も可能です。</p>
+      <button class="primary wide" id="scenarioStart">実力テストを開始</button>
+    </div>
+    <div id="scenarioComplete" class="hidden">
+      <h3>STAGE 01 — CLEAR</h3>
+      <p>実力テストを突破した。次の招待が届くまで、ガレージでマシンを整えておこう。</p>
+    </div>
+    <p class="small" id="scenarioStatus">進行状況：Stage 00</p>
+  </div>
+</section>
 </main>
 <footer>JARVIS DRAG RACING · Original fan-inspired prototype, not affiliated with CSR Racing.</footer>
 <script>
@@ -85,6 +112,16 @@ const cars=[
 ];
 const parts=[{id:'engine',name:'ENGINE',base:700,power:38},{id:'turbo',name:'TURBO',base:850,power:52},{id:'intake',name:'INTAKE',base:420,power:18},{id:'trans',name:'TRANSMISSION',base:600,power:0},{id:'tires',name:'TIRES',base:550,power:0}];
 let money=5000,selected='raven',owned=new Set(['raven']),levels={},gearRatio=3.5,grip=2,race=null,raf=0,last=0;
+let scenario_race_active=false;
+const SCENARIO_SAVE_KEY='jdr-scenario-v1';
+const SCENARIO_TARGET_TIME=10.50;
+let scenario_state={
+  version:1,
+  current_stage_id:'stage_00',
+  stage_01_unlocked:false,
+  stage_01_cleared:false,
+  best_time:null
+};
 const $=id=>document.getElementById(id);
 function car(){return cars.find(c=>c.id===selected)}
 function level(id){return levels[selected+'_'+id]||0}
@@ -92,6 +129,36 @@ function power(){return car().power+parts.reduce((s,p)=>s+level(p.id)*p.power,0)
 function fmt(n){return Math.round(n).toLocaleString('en-US')}
 function saveGame(){localStorage.setItem('jdr-save',JSON.stringify({money,selected,owned:[...owned],levels,gearRatio,grip}));}
 function loadGame(){try{const d=JSON.parse(localStorage.getItem('jdr-save')||'null');if(d){money=Number(d.money)||5000;selected=cars.some(c=>c.id===d.selected&&d.owned?.includes(c.id))?d.selected:'raven';owned=new Set(d.owned||['raven']);levels=d.levels||{};gearRatio=Number(d.gearRatio)||3.5;grip=Number(d.grip)||2;}}catch(e){}}
+function saveScenario(){
+  localStorage.setItem(SCENARIO_SAVE_KEY,JSON.stringify(scenario_state));
+}
+function loadScenario(){
+  try{
+    const d=JSON.parse(localStorage.getItem(SCENARIO_SAVE_KEY)||'null');
+    if(d&&d.version===1){
+      scenario_state={
+        version:1,
+        current_stage_id:d.current_stage_id||'stage_00',
+        stage_01_unlocked:!!d.stage_01_unlocked,
+        stage_01_cleared:!!d.stage_01_cleared,
+        best_time:Number.isFinite(d.best_time)?d.best_time:null
+      };
+    }
+  }catch(e){}
+}
+function renderScenario(){
+  $('scenarioStage00').classList.toggle('hidden',scenario_state.stage_01_unlocked);
+  $('scenarioStage01').classList.toggle('hidden',!scenario_state.stage_01_unlocked||scenario_state.stage_01_cleared);
+  $('scenarioComplete').classList.toggle('hidden',!scenario_state.stage_01_cleared);
+  $('scenarioStatus').textContent=scenario_state.stage_01_cleared
+    ?'進行状況：Stage 01 CLEAR'
+    :scenario_state.stage_01_unlocked
+      ?'進行状況：Stage 01 挑戦可能'
+      :'進行状況：Stage 00';
+  if(scenario_state.best_time!==null){
+    $('scenarioStatus').textContent+=' · BEST '+scenario_state.best_time.toFixed(2)+' SEC';
+  }
+}
 function render(){
  $('money').textContent=fmt(money);$('carName').textContent=car().name;$('carDesc').textContent=car().desc;$('garageCar').style.setProperty('--car',car().color);
  $('powerStat').textContent=power()+' hp';$('weightStat').textContent=car().weight+' kg';$('zeroStat').textContent=(Math.max(2.4,car().zero-(power()-car().power)*.006)).toFixed(1)+' s';
@@ -102,6 +169,19 @@ function render(){
 }
 function switchTab(t){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==t));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
+$('scenarioContinue').onclick=()=>{
+  scenario_state.stage_01_unlocked=true;
+  scenario_state.current_stage_id='stage_01';
+  saveScenario();
+  renderScenario();
+};
+$('scenarioStart').onclick=()=>{
+  if(!scenario_state.stage_01_unlocked||scenario_state.stage_01_cleared)return;
+  $('distance').value='402';
+  scenario_race_active=true;
+  switchTab('race');
+  startRace(true);
+};
 $('carList').onclick=e=>{let b=e.target.closest('[data-car]');if(!b)return;let c=cars.find(x=>x.id===b.dataset.car);if(!owned.has(c.id)){if(money<c.price)return alert('資金が足りません');money-=c.price;owned.add(c.id)}selected=c.id;saveGame();render()};
 $('upgradeList').onclick=e=>{let b=e.target.closest('[data-up]');if(!b)return;let p=parts.find(x=>x.id===b.dataset.up),lv=level(p.id),cost=p.base*(lv+1);if(lv>=5||money<cost)return alert('資金またはレベルが不足しています');money-=cost;levels[selected+'_'+p.id]=lv+1;saveGame();render()};
 $('gear').oninput=e=>{$('gearValue').textContent=(+e.target.value).toFixed(2)};
@@ -109,11 +189,64 @@ $('grip').oninput=e=>{$('gripValue').textContent=['','低','標準','高'][+e.ta
 $('saveSetup').onclick=()=>{gearRatio=+$('gear').value;grip=+$('grip').value;saveGame();alert('セッティングを保存しました')};
 function resetRace(){if(raf)cancelAnimationFrame(raf);race=null;last=0;$('speed').textContent='0';$('gearNow').textContent='N';$('distanceNow').textContent='0';$('rpmText').textContent='0';$('rpmFill').style.width='0%';$('trackCar').style.bottom='28px';$('raceButton').disabled=false;$('raceButton').textContent='RACE START';$('nitro').disabled=true;$('result').classList.add('hidden');$('raceMessage').textContent='レースを開始するとカウントダウンが始まります。MTはシフトボタンで変速します。';$('shiftHint').textContent='スタート準備';['l1','l2','l3'].forEach(x=>$(x).classList.remove('on'))}
 $('resetRace').onclick=resetRace;
-function startRace(){resetRace();let dist=+$('distance').value,mode=$('transmission').value;race={state:'count',count:0,dist,mode,meters:0,speed:0,rpm:0,gear:1,elapsed:0,nitro:false,done:false,shiftPenalty:0};$('raceButton').disabled=false;$('raceButton').textContent=mode==='manual'?'SHIFT / LAUNCH':'LAUNCH';$('raceMessage').textContent='準備…';$('nitro').disabled=false;last=performance.now();raf=requestAnimationFrame(loop)}
+function startRace(isScenario=false){
+  resetRace();
+  scenario_race_active=!!isScenario;
+  let dist=+$('distance').value,mode=$('transmission').value;
+  race={state:'count',count:0,dist,mode,meters:0,speed:0,rpm:0,gear:1,elapsed:0,nitro:false,done:false,shiftPenalty:0};
+  $('raceButton').disabled=false;
+  $('raceButton').textContent=mode==='manual'?'SHIFT / LAUNCH':'LAUNCH';
+  $('raceMessage').textContent=isScenario?'STAGE 01 · 実力テスト':'準備…';
+  $('nitro').disabled=false;
+  last=performance.now();
+  raf=requestAnimationFrame(loop);
+}
 $('raceButton').onclick=()=>{if(!race||race.state==='done'){startRace();return}if(race.state==='run'&&race.mode==='manual')shift()};
 $('nitro').onclick=()=>{if(race&&race.state==='run'&&!race.nitro){race.nitro=true;race.nitroTime=2.5;$('nitro').disabled=true;$('raceMessage').textContent='NITRO ACTIVATED!'}};
 function shift(){if(!race||race.state!=='run'||race.mode!=='manual'||race.gear>=6)return;if(race.rpm>6500&&race.rpm<8500){race.gear=Math.min(6,race.gear+1);race.rpm=5700;$('shiftHint').textContent='PERFECT SHIFT!';}else{race.shiftPenalty+=.35;race.gear=Math.min(6,race.gear+1);race.rpm=5100;$('shiftHint').textContent='SHIFT MISS · TIME PENALTY';}}
-function finish(){race.state='done';race.done=true;let time=race.elapsed+race.shiftPenalty;let baseReward=Math.round(450+(power()-300)*.65+(race.dist===804?350:0));let referenceTime=race.dist===804?28:15;let timeBonus=Math.min(Math.round(baseReward*.5),Math.round(baseReward*.15*referenceTime/Math.max(time,1)));let reward=baseReward+timeBonus;money+=reward;saveGame();$('money').textContent=fmt(money);$('result').classList.remove('hidden');$('result').innerHTML=`${time.toFixed(2)} SEC<br><span class="small">BASE ¢ ${fmt(baseReward)} · TIME BONUS +¢ ${fmt(timeBonus)}<br>FINISH · REWARD ¢ ${fmt(reward)}</span>`;$('raceButton').disabled=false;$('raceButton').textContent='RACE AGAIN';$('raceMessage').textContent='ゴール！速いタイムほどタイムボーナスが増えます。もう一度走るか、チューニングしてタイムを縮めよう。';}
+function finish(){
+  race.state='done';
+  race.done=true;
+  const time=race.elapsed+race.shiftPenalty;
+  const baseReward=Math.round(450+(power()-300)*.65+(race.dist===804?350:0));
+  const referenceTime=race.dist===804?28:15;
+  const timeBonus=Math.min(
+    Math.round(baseReward*.5),
+    Math.round(baseReward*.15*referenceTime/Math.max(time,1))
+  );
+  const reward=baseReward+timeBonus;
+  money+=reward;
+  saveGame();
+  $('money').textContent=fmt(money);
+  $('result').classList.remove('hidden');
+  $('result').innerHTML=
+    `${time.toFixed(2)} SEC<br>
+    <span class="small">BASE ¢ ${fmt(baseReward)} · TIME BONUS +¢ ${fmt(timeBonus)}<br>
+    FINISH · REWARD ¢ ${fmt(reward)}</span>`;
+  if(scenario_race_active){
+    const cleared=time<=SCENARIO_TARGET_TIME;
+    if(scenario_state.best_time===null||time<scenario_state.best_time){
+      scenario_state.best_time=time;
+    }
+    if(cleared){
+      scenario_state.stage_01_cleared=true;
+      scenario_state.current_stage_id='stage_01_clear';
+      $('result').innerHTML+=
+        `<br><span style="color:var(--green)">SCENARIO · CLEAR</span>
+        <br><span class="small">実力テスト突破！</span>`;
+    }else{
+      $('result').innerHTML+=
+        `<br><span style="color:var(--red)">SCENARIO · RETRY</span>
+        <br><span class="small">目標タイムに届かなかった。シナリオ画面から再挑戦できます。</span>`;
+    }
+    saveScenario();
+    renderScenario();
+    scenario_race_active=false;
+  }
+  $('raceButton').disabled=false;
+  $('raceButton').textContent='RACE AGAIN';
+  $('raceMessage').textContent='ゴール！速いタイムほどタイムボーナスが増えます。もう一度走るか、チューニングしてタイムを縮めよう。';
+}
 function loop(now){if(!race||race.state==='done')return;let dt=Math.min(.05,(now-last)/1000);last=now;
  if(race.state==='count'){race.count+=dt;if(race.count>1.1)$('l1').classList.add('on');if(race.count>2.2)$('l2').classList.add('on');if(race.count>3.3){$('l3').classList.add('on');race.state='run';race.elapsed=0;$('raceMessage').textContent='GO!'} }
  else if(race.state==='run'){race.elapsed+=dt;let maxGears=6,base=power(),gripFactor=.82+grip*.09,gearFactor=1+(gearRatio-3.5)*.045;let rpmFactor=.68+.32*Math.sin((race.rpm/9000)*Math.PI/2);let accel=(base/320)*gripFactor*gearFactor*(race.nitro?1.65:1);race.speed=Math.min(330,race.speed+accel*36*dt);if(race.mode==='auto'){race.rpm=5200+Math.abs(Math.sin(race.elapsed*2.2))*3300;let g=Math.min(6,Math.floor(race.speed/48)+1);race.gear=g}else{race.rpm+=dt*(2100+base*.9);if(race.rpm>9000){race.rpm=9000;race.speed*=.992}}
@@ -126,7 +259,11 @@ function loop(now){if(!race||race.state==='done')return;let dt=Math.min(.05,(now
  if(race&&race.state!=='done')raf=requestAnimationFrame(loop)}
 // MT shift button doubles as launch after countdown; countdown auto launches at green.
 $('raceButton').addEventListener('click',()=>{if(race&&race.state==='run'&&race.mode==='manual'&&race.gear===1&&race.elapsed<.15){race.rpm=6200}});
-loadGame();render();switchTab('garage');
+loadGame();
+loadScenario();
+render();
+renderScenario();
+switchTab('garage');
 if('serviceWorker'in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body></html>
