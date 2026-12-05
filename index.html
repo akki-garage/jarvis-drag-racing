@@ -115,6 +115,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
         <b id="scenarioStage02Target">TARGET — SEC</b>
       </div>
       <p class="small" id="scenarioStage02Car"></p>
+      <p class="small" id="scenarioStage02Hint"></p>
       <button class="primary wide" id="scenarioStage02Start">選抜戦を開始</button>
     </div>
     <div id="scenarioComplete" class="hidden">
@@ -143,8 +144,8 @@ const SCENARIO_TARGET_TIME=10.50;
 const SCENARIO_STAGES={
   stage_02:{rewardBonus:10000,requiredWins:3,races:[
     {id:'race1',name:'基礎走行審査',carId:'raven',dist:402,targetTime:9.356,rewardBonus:2000},
-    {id:'race2',name:'ロングディスタンス審査',carId:'vortex',dist:804,targetTime:10.356,rewardBonus:3000},
-    {id:'race3',name:'最終選抜レース',carId:'mustang',dist:402,targetTime:5.189,rewardBonus:5000}
+    {id:'race2',name:'ロングディスタンス審査',carId:'vortex',dist:804,targetTime:10.370,rewardBonus:3000},
+    {id:'race3',name:'最終選抜レース',carId:'mustang',dist:402,targetTime:5.260,rewardBonus:5000}
   ]}
 };
 function defaultScenarioState(){return{
@@ -161,6 +162,7 @@ function defaultScenarioState(){return{
   reputation:50
 };}
 let scenario_state=defaultScenarioState();
+let scenario_save_future=false;
 const $=id=>document.getElementById(id);
 function car(){return cars.find(c=>c.id===selected)}
 function level(id){return levels[selected+'_'+id]||0}
@@ -169,6 +171,7 @@ function fmt(n){return Math.round(n).toLocaleString('en-US')}
 function saveGame(){try{localStorage.setItem('jdr-save',JSON.stringify({money,selected,owned:[...owned],levels,gearRatio,grip}));return true}catch(e){return false}}
 function loadGame(){try{const d=JSON.parse(localStorage.getItem('jdr-save')||'null');if(d){money=Number.isFinite(d.money)?d.money:5000;selected=cars.some(c=>c.id===d.selected&&d.owned?.includes(c.id))?d.selected:'raven';owned=new Set((Array.isArray(d.owned)?d.owned:['raven']).filter(id=>cars.some(c=>c.id===id)));if(!owned.size)owned.add('raven');levels=d.levels||{};gearRatio=Number(d.gearRatio)||3.5;grip=Number(d.grip)||2;}}catch(e){}}
 function saveScenario(){
+  if(scenario_save_future)return false;
   try{localStorage.setItem(SCENARIO_SAVE_KEY,JSON.stringify(scenario_state));return true}catch(e){return false}
 }
 function round3(v){return Math.round(v*1000)/1000}
@@ -189,15 +192,20 @@ function validateScenario(d){
   st.reputation=Number.isFinite(d.reputation)?Math.max(0,Math.min(100,d.reputation)):50;
   if(st.stage_01_cleared){st.stage_01_unlocked=true;st.stage_02_unlocked=true;if(st.current_stage_id==='stage_01'||st.current_stage_id==='stage_01_clear')st.current_stage_id='stage_02';}
   if(st.stage_02_cleared){st.stage_02_unlocked=true;st.current_stage_id='stage_02_clear';}
+  if(!st.stage_02_unlocked){st.stage_02_race_index=0;st.stage_02_results=[];}
   return st;
 }
 function loadScenario(){
   try{
     const raw2=localStorage.getItem(SCENARIO_SAVE_KEY);
     if(raw2){
-      const st=validateScenario(JSON.parse(raw2));
-      if(st){scenario_state=st;return;}
-      return;
+      try{
+        const d2=JSON.parse(raw2);
+        if(d2&&Number.isFinite(d2.version)&&d2.version>2){scenario_save_future=true;return;}
+        const st=validateScenario(d2);
+        if(st){scenario_state=st;return;}
+      }catch(e){}
+      // v2が壊れている場合は下のv1復旧へ進む
     }
     const raw1=localStorage.getItem(SCENARIO_SAVE_V1_KEY);
     if(raw1){
@@ -227,6 +235,7 @@ function renderScenario(){
     $('scenarioStage02Race').textContent='RACE '+(st.stage_02_race_index+1)+' / 3 · '+r.name;
     $('scenarioStage02Target').textContent='TARGET '+r.targetTime.toFixed(3)+' SEC';
     $('scenarioStage02Car').textContent='規定車両：'+c.name+'（ノーマル）· '+r.dist+'m';
+    $('scenarioStage02Hint').textContent=r.id==='race3'?'ヒント：ニトロは序盤（最初の2秒以内）に使うのがおすすめです。':'';
   }
   $('scenarioStatus').textContent=st.stage_02_cleared
     ?'進行状況：Stage 02 CLEAR'
