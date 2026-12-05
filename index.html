@@ -254,7 +254,9 @@ function startRace(isScenario=false){
 }
 $('raceButton').onclick=()=>{if(!race||race.state==='done'){startRace();return}if(race.state==='run'&&race.mode==='manual')shift()};
 $('nitro').onclick=()=>{if(race&&race.state==='run'&&!race.nitro){race.nitro=true;race.nitroTime=2.5;$('nitro').disabled=true;$('raceMessage').textContent='NITRO ACTIVATED!'}};
-function shift(){if(!race||race.state!=='run'||race.mode!=='manual'||race.gear>=6)return;if(race.rpm>6500&&race.rpm<8500){race.gear=Math.min(6,race.gear+1);race.rpm=5700;$('shiftHint').textContent='PERFECT SHIFT!';}else{race.shiftPenalty+=.35;race.gear=Math.min(6,race.gear+1);race.rpm=5100;$('shiftHint').textContent='SHIFT MISS · TIME PENALTY';}}
+const SHIFT_DROP=[0,.70,.74,.78,.82,.86];
+function dispRpm(r){if(r.mode==='manual'&&r.rpm>=8950){const v=9000+Math.sin(performance.now()/18)*110+(Math.random()*50-25);return Math.max(8800,Math.min(9150,v))}return r.rpm}
+function shift(){if(!race||race.state!=='run'||race.mode!=='manual'||race.gear>=6)return;const newRpm=Math.max(1000,Math.round(race.rpm*(SHIFT_DROP[race.gear]||.8)));if(race.rpm>6500&&race.rpm<8500){race.gear=Math.min(6,race.gear+1);race.rpm=newRpm;$('shiftHint').textContent='PERFECT SHIFT!';}else{race.shiftPenalty+=.35;race.gear=Math.min(6,race.gear+1);race.rpm=newRpm;$('shiftHint').textContent='SHIFT MISS · TIME PENALTY';}}
 function finish(){
   race.state='done';
   race.done=true;
@@ -304,7 +306,7 @@ function loop(now){if(!race||race.state==='done')return;let dt=Math.min(.05,(now
  if(race.nitro){race.nitroTime-=dt;if(race.nitroTime<=0)race.nitro=false}
  race.meters+=race.speed/3.6*dt*accel*.72;
  if(race.meters>=race.dist){race.meters=race.dist;finish()}
- $('speed').textContent=Math.round(race.speed);$('gearNow').textContent=race.gear;$('distanceNow').textContent=Math.round(race.meters);$('rpmText').textContent=Math.round(race.rpm);$('rpmFill').style.width=Math.min(100,race.rpm/9000*100)+'%';$('trackCar').style.bottom=(28+Math.min(125,race.meters/race.dist*125))+'px';
+ $('speed').textContent=Math.round(race.speed);$('gearNow').textContent=race.gear;$('distanceNow').textContent=Math.round(race.meters);const dr=dispRpm(race);$('rpmText').textContent=Math.round(dr);$('rpmFill').style.width=Math.min(100,dr/9000*100)+'%';$('trackCar').style.bottom=(28+Math.min(125,race.meters/race.dist*125))+'px';
  if(race.mode==='auto')$('shiftHint').textContent='AUTOMATIC SHIFT';else if(race.rpm>6500)$('shiftHint').textContent='SHIFT NOW!';else $('shiftHint').textContent='BUILDING RPM';
  }
  if(race&&race.state!=='done')raf=requestAnimationFrame(loop)}
