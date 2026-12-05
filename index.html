@@ -171,7 +171,8 @@ function loadGame(){try{const d=JSON.parse(localStorage.getItem('jdr-save')||'nu
 function saveScenario(){
   try{localStorage.setItem(SCENARIO_SAVE_KEY,JSON.stringify(scenario_state));return true}catch(e){return false}
 }
-function normalizeBest(v){return (Number.isFinite(v)&&v>0)?Math.round(v*1000)/1000:null}
+function round3(v){return Math.round(v*1000)/1000}
+function normalizeBest(v){return (Number.isFinite(v)&&v>0)?round3(v):null}
 function validateScenario(d){
   if(!d||typeof d!=='object')return null;
   const ids=['stage_00','stage_01','stage_01_clear','stage_02','stage_02_clear'];
@@ -204,11 +205,11 @@ function loadScenario(){
       if(d&&d.version===1){
         const st=validateScenario(d);
         if(st){
-          if(!st.stage_01_cleared&&Number.isFinite(d.best_time)&&d.best_time>0&&d.best_time<=10.5005){
+          if(!st.stage_01_cleared&&st.best_time!==null&&st.best_time<=10.500){
             st.stage_01_cleared=true;st.stage_01_unlocked=true;st.stage_02_unlocked=true;st.current_stage_id='stage_02';
           }
           scenario_state=st;
-          if(saveScenario()){try{localStorage.removeItem(SCENARIO_SAVE_V1_KEY)}catch(e){}}
+          saveScenario();
         }
       }
     }
@@ -308,7 +309,7 @@ function finish(){
   race.state='done';
   race.done=true;
   const time=race.elapsed+race.shiftPenalty;
-  const judged=Number.isFinite(time)?Math.round(time*1000)/1000:0;
+  const judged=Number.isFinite(time)?round3(time):0;
   const baseReward=Math.round(450+(race.racePower-300)*.65+(race.dist===804?350:0));
   const referenceTime=race.dist===804?28:15;
   const timeBonus=Math.min(
