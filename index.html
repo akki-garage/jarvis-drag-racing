@@ -118,11 +118,11 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 <footer>JARVIS DRAG RACING · Original fan-inspired prototype, not affiliated with CSR Racing.</footer>
 <script>
 const cars=[
-{id:'raven',name:'Raven S',desc:'軽量スポーツクーペ / FR',price:0,power:320,weight:1280,zero:4.8,color:'#d94c3d',owned:true},
-{id:'vortex',name:'Vortex R',desc:'ハイパワー・ターボ / AWD',price:4200,power:440,weight:1460,zero:4.1,color:'#287bb5',owned:false},
-{id:'mustang',name:'Classic 70',desc:'マッスルカー / FR',price:6500,power:510,weight:1580,zero:4.5,color:'#d7d7d7',owned:false},
-{id:'zenith',name:'Zenith GT',desc:'ハイパフォーマンス / RWD',price:11000,power:620,weight:1390,zero:3.6,color:'#8a65bd',owned:false},
-{id:'falcon',name:'Falcon X',desc:'最高峰スーパーカー / AWD',price:18000,power:780,weight:1320,zero:3.0,color:'#d5a52e',owned:false}
+{id:'raven',name:'Raven S',desc:'軽量スポーツクーペ / FR',price:0,power:320,weight:1280,drag:.00001111,zero:4.8,color:'#d94c3d',owned:true},
+{id:'vortex',name:'Vortex R',desc:'ハイパワー・ターボ / AWD',price:4200,power:440,weight:1460,drag:.00001302,zero:4.1,color:'#287bb5',owned:false},
+{id:'mustang',name:'Classic 70',desc:'マッスルカー / FR',price:6500,power:510,weight:1580,drag:.00001381,zero:4.5,color:'#d7d7d7',owned:false},
+{id:'zenith',name:'Zenith GT',desc:'ハイパフォーマンス / RWD',price:11000,power:620,weight:1390,drag:.00001495,zero:3.6,color:'#8a65bd',owned:false},
+{id:'falcon',name:'Falcon X',desc:'最高峰スーパーカー / AWD',price:18000,power:780,weight:1320,drag:.00001645,zero:3.0,color:'#d5a52e',owned:false}
 ];
 const parts=[{id:'engine',name:'ENGINE',base:700,power:38},{id:'turbo',name:'TURBO',base:850,power:52},{id:'intake',name:'INTAKE',base:420,power:18},{id:'trans',name:'TRANSMISSION',base:600,power:0},{id:'tires',name:'TIRES',base:550,power:0}];
 let money=5000,selected='raven',owned=new Set(['raven']),levels={},gearRatio=3.5,grip=2,race=null,raf=0,last=0;
@@ -265,7 +265,7 @@ function finish(){
 }
 function loop(now){if(!race||race.state==='done')return;let dt=Math.min(.05,(now-last)/1000);last=now;
  if(race.state==='count'){race.count+=dt;if(race.count>1.1)$('l1').classList.add('on');if(race.count>2.2)$('l2').classList.add('on');if(race.count>3.3){$('l3').classList.add('on');race.state='run';race.elapsed=0;$('raceMessage').textContent='GO!';const si=$('starterImg');si.src='friday-starter-go.webp';si.classList.remove('swing');void si.offsetWidth;si.classList.add('swing')} }
- else if(race.state==='run'){race.elapsed+=dt;let maxGears=6,base=power(),gripFactor=.82+grip*.09,gearFactor=1+(gearRatio-3.5)*.045;let rpmFactor=.68+.32*Math.sin((race.rpm/9000)*Math.PI/2);let accel=(base/320)*gripFactor*gearFactor*(race.nitro?1.65:1);race.speed=Math.min(330,race.speed+accel*36*dt*((race.mode==='manual'&&race.rpm>=9000)?.15:1));if(race.mode==='auto'){race.rpm=5200+Math.abs(Math.sin(race.elapsed*2.2))*3300;let g=Math.min(6,Math.floor(race.speed/48)+1);race.gear=g}else{race.rpm+=dt*(2100+base*.9)*(7-race.gear)/6;if(race.rpm>9000){race.rpm=9000;race.speed*=Math.exp(-.05*dt)}}
+ else if(race.state==='run'){race.elapsed+=dt;let maxGears=6,base=power(),gripFactor=.82+grip*.09,gearFactor=1+(gearRatio-3.5)*.045;let rpmFactor=.68+.32*Math.sin((race.rpm/9000)*Math.PI/2);let accel=(base/320)*gripFactor*gearFactor*(race.nitro?1.65:1)*1.113;let effAccel=accel*((race.mode==='manual'&&race.rpm>=9000)?.15:1);let netAccel=Math.max(0,effAccel-car().drag*race.speed*race.speed);race.speed+=netAccel*36*dt;if(race.mode==='auto'){race.rpm=5200+Math.abs(Math.sin(race.elapsed*2.2))*3300;let g=Math.min(6,Math.floor(race.speed/48)+1);race.gear=g}else{race.rpm+=dt*(2100+base*.9)*(7-race.gear)/6;if(race.rpm>9000){race.rpm=9000;race.speed*=Math.exp(-.05*dt)}}
  if(race.nitro){race.nitroTime-=dt;if(race.nitroTime<=0)race.nitro=false}
  race.meters+=race.speed/3.6*dt*accel*.72;
  if(race.meters>=race.dist){race.meters=race.dist;finish()}
