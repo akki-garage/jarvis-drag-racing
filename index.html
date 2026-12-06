@@ -142,7 +142,7 @@ const SCENARIO_SAVE_KEY='jdr-scenario-v2';
 const SCENARIO_SAVE_V1_KEY='jdr-scenario-v1';
 const SCENARIO_TARGET_TIME=10.50;
 const SCENARIO_STAGES={
-  stage_02:{rewardBonus:10000,requiredWins:3,races:[
+  stage_02:{requiredWins:3,races:[
     {id:'race1',name:'基礎走行審査',carId:'raven',dist:402,targetTime:9.356,rewardBonus:2000},
     {id:'race2',name:'ロングディスタンス審査',carId:'vortex',dist:804,targetTime:10.370,rewardBonus:3000},
     {id:'race3',name:'最終選抜レース',carId:'mustang',dist:402,targetTime:5.260,rewardBonus:5000}
@@ -159,10 +159,12 @@ function defaultScenarioState(){return{
   stage_02_rewarded:false,
   stage_02_race_index:0,
   stage_02_results:[],
+  stage_02_rewarded_races:[],
   reputation:50
 };}
 let scenario_state=defaultScenarioState();
 let scenario_save_future=false;
+let scenario_recovery_pending=false;
 const $=id=>document.getElementById(id);
 function car(){return cars.find(c=>c.id===selected)}
 function level(id){return levels[selected+'_'+id]||0}
@@ -172,7 +174,7 @@ function saveGame(){try{localStorage.setItem('jdr-save',JSON.stringify({money,se
 function loadGame(){try{const d=JSON.parse(localStorage.getItem('jdr-save')||'null');if(d){money=Number.isFinite(d.money)?d.money:5000;selected=cars.some(c=>c.id===d.selected&&d.owned?.includes(c.id))?d.selected:'raven';owned=new Set((Array.isArray(d.owned)?d.owned:['raven']).filter(id=>cars.some(c=>c.id===id)));if(!owned.size)owned.add('raven');levels=d.levels||{};gearRatio=Number(d.gearRatio)||3.5;grip=Number(d.grip)||2;}}catch(e){}}
 function saveScenario(){
   if(scenario_save_future)return false;
-  try{localStorage.setItem(SCENARIO_SAVE_KEY,JSON.stringify(scenario_state));return true}catch(e){return false}
+  try{localStorage.setItem(SCENARIO_SAVE_KEY,JSON.stringify(scenario_state));scenario_recovery_pending=false;return true}catch(e){return false}
 }
 function round3(v){return Math.round(v*1000)/1000}
 function normalizeBest(v){return (Number.isFinite(v)&&v>0)?round3(v):null}
@@ -188,11 +190,18 @@ function validateScenario(d){
   st.stage_02_cleared=!!d.stage_02_cleared;
   st.stage_02_rewarded=!!d.stage_02_rewarded;
   st.stage_02_race_index=(Number.isInteger(d.stage_02_race_index)&&d.stage_02_race_index>=0&&d.stage_02_race_index<=3)?d.stage_02_race_index:0;
-  st.stage_02_results=Array.isArray(d.stage_02_results)?d.stage_02_results:[];
+  const raceIds=SCENARIO_STAGES.stage_02.races.map(r=>r.id);
+  st.stage_02_results=(Array.isArray(d.stage_02_results)?d.stage_02_results:[])
+    .filter(r=>r&&raceIds.includes(r.race_id)&&Number.isFinite(r.time)).slice(-50);
+  st.stage_02_rewarded_races=[...new Set((Array.isArray(d.stage_02_rewarded_races)?d.stage_02_rewarded_races:[]).filter(id=>raceIds.includes(id)))];
+  // 旧セーブ互換：勝利記録があるレースは報酬付与済みとみなす
+  st.stage_02_results.forEach(r=>{if(r.cleared&&!st.stage_02_rewarded_races.includes(r.race_id))st.stage_02_rewarded_races.push(r.race_id)});
   st.reputation=Number.isFinite(d.reputation)?Math.max(0,Math.min(100,d.reputation)):50;
   if(st.stage_01_cleared){st.stage_01_unlocked=true;st.stage_02_unlocked=true;if(st.current_stage_id==='stage_01'||st.current_stage_id==='stage_01_clear')st.current_stage_id='stage_02';}
-  if(st.stage_02_cleared){st.stage_02_unlocked=true;st.current_stage_id='stage_02_clear';}
-  if(!st.stage_02_unlocked){st.stage_02_race_index=0;st.stage_02_results=[];}
+  if(st.stage_02_cleared){st.stage_02_unlocked=true;st.current_stage_id='stage_02_clear';st.stage_02_race_index=3;}
+  else if(st.stage_02_race_index>2)st.stage_02_race_index=2;
+  if(!st.stage_02_unlocked){st.stage_02_cleared=false;st.stage_02_rewarded=false;st.stage_02_race_index=0;st.stage_02_results=[];st.stage_02_rewarded_races=[];}
+  st.stage_02_rewarded=st.stage_02_cleared&&raceIds.every(id=>st.stage_02_rewarded_races.includes(id));
   return st;
 }
 function loadScenario(){
@@ -217,7 +226,7 @@ function loadScenario(){
             st.stage_01_cleared=true;st.stage_01_unlocked=true;st.stage_02_unlocked=true;st.current_stage_id='stage_02';
           }
           scenario_state=st;
-          saveScenario();
+          if(!saveScenario())scenario_recovery_pending=true;
         }
       }
     }
@@ -344,6 +353,7 @@ function finish(){
 }
 function processScenarioFinish(judged){
   const st=scenario_state;
+  let bonusDue=false,bonusRace=null;
   if(race.scenarioStage==='stage_01'){
     const cleared=judged<=SCENARIO_TARGET_TIME;
     if(st.best_time===null||judged<st.best_time)st.best_time=judged;
@@ -366,23 +376,22 @@ function processScenarioFinish(judged){
     st.stage_02_results.push({race_id:r.id,time:judged,shift_misses:race.shiftMisses,transmission:race.mode,nitro_used:race.nitroUsed,cleared});
     if(cleared){
       st.reputation=Math.min(100,st.reputation+5);
-      money+=r.rewardBonus;
-      saveGame();
-      $('money').textContent=fmt(money);
+      bonusDue=!st.stage_02_rewarded_races.includes(r.id);bonusRace=r;
+      if(bonusDue)st.stage_02_rewarded_races.push(r.id);
       st.stage_02_race_index++;
       if(st.stage_02_race_index>=def.requiredWins){
         st.stage_02_cleared=true;
         st.current_stage_id='stage_02_clear';
         st.reputation=Math.min(100,st.reputation+5);
-        st.stage_02_rewarded=true;
-        const bonusText=`<br><span class="small">勝利ボーナス ¢ ${fmt(r.rewardBonus)}</span>`;
+        st.stage_02_rewarded=SCENARIO_STAGES.stage_02.races.every(x=>st.stage_02_rewarded_races.includes(x.id));
+        const bonusText=bonusDue?`<br><span class="small">勝利ボーナス ¢ ${fmt(r.rewardBonus)}</span>`:'';
         $('result').innerHTML+=
           `<br><span style="color:var(--green)">SCENARIO · STAGE 02 CLEAR</span>
           <br><span class="small">招待選抜戦を突破した！</span>`+bonusText;
       }else{
         $('result').innerHTML+=
           `<br><span style="color:var(--green)">SCENARIO · WIN</span>
-          <br><span class="small">${r.name}を突破。勝利ボーナス ¢ ${fmt(r.rewardBonus)}。次はRACE ${st.stage_02_race_index+1}です。</span>`;
+          <br><span class="small">${r.name}を突破。${bonusDue?'勝利ボーナス ¢ '+fmt(r.rewardBonus)+'。':''}次はRACE ${st.stage_02_race_index+1}です。</span>`;
       }
     }else{
       st.reputation=Math.max(0,st.reputation-2);
@@ -391,7 +400,10 @@ function processScenarioFinish(judged){
         <br><span class="small">目標タイムに届かなかった。同じレースに再挑戦できます。</span>`;
     }
   }
-  saveScenario();
+  const scenarioSaved=saveScenario();
+  if(bonusDue&&bonusRace&&scenarioSaved){
+    money+=bonusRace.rewardBonus;saveGame();$('money').textContent=fmt(money);
+  }
   renderScenario();
 }
 function loop(now){if(!race||race.state==='done')return;let dt=Math.min(.05,(now-last)/1000);last=now;
