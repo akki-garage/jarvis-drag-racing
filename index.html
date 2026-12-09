@@ -60,26 +60,69 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 .dialogue-actions{display:flex;gap:9px;align-items:center;margin-top:12px}.dialogue-actions .small{flex:1;text-align:left}
 .dialogue-skip{border:1px solid #6b7280;background:#26384a;color:var(--text);border-radius:10px;padding:10px 18px;font-weight:800}
 
-.movie-overlay{position:fixed;inset:0;z-index:60;background:#0b0d10f5;display:flex;align-items:center;justify-content:center;padding:12px}
+.movie-overlay{position:fixed;inset:0;z-index:60;background:#000000f7;display:flex;align-items:center;justify-content:center;padding:12px}
 .movie-wrap{width:min(480px,100%)}
-.movie-stage{position:relative;width:100%;aspect-ratio:3/4;max-height:68vh;background:linear-gradient(#101722 0%,#1a2433 42%,#2a2f36 62%,#15171a 100%);border-radius:14px;overflow:hidden;border:1px solid #333;color:#f2f2f2}
-.movie-strip{position:absolute;left:0;right:0;bottom:0;height:38%;background:repeating-linear-gradient(90deg,#22262c 0 46px,#262b32 46px 92px);transform:perspective(300px) rotateX(52deg);transform-origin:bottom}
-.movie-lane{position:absolute;left:50%;bottom:0;width:6px;height:38%;background:repeating-linear-gradient(#e8e3d5 0 18px,transparent 18px 34px);transform:translateX(-50%)}
-.movie-lights{position:absolute;top:9%;left:0;right:0;display:flex;justify-content:space-around;opacity:.9}
-.movie-lights i{width:10px;height:10px;border-radius:50%;background:#ffd98a;box-shadow:0 0 22px 8px rgba(255,205,110,.55)}
-.movie-scene{position:absolute;inset:0;opacity:0;transition:opacity .45s;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px 22px;text-align:center;pointer-events:none}
+.movie-stage{position:relative;width:100%;aspect-ratio:3/4;max-height:72vh;background:#0a0e14;border-radius:6px;overflow:hidden;border:1px solid #333;color:#f2f2f2;isolation:isolate}
+.movie-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;filter:brightness(.82) saturate(1.05)}
+.movie-stage.playing .movie-bg{animation:movieBgZoom 15s ease-out forwards}
+.movie-stage.paused .movie-bg,.movie-stage.paused .movie-scene.on,.movie-stage.paused .movie-scene.on *{animation-play-state:paused!important}
+@keyframes movieBgZoom{from{transform:scale(1.18)}to{transform:scale(1.02)}}
+.movie-vignette{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.55) 100%);pointer-events:none}
+.movie-bar-top,.movie-bar-bottom{position:absolute;left:0;right:0;height:13%;background:#000;z-index:6;pointer-events:none}
+.movie-bar-top{top:0}.movie-bar-bottom{bottom:0}
+.movie-round{position:absolute;top:4.2%;right:16px;z-index:7;font-family:'Courier New',monospace;font-size:12px;letter-spacing:.22em;color:#ffd98a;text-shadow:0 1px 6px #000;opacity:0}
+.movie-stage.playing .movie-round{animation:movieRoundIn .8s steps(14) .4s forwards}
+@keyframes movieRoundIn{from{opacity:0}to{opacity:1}}
+.movie-flash{position:absolute;inset:0;background:#fff;z-index:8;opacity:0;pointer-events:none}
+.movie-stage.flash .movie-flash{animation:movieFlash .45s ease-out}
+@keyframes movieFlash{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}
+.movie-scene{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .35s;pointer-events:none}
 .movie-scene.on{opacity:1}
-.movie-narr{font-size:19px;line-height:1.8;text-shadow:0 2px 10px #000}
-.movie-scene img.avatar{flex:0 0 auto;width:min(50%,220px);height:min(42vh,320px);object-fit:cover;object-position:top center;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.65);position:relative;z-index:1}
-.movie-zoom{animation:movieZoom 3.2s ease forwards}@keyframes movieZoom{from{transform:scale(1) translateY(4px)}to{transform:scale(1.04) translateY(-2px)}}
-.movie-pan{animation:moviePan 3s ease forwards}@keyframes moviePan{from{transform:translateX(10px) scale(1)}to{transform:translateX(-10px) scale(1.04)}}
-.movie-scene img.car{flex:0 0 auto;width:86%;margin-top:36px;max-width:410px;filter:drop-shadow(0 16px 18px rgba(0,0,0,.7))}
-.movie-scene img.starter{flex:0 0 auto;width:34%;max-width:150px;height:min(30vh,220px);object-fit:cover;object-position:top center;border-radius:10px;position:relative;z-index:1}
-.movie-name{position:relative;z-index:2;flex:0 0 auto;margin-top:14px;text-shadow:0 2px 10px #000;font-weight:800;letter-spacing:.18em;color:#ffd98a}
-.movie-line{position:relative;z-index:2;flex:0 0 auto;margin-top:8px;font-size:18px;line-height:1.65;font-weight:700;text-shadow:0 2px 10px #000;min-height:66px}
-.movie-vs{font-size:54px;font-weight:900;letter-spacing:.08em}
-.movie-title{font-size:30px;font-weight:900;line-height:1.35}
-.movie-sub{margin-top:10px;color:#cfd6df;line-height:1.7}
+.movie-subtitle{position:absolute;left:14px;right:14px;bottom:1.2%;height:11%;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.movie-name{font-size:11px;font-weight:800;letter-spacing:.3em;color:#ffd98a;line-height:1.3}
+.movie-line{font-size:16px;line-height:1.45;font-weight:700;text-shadow:0 2px 8px #000;max-width:100%}
+.movie-narr{position:absolute;left:18px;right:18px;bottom:15.5%;text-align:center;font-size:16px;line-height:1.7;text-shadow:0 2px 10px #000,0 0 18px #000}
+.movie-split{position:absolute;left:0;right:0;top:16%;height:62%;display:flex;flex-direction:column;gap:6px}
+.movie-split-half{flex:1;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(10,14,20,.55),rgba(10,14,20,.08));border-top:1px solid rgba(255,217,138,.35);border-bottom:1px solid rgba(255,217,138,.35)}
+.movie-split-half img{position:absolute;bottom:2%;width:88%;max-width:400px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.75))}
+.movie-split-half.left img{left:0}.movie-split-half.right img{right:0;transform:scaleX(-1)}
+.movie-scene.on .movie-split-half.left img{animation:movieSlideL .55s cubic-bezier(.16,1.2,.3,1) both}
+.movie-scene.on .movie-split-half.right img{animation:movieSlideR .55s cubic-bezier(.16,1.2,.3,1) .18s both}
+@keyframes movieSlideL{from{margin-left:-95%}to{margin-left:0}}
+@keyframes movieSlideR{from{margin-right:-95%}to{margin-right:0}}
+.movie-smoke{position:absolute;bottom:4%;width:90px;height:34px;border-radius:50%;background:radial-gradient(ellipse,rgba(255,255,255,.5),transparent 70%);filter:blur(6px);opacity:0}
+.movie-split-half.left .movie-smoke{left:12%}.movie-split-half.right .movie-smoke{right:12%}
+.movie-scene.on .movie-smoke{animation:movieSmoke 2.4s ease-out .5s infinite}
+@keyframes movieSmoke{0%{opacity:0;transform:translateY(8px) scale(.7)}35%{opacity:.75}100%{opacity:0;transform:translateY(-26px) scale(1.5)}}
+.movie-rival{position:absolute;right:4%;bottom:13%;width:min(58%,260px);height:min(56vh,430px);object-fit:cover;object-position:top center;border-radius:10px;box-shadow:-18px 20px 44px rgba(0,0,0,.7)}
+.movie-scene.on .movie-rival{animation:movieRivalIn 4s ease-out both}
+@keyframes movieRivalIn{from{transform:translateX(46%) scale(1)}to{transform:translateX(0) scale(1.05)}}
+.movie-tree-wrap{position:absolute;left:6%;top:17%;display:flex;flex-direction:column;align-items:center;gap:7px;background:rgba(8,10,13,.82);border:1px solid #4a5058;border-radius:12px;padding:14px 16px;z-index:3}
+.movie-tree-wrap i{width:26px;height:26px;border-radius:50%;background:#3a2c12;border:2px solid #222}
+.movie-scene.on .movie-tree-wrap i:nth-child(1){animation:movieLamp .3s ease .3s both}
+.movie-scene.on .movie-tree-wrap i:nth-child(2){animation:movieLamp .3s ease 1.1s both}
+.movie-scene.on .movie-tree-wrap i:nth-child(3){animation:movieLamp .3s ease 1.9s both}
+@keyframes movieLamp{from{background:#3a2c12;box-shadow:none}to{background:#ffb700;box-shadow:0 0 26px 8px rgba(255,183,0,.75)}}
+.movie-starter{position:absolute;right:5%;bottom:13%;width:min(42%,180px);height:min(46vh,340px);object-fit:cover;object-position:top center;border-radius:10px;filter:drop-shadow(0 16px 20px rgba(0,0,0,.7))}
+.movie-scene.on .movie-starter{animation:movieStarterIn .6s cubic-bezier(.16,1.2,.3,1) both}
+@keyframes movieStarterIn{from{transform:translateY(12%)}to{transform:translateY(0)}}
+.movie-final-line{position:absolute;left:12px;right:12px;top:52%;z-index:4;text-align:center;font-size:clamp(22px,6.4vw,32px);font-weight:900;line-height:1.4;text-shadow:0 3px 14px #000,0 0 26px rgba(255,60,40,.55)}
+.movie-scene.on.shake{animation:movieShake .18s linear .3s 3,movieShake .18s linear 1.1s 3,movieShake .18s linear 1.9s 3}
+@keyframes movieShake{0%,100%{transform:translate(0,0)}25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
+.movie-vs-wrap{position:absolute;inset:13% 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 10px}
+.movie-vs-cars{position:relative;width:100%;height:34%;min-height:120px}
+.movie-vs-cars img{position:absolute;bottom:0;width:62%;max-width:300px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.8))}
+.movie-vs-cars img.vs-left{left:0}.movie-vs-cars img.vs-right{right:0;transform:scaleX(-1)}
+.movie-scene.on .movie-vs-cars img.vs-left{animation:movieVsL .5s cubic-bezier(.16,1.3,.3,1) both}
+.movie-scene.on .movie-vs-cars img.vs-right{animation:movieVsR .5s cubic-bezier(.16,1.3,.3,1) both}
+@keyframes movieVsL{from{margin-left:-80%}to{margin-left:0}}
+@keyframes movieVsR{from{margin-right:-80%}to{margin-right:0}}
+.movie-vs-names{display:flex;justify-content:space-between;width:100%;font-weight:900;letter-spacing:.18em;font-size:clamp(15px,4.6vw,22px);text-shadow:0 2px 10px #000}
+.movie-vs{font-size:clamp(56px,17vw,84px);font-weight:900;letter-spacing:.06em;line-height:1;background:linear-gradient(180deg,#fff6d8,#e8b34b 55%,#8a5a12);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.8))}
+.movie-scene.on .movie-vs{animation:movieVsPop .45s cubic-bezier(.16,1.6,.3,1) .32s both}
+@keyframes movieVsPop{from{transform:scale(2.4);opacity:0}to{transform:scale(1);opacity:1}}
+.movie-title{font-size:clamp(17px,5vw,24px);font-weight:900;letter-spacing:.14em;line-height:1.4;text-shadow:0 2px 12px #000}
+.movie-sub{margin-top:6px;color:#cfd6df;font-size:13px;letter-spacing:.12em;text-shadow:0 2px 8px #000}
 .movie-bar{height:8px;background:#262c35;border-radius:99px;margin-top:12px;overflow:hidden}.movie-fill{height:100%;width:0;background:#e8b34b}
 .movie-meta{display:flex;justify-content:space-between;color:#aeb7c2;font-size:13px;margin-top:6px}
 .movie-controls{display:flex;gap:8px;margin-top:12px}
@@ -87,7 +130,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 </style>
 </head>
 <body>
-<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v35</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
+<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v36</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
 <main>
 <nav class="tabs">
 <button class="tab active" data-tab="garage">GARAGE</button><button class="tab" data-tab="tuning">TUNING</button><button class="tab" data-tab="race">RACE</button><button class="tab" data-tab="scenario">SCENARIO</button>
@@ -171,8 +214,13 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 <div id="movieOverlay" class="movie-overlay hidden" role="dialog" aria-modal="true" aria-label="対戦前ムービー">
   <div class="movie-wrap">
     <div class="movie-stage" id="movieStage">
-      <div class="movie-lights"><i></i><i></i><i></i><i></i></div><div class="movie-strip"></div><div class="movie-lane"></div>
+      <img class="movie-bg" src="movie-bg.webp" alt="" onerror="this.style.display='none'">
+      <div class="movie-vignette"></div>
       <div id="movieScenes"></div>
+      <div class="movie-bar-top"></div><div class="movie-bar-bottom"></div>
+      <div class="movie-round">ROUND 01 // NIGHT DRAGSTRIP</div>
+      <div id="movieSubtitle" class="movie-subtitle"><div id="movieSubName" class="movie-name"></div><div id="movieSubLine" class="movie-line"></div></div>
+      <div class="movie-flash"></div>
     </div>
     <div class="movie-bar"><div class="movie-fill" id="movieFill"></div></div>
     <div class="movie-meta"><span id="movieTime">0.0 / 15.0秒</span><span id="movieHint">タップで再生</span></div>
@@ -406,48 +454,96 @@ function advanceDialogue(){
 $('dialogueOverlay').onclick=()=>advanceDialogue();
 $('dialogueSkip').onclick=e=>{e.stopPropagation();if(dialogueState&&dialogueState.seen)finishDialogue();};
 
-// ---- Pre-race movies (stills + CSS motion graphics; reusable for 9 movies) ----
+// ---- Pre-race movies (cinematic stills + CSS; reusable for 9 movies) ----
+// Letterbox + subtitles (no dialogue window). Movie covers race01_pre dialogue.
 const MOVIES={
   movie_race01_pre:{duration:15,coversDialogue:'race01_pre',scenes:[
-    {t:0,narr:'港の夜。<br>ガレージの前に、<br>一台だけ灯りがついていた。'},
-    {t:2.6,img:'avatar-jarvis.webp',imgClass:'avatar movie-zoom',alt:'ジャービス',name:'ジャービス',line:'「やあ、待ってたよ。招待状を持ってきたのは、君だよね？」'},
-    {t:5.8,img:'avatar-jarvis.webp',imgClass:'avatar movie-pan',alt:'ジャービス',name:'ジャービス',line:'「僕はジャービス。ここの案内役。入るには、一本走ってもらう決まりなんだ。」'},
-    {t:9.0,img:'car-raven.webp',imgClass:'car movie-pan',alt:'Raven S',line:'「ここは、走りで挨拶する場所だからさ。」'},
-    {t:11.2,img:'avatar-jarvis.webp',imgClass:'avatar movie-zoom',alt:'ジャービス',name:'ジャービス',line:'「手加減は……ちゃんとする。たぶんね。」',sub:'彼が笑う。エンジンが、思ったより低く唸った。'},
-    {t:13.4,img:'friday-starter.webp',imgClass:'starter',alt:'スターター',vs:'VS',title:'第1戦<br>ジャービス',sub:'RACE 1 — 夜の港、ガレージ前の直線'}
+    {t:0,kind:'intro',narr:'港の夜。ガレージの前に、一台だけ灯りがついていた。'},
+    {t:2.5,kind:'split',name:'ジャービス',line:'「やあ、待ってたよ。招待状を持ってきたのは、君だよね？」'},
+    {t:5.5,kind:'rival',name:'ジャービス',line:'「僕はジャービス。ここの案内役。入るには、一本走ってもらう決まりなんだ。」'},
+    {t:7.5,kind:'rival',name:'ジャービス',line:'「どうしてって？ ここは、走りで挨拶する場所だからさ。」'},
+    {t:9.5,kind:'tree',name:'ジャービス',finalLine:'「手加減は……ちゃんとする。たぶんね。」',sub:'彼が笑う。エンジンが、思ったより低く唸った。'},
+    {t:12.5,kind:'vs',title:'AKKI vs JARVIS',sub:'RACE 1 — JARVIS // THE SILENT ROCKET'}
   ]}
 };
-let movieState=null,movieAudio=null;
+let movieState=null,movieAudio=null,movieAudioNodes=[];
 function movieIdForRace(raceIndex,phase){return (raceIndex===0&&phase==='pre')?'movie_race01_pre':null;}
 function movieCoversDialogue(movieId,sceneId){const m=MOVIES[movieId];return !!(m&&sceneId&&m.coversDialogue===sceneId);}
-function movieEngineTone(at,dur,f0,f1){if(!movieAudio)return;try{const o=movieAudio.createOscillator(),g=movieAudio.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f0,movieAudio.currentTime+at);o.frequency.exponentialRampToValueAtTime(f1,movieAudio.currentTime+at+dur);g.gain.setValueAtTime(.0001,movieAudio.currentTime+at);g.gain.exponentialRampToValueAtTime(.06,movieAudio.currentTime+at+.08);g.gain.exponentialRampToValueAtTime(.0001,movieAudio.currentTime+at+dur);o.connect(g).connect(movieAudio.destination);o.start(movieAudio.currentTime+at);o.stop(movieAudio.currentTime+at+dur+.05);}catch(e){}}
-function movieSound(){try{movieAudio=movieAudio||new (window.AudioContext||window.webkitAudioContext)();movieAudio.resume();movieEngineTone(0,1.2,55,90);movieEngineTone(8.8,1.4,70,180);movieEngineTone(13.2,.8,90,240);}catch(e){}}
+// WebAudio SE only (generated tones/noise; no BGM file). Events are scheduled
+// relative to the current movie time so pause/resume does not replay past SE.
+function movieTone(at,dur,f0,f1,type,vol){if(!movieAudio)return;try{const t0=movieAudio.currentTime+at,o=movieAudio.createOscillator(),g=movieAudio.createGain();o.type=type||'sine';o.frequency.setValueAtTime(Math.max(20,f0),t0);o.frequency.exponentialRampToValueAtTime(Math.max(20,f1),t0+dur);g.gain.setValueAtTime(.0001,t0);g.gain.exponentialRampToValueAtTime(vol||.05,t0+.03);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);o.connect(g).connect(movieAudio.destination);o.start(t0);o.stop(t0+dur+.05);movieAudioNodes.push(o);}catch(e){}}
+function movieNoise(at,dur,vol,freq){if(!movieAudio)return;try{const t0=movieAudio.currentTime+at,len=Math.max(1,movieAudio.sampleRate*dur),buf=movieAudio.createBuffer(1,len,movieAudio.sampleRate),d=buf.getChannelData(0);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*(1-i/len);const src=movieAudio.createBufferSource();src.buffer=buf;const f=movieAudio.createBiquadFilter();f.type='lowpass';f.frequency.value=freq||900;const g=movieAudio.createGain();g.gain.setValueAtTime(vol||.12,t0);g.gain.exponentialRampToValueAtTime(.0001,t0+dur);src.connect(f).connect(g).connect(movieAudio.destination);src.start(t0);movieAudioNodes.push(src);}catch(e){}}
+function movieEngineRev(at){movieTone(at,.55,55,165,'sawtooth',.055);movieTone(at+.62,.7,70,230,'sawtooth',.06);movieNoise(at,1.3,.035,500);}
+function stopMovieAudio(){movieAudioNodes.forEach(n=>{try{n.stop();}catch(e){}});movieAudioNodes=[];}
+function movieSound(fromT){
+  try{
+    movieAudio=movieAudio||new (window.AudioContext||window.webkitAudioContext)();
+    movieAudio.resume();stopMovieAudio();
+    const at=t=>t-fromT,ev=[];
+    // [time, fn] — engine rev (split), radio beep (rival), signal beeps synced
+    // to amber lamps at 9.8/10.6/11.4, impact at VS collision 12.5.
+    ev.push([.2,()=>movieTone(at(.2),1.6,48,72,'sawtooth',.03)]);
+    ev.push([2.5,()=>movieEngineRev(at(2.5))]);
+    ev.push([5.5,()=>{movieNoise(at(5.5),.16,.05,2600);movieTone(at(5.68),.12,1320,1320,'square',.028);}]);
+    [9.8,10.6,11.4].forEach(t=>ev.push([t,()=>movieTone(at(t),.16,880,880,'square',.045)]));
+    ev.push([9.5,()=>movieTone(at(9.5),2.8,82,118,'sawtooth',.032)]);
+    ev.push([12.5,()=>{movieNoise(at(12.5),.5,.18,700);movieTone(at(12.5),.55,180,42,'sine',.16);movieNoise(at(12.62),.7,.05,3200);}]);
+    ev.forEach(([t,fn])=>{if(t>=fromT-.01)fn();});
+  }catch(e){}
+}
+function movieImg(src,cls,alt){const im=document.createElement('img');im.src=src;im.className=cls||'';im.alt=alt||'';im.onerror=()=>{im.style.display='none';};return im;} // fail-safe: missing asset hides, movie continues
 function buildMovieScenes(movie){
   const host=$('movieScenes');host.innerHTML='';
   return movie.scenes.map(sc=>{
-    const el=document.createElement('section');el.className='movie-scene';
-    if(sc.narr){const d=document.createElement('div');d.className='movie-narr';d.innerHTML=sc.narr;el.appendChild(d);}
-    if(sc.img){const im=document.createElement('img');im.src=sc.img;im.className=sc.imgClass||'';im.alt=sc.alt||'';im.onerror=()=>{im.style.display='none';};el.appendChild(im);} // fail-safe: missing asset hides, movie continues
-    if(sc.name){const d=document.createElement('div');d.className='movie-name';d.textContent=sc.name;el.appendChild(d);}
-    if(sc.vs){const d=document.createElement('div');d.className='movie-vs';d.textContent=sc.vs;el.appendChild(d);}
-    if(sc.title){const d=document.createElement('div');d.className='movie-title';d.innerHTML=sc.title;el.appendChild(d);}
-    let lineEl=null;
-    if(sc.line){lineEl=document.createElement('div');lineEl.className='movie-line';el.appendChild(lineEl);}
-    if(sc.sub){const d=document.createElement('div');d.className='movie-sub';d.textContent=sc.sub;el.appendChild(d);}
+    const el=document.createElement('section');el.className='movie-scene'+(sc.kind==='tree'?' shake':'');
+    if(sc.kind==='intro'){
+      const d=document.createElement('div');d.className='movie-narr';d.textContent=sc.narr;el.appendChild(d);
+    }else if(sc.kind==='split'){
+      const wrap=document.createElement('div');wrap.className='movie-split';
+      [['left','car-raven.webp','Raven S'],['right','car-vortex.webp','Vortex R']].forEach(([side,src,alt])=>{
+        const half=document.createElement('div');half.className='movie-split-half '+side;
+        half.appendChild(movieImg(src,'',alt));
+        const sm=document.createElement('div');sm.className='movie-smoke';half.appendChild(sm);
+        wrap.appendChild(half);
+      });
+      el.appendChild(wrap);
+    }else if(sc.kind==='rival'){
+      el.appendChild(movieImg('avatar-jarvis.webp','movie-rival','ジャービス'));
+    }else if(sc.kind==='tree'){
+      const tree=document.createElement('div');tree.className='movie-tree-wrap';
+      tree.innerHTML='<i></i><i></i><i></i>';el.appendChild(tree);
+      el.appendChild(movieImg('friday-starter.webp','movie-starter','スターター：フライデー'));
+      const d=document.createElement('div');d.className='movie-final-line';d.textContent=sc.finalLine;el.appendChild(d);
+    }else if(sc.kind==='vs'){
+      const wrap=document.createElement('div');wrap.className='movie-vs-wrap';
+      const cars=document.createElement('div');cars.className='movie-vs-cars';
+      cars.appendChild(movieImg('car-raven.webp','vs-left','AKKI'));
+      cars.appendChild(movieImg('car-vortex.webp','vs-right','JARVIS'));
+      const names=document.createElement('div');names.className='movie-vs-names';
+      names.innerHTML='<span>AKKI</span><span>JARVIS</span>';
+      const vs=document.createElement('div');vs.className='movie-vs';vs.textContent='VS';
+      const title=document.createElement('div');title.className='movie-title';title.textContent=sc.title;
+      const sub=document.createElement('div');sub.className='movie-sub';sub.textContent=sc.sub;
+      wrap.append(cars,names,vs,title,sub);el.appendChild(wrap);
+    }
     host.appendChild(el);
-    return {data:sc,el,lineEl,typed:false};
+    return {data:sc,el,typed:false};
   });
 }
 function renderMovie(){
   const st=movieState;if(!st)return;
   let cur=st.scenes[0];
   st.scenes.forEach(x=>{if(st.t>=x.data.t)cur=x;});
+  const changed=st.curScene!==cur;st.curScene=cur;
   st.scenes.forEach(x=>x.el.classList.toggle('on',x===cur));
-  if(cur.lineEl&&st.playing&&!cur.typed){
+  if(changed&&cur.data.kind==='vs'&&st.playing){const stage=$('movieStage');stage.classList.remove('flash');void stage.offsetWidth;stage.classList.add('flash');}
+  const subName=$('movieSubName'),subLine=$('movieSubLine');
+  if(changed){subName.textContent=cur.data.name||'';subLine.textContent=cur.data.sub&&cur.data.kind==='tree'?cur.data.sub:'';}
+  if(cur.data.line&&st.playing&&!cur.typed){
     cur.typed=true;const text=cur.data.line;let i=0;
-    cur.typeTimer=setInterval(()=>{i++;cur.lineEl.textContent=text.slice(0,i);if(i>=text.length)clearInterval(cur.typeTimer);},42);
+    cur.typeTimer=setInterval(()=>{i++;subLine.textContent=text.slice(0,i);if(i>=text.length)clearInterval(cur.typeTimer);},38);
   }
-  if(cur.lineEl&&st.t>=st.movie.duration)cur.lineEl.textContent=cur.data.line;
+  if(cur.data.line&&!st.playing&&cur.typed&&subLine.textContent.length<cur.data.line.length)subLine.textContent=cur.data.line;
   $('movieFill').style.width=(st.t/st.movie.duration*100)+'%';
   $('movieTime').textContent=st.t.toFixed(1)+' / '+st.movie.duration.toFixed(1)+'秒';
 }
@@ -469,6 +565,8 @@ function playMovie(movieId,onDone){
     $('movieSkip').classList.toggle('hidden',!seen); // first view: no skip (same rule as dialogue)
     $('movieHint').textContent=seen?'スキップ可':'タップで再生';
     $('moviePlay').textContent='▶ 再生';
+    $('movieSubName').textContent='';$('movieSubLine').textContent='';
+    $('movieStage').classList.remove('playing','flash');
     $('movieOverlay').classList.remove('hidden');
     renderMovie();
     return true;
@@ -476,7 +574,7 @@ function playMovie(movieId,onDone){
 }
 function finishMovie(){
   const st=movieState;if(!st)return;
-  st.playing=false;if(st.raf)cancelAnimationFrame(st.raf);
+  st.playing=false;if(st.raf)cancelAnimationFrame(st.raf);stopMovieAudio();$('movieStage').classList.remove('playing','flash');
   st.scenes.forEach(x=>{if(x.typeTimer)clearInterval(x.typeTimer);});
   movieState=null;
   $('movieOverlay').classList.add('hidden');
@@ -493,9 +591,10 @@ function finishMovie(){
 }
 $('moviePlay').onclick=()=>{
   const st=movieState;if(!st)return;
-  if(st.playing){st.playing=false;$('moviePlay').textContent='▶ 再生';return;}
+  if(st.playing){st.playing=false;stopMovieAudio();$('movieStage').classList.add('paused');$('moviePlay').textContent='▶ 再生';return;}
   st.playing=true;st.last=0;$('moviePlay').textContent='❚❚ 一時停止';
-  movieSound(); // tap-to-start: audio only after user tap
+  $('movieStage').classList.add('playing');$('movieStage').classList.remove('paused');
+  movieSound(st.t); // tap-to-start: audio only after user tap, from current time
   st.raf=requestAnimationFrame(movieLoop);
 };
 $('movieSkip').onclick=()=>{if(movieState&&movieState.seen)finishMovie();};
