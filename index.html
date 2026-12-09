@@ -64,7 +64,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 .movie-wrap{width:min(480px,100%)}
 .movie-stage{position:relative;width:100%;aspect-ratio:3/4;max-height:72vh;background:#0a0e14;border-radius:6px;overflow:hidden;border:1px solid #333;color:#f2f2f2;isolation:isolate}
 .movie-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:0;filter:brightness(.82) saturate(1.05)}
-.movie-stage.playing .movie-bg{animation:movieBgZoom 15s ease-out forwards}
+.movie-stage.playing .movie-bg{animation:movieBgZoom 45s ease-out forwards}
 .movie-stage.paused .movie-bg,.movie-stage.paused .movie-scene.on,.movie-stage.paused .movie-scene.on *{animation-play-state:paused!important}
 @keyframes movieBgZoom{from{transform:scale(1.18)}to{transform:scale(1.02)}}
 .movie-vignette{position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse at center,transparent 52%,rgba(0,0,0,.55) 100%);pointer-events:none}
@@ -79,7 +79,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 .movie-scene{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .35s;pointer-events:none}
 .movie-scene.on{opacity:1}
 .movie-subtitle{position:absolute;left:14px;right:14px;bottom:1.2%;height:11%;z-index:7;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;pointer-events:none}
-.movie-name{font-size:11px;font-weight:800;letter-spacing:.3em;color:#ffd98a;line-height:1.3}
+.movie-name{font-size:12px;font-weight:900;letter-spacing:.3em;color:#ffd98a;line-height:1.3;text-shadow:0 1px 6px #000}
 .movie-line{font-size:clamp(14px,4.2vw,16px);line-height:1.35;font-weight:700;text-shadow:0 2px 8px #000;max-width:100%}
 .movie-narr{position:absolute;left:18px;right:18px;bottom:15.5%;text-align:center;font-size:16px;line-height:1.7;text-shadow:0 2px 10px #000,0 0 18px #000}
 .movie-split{position:absolute;left:0;right:0;top:16%;height:62%;display:flex;flex-direction:column;gap:6px}
@@ -94,19 +94,18 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 .movie-split-half.left .movie-smoke{left:12%}.movie-split-half.right .movie-smoke{right:12%}
 .movie-scene.on .movie-smoke{animation:movieSmoke 2.4s ease-out .5s infinite}
 @keyframes movieSmoke{0%{opacity:0;transform:translateY(8px) scale(.7)}35%{opacity:.75}100%{opacity:0;transform:translateY(-26px) scale(1.5)}}
-.movie-rival{position:absolute;right:4%;bottom:13%;width:min(58%,260px);height:min(56vh,430px);object-fit:cover;object-position:top center;border-radius:10px;box-shadow:-18px 20px 44px rgba(0,0,0,.7)}
-.movie-scene.on .movie-rival{animation:movieRivalIn 4s ease-out both}
-@keyframes movieRivalIn{from{transform:translateX(46%) scale(1)}to{transform:translateX(0) scale(1.05)}}
+.movie-rival{position:absolute;right:3%;bottom:13.5%;width:min(74%,340px);height:min(58vh,440px);object-fit:contain;object-position:bottom center;border-radius:10px;filter:drop-shadow(-14px 18px 28px rgba(0,0,0,.7))}
+.movie-scene.on .movie-rival.enter{animation:movieRivalIn .6s cubic-bezier(.16,1,.3,1) both}
+@keyframes movieRivalIn{from{transform:translateX(38%);opacity:0}to{transform:translateX(0);opacity:1}}
 .movie-tree-wrap{position:absolute;left:6%;top:17%;display:flex;flex-direction:column;align-items:center;gap:7px;background:rgba(8,10,13,.82);border:1px solid #4a5058;border-radius:12px;padding:14px 16px;z-index:3}
 .movie-tree-wrap i{width:26px;height:26px;border-radius:50%;background:#3a2c12;border:2px solid #222}
 .movie-scene.on .movie-tree-wrap i:nth-child(1){animation:movieLamp .3s ease .3s both}
 .movie-scene.on .movie-tree-wrap i:nth-child(2){animation:movieLamp .3s ease 1.1s both}
 .movie-scene.on .movie-tree-wrap i:nth-child(3){animation:movieLamp .3s ease 1.9s both}
 @keyframes movieLamp{from{background:#3a2c12;box-shadow:none}to{background:#ffb700;box-shadow:0 0 26px 8px rgba(255,183,0,.75)}}
-.movie-starter{position:absolute;right:5%;bottom:13%;width:min(42%,180px);height:min(46vh,340px);object-fit:cover;object-position:top center;border-radius:10px;filter:drop-shadow(0 16px 20px rgba(0,0,0,.7))}
+.movie-starter{position:absolute;right:4%;bottom:13.5%;width:min(52%,220px);height:min(54vh,400px);object-fit:contain;object-position:bottom center;border-radius:10px;filter:drop-shadow(0 16px 20px rgba(0,0,0,.7))}
 .movie-scene.on .movie-starter{animation:movieStarterIn .6s cubic-bezier(.16,1.2,.3,1) both}
 @keyframes movieStarterIn{from{transform:translateY(12%)}to{transform:translateY(0)}}
-.movie-final-line{position:absolute;left:12px;right:12px;top:52%;z-index:4;text-align:center;font-size:clamp(22px,6.4vw,32px);font-weight:900;line-height:1.4;text-shadow:0 3px 14px #000,0 0 26px rgba(255,60,40,.55)}
 .movie-scene.on.shake{animation:movieShake .18s linear .3s 3,movieShake .18s linear 1.1s 3,movieShake .18s linear 1.9s 3}
 @keyframes movieShake{0%,100%{transform:translate(0,0)}25%{transform:translate(-2px,1px)}75%{transform:translate(2px,-1px)}}
 .movie-vs-wrap{position:absolute;inset:13% 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 10px}
@@ -142,7 +141,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 </style>
 </head>
 <body>
-<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v38</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
+<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v39</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
 <main>
 <nav class="tabs">
 <button class="tab active" data-tab="garage">GARAGE</button><button class="tab" data-tab="tuning">TUNING</button><button class="tab" data-tab="race">RACE</button><button class="tab" data-tab="scenario">SCENARIO</button>
@@ -578,42 +577,56 @@ function movieLineText(line,band){
   if(line&&line.alt_hidden&&hiddenStageUnlocked())text=line.alt_hidden;
   return line&&line.speaker!=='narration'?'「'+text+'」':text;
 }
+// Subtitle reading time (v39, Akki feedback: lines flowed too fast):
+// 0.12s per character, minimum 2.8s, cap 6s. Every line scene lasts at
+// least 2.8s, so the 0.6s avatar entrance always completes and the avatar
+// then holds fully in frame for >=2.2s before the scene changes.
+function movieLineDuration(text){return Math.max(2.8,Math.min(6,(text||'').length*0.12));}
+const MOVIE_TREE_DUR=2.6,MOVIE_VS_DUR=2.4;
 function buildPreMovie(battle,scene){
   const r=raceDef(battle),meta=MOVIE_META[battle];
   const band=trustBand(scenario_state.reputation);
   const lines=flattenDialogueLines(scene).filter(l=>l&&typeof l.text==='string');
   if(!lines.length)return null;
-  const duration=battle===1?15:lines.length>=10?15:lines.length>=8?14:13;
-  const introDur=2,vsDur=2.4,rest=lines.slice(1);
-  const weights=rest.map(l=>Math.max(14,Math.min(46,movieLineText(l,band).length)));
-  const wSum=weights.reduce((a,b)=>a+b,0)||1;
-  const avail=duration-introDur-vsDur;
-  const lastSpokenIdx=rest.map((l,i)=>l.speaker!=='narration'?i:-1).reduce((a,b)=>Math.max(a,b),-1);
-  const scenes=[{t:0,kind:'intro',narr:movieLineText(lines[0],band)}];
-  let t=introDur,spokenSeen=0;
-  rest.forEach((line,i)=>{
-    const dur=avail*weights[i]/wSum;
+  const scenes=[];
+  let t=0,spokenSeen=0,lastAvatar=null;
+  lines.forEach((line,i)=>{
     const text=movieLineText(line,band);
+    const dur=movieLineDuration(text);
     if(line.speaker==='narration'){
-      scenes.push({t,kind:'narr',narr:text});
+      scenes.push({t,dur,kind:i===0?'intro':'narr',narr:text});
     }else{
       spokenSeen++;
       const avatar=DIALOGUE_AVATARS[line.speaker]||DIALOGUE_AVATARS[r.opponent];
-      if(spokenSeen===1)scenes.push({t,kind:'split',name:line.name||'',line:text});
-      else if(i===lastSpokenIdx)scenes.push({t,kind:'tree',name:line.name||'',finalLine:text});
-      else scenes.push({t,kind:'rival',name:line.name||'',line:text,avatar,alt:line.name||''});
+      if(spokenSeen===1){
+        scenes.push({t,dur,kind:'split',name:line.name||'',line:text});
+        lastAvatar=null;
+      }else{
+        // Every spoken line, including the final one, is a subtitled scene
+        // with the speaker's own avatar and name. Entrance animation only
+        // when the speaker changes; same speaker stays fully in frame.
+        scenes.push({t,dur,kind:'rival',name:line.name||'',line:text,avatar,alt:line.name||'',enter:avatar!==lastAvatar});
+        lastAvatar=avatar;
+      }
     }
     t+=dur;
   });
+  // Christmas tree + starter Friday enter only AFTER the final dialogue
+  // line (and any trailing narration) has ended, with no dialogue text on
+  // screen, so it never looks as if Friday is speaking the opponent's line.
+  scenes.push({t,dur:MOVIE_TREE_DUR,kind:'tree',name:'',line:''});
+  t+=MOVIE_TREE_DUR;
   const oppCar='car-'+r.carId+'.webp';
   const vsCars=battle===7
     ?['car-raven.webp','car-mustang.webp','car-vortex.webp','car-zenith.webp']
     :['car-raven.webp',oppCar];
-  scenes.push({t:duration-vsDur,kind:'vs',
+  scenes.push({t,dur:MOVIE_VS_DUR,kind:'vs',
     title:battle===7?'AKKI vs ALL':'AKKI vs '+meta.en,
     sub:'RACE '+battle+' — '+meta.en+' // '+meta.tag,
     vsNames:battle===7?['AKKI','JARVIS·KIT·VISION']:['AKKI',meta.en],
     vsCars});
+  t+=MOVIE_VS_DUR;
+  const duration=Math.round(t*100)/100;
   return {duration,coversDialogue:'race0'+battle+'_pre',battle,
     roundLabel:'ROUND 0'+battle+' // NIGHT DRAGSTRIP',
     splitCars:[['left','car-raven.webp','AKKI'],['right',oppCar,meta.en]],
@@ -627,7 +640,7 @@ function buildEndingMovie(){
     splitCars:[['left','car-raven.webp','AKKI'],['right','car-vortex.webp','FRIDAY']],
     scenes:[
       {t:0,kind:'intro',narr:''},
-      {t:1.6,kind:'rival',name:'',line:'',avatar:'friday-starter.webp',alt:'フライデー'},
+      {t:1.6,dur:2.4,kind:'rival',name:'',line:'',avatar:'friday-starter.webp',alt:'フライデー',enter:true},
       {t:4,kind:'ending',title:'FIN',sub:'JARVIS DRAG RACING',names:'AKKI · JARVIS · KIT · VISION · FRIDAY'}
     ]};
 }
@@ -675,12 +688,13 @@ function buildMovieScenes(movie){
       });
       el.appendChild(wrap);
     }else if(sc.kind==='rival'){
-      el.appendChild(movieImg(sc.avatar||'avatar-jarvis.webp','movie-rival',sc.alt||sc.name||''));
+      el.appendChild(movieImg(sc.avatar||'avatar-jarvis.webp','movie-rival '+(sc.enter?'enter':'still'),sc.alt||sc.name||''));
     }else if(sc.kind==='tree'){
       const tree=document.createElement('div');tree.className='movie-tree-wrap';
       tree.innerHTML='<i></i><i></i><i></i>';el.appendChild(tree);
       el.appendChild(movieImg('friday-starter.webp','movie-starter','スターター：フライデー'));
-      const d=document.createElement('div');d.className='movie-final-line';d.textContent=sc.finalLine;el.appendChild(d);
+      // No dialogue text here: the final line already ended in its own
+      // subtitled scene before the starter entered (v39).
     }else if(sc.kind==='vs'){
       const wrap=document.createElement('div');wrap.className='movie-vs-wrap';
       const cars=document.createElement('div');cars.className='movie-vs-cars'+(sc.vsCars.length>2?' many':'');
@@ -710,12 +724,7 @@ function renderMovie(){
   st.scenes.forEach(x=>x.el.classList.toggle('on',x===cur));
   if(changed&&(cur.data.kind==='vs'||cur.data.kind==='ending')&&st.playing){const stage=$('movieStage');stage.classList.remove('flash');void stage.offsetWidth;stage.classList.add('flash');}
   const subName=$('movieSubName'),subLine=$('movieSubLine');
-  if(changed){subName.textContent=cur.data.name||'';subLine.textContent='';}
-  if(cur.data.line&&st.playing&&!cur.typed){
-    cur.typed=true;const text=cur.data.line;let i=0;
-    cur.typeTimer=setInterval(()=>{i++;subLine.textContent=text.slice(0,i);if(i>=text.length)clearInterval(cur.typeTimer);},38);
-  }
-  if(cur.data.line&&!st.playing&&cur.typed&&subLine.textContent.length<cur.data.line.length)subLine.textContent=cur.data.line;
+  if(changed){subName.textContent=cur.data.name||'';subLine.textContent=cur.data.line||'';} // full line at once: whole scene duration is reading time
   $('movieFill').style.width=(st.t/st.movie.duration*100)+'%';
   $('movieTime').textContent=st.t.toFixed(1)+' / '+st.movie.duration.toFixed(1)+'秒';
 }
@@ -731,7 +740,7 @@ function startMovie(movieId,movie,onDone){
   const seen=scenario_state.scenes_seen.includes(movieId);
   movieState={movieId,movie,t:0,playing:false,last:0,raf:null,seen,onDone,scenes:buildMovieScenes(movie)};
   $('movieSkip').classList.toggle('hidden',!seen); // first view: no skip (same rule as dialogue)
-  $('movieHint').textContent=seen?'スキップ可':'タップで再生';
+  $('movieHint').textContent=seen?'タップで次へ / スキップ可':'再生中タップで次へ';
   $('moviePlay').textContent='▶ 再生';
   $('movieSubName').textContent='';$('movieSubLine').textContent='';
   if($('movieRound'))$('movieRound').textContent=movie.roundLabel||'';
@@ -785,7 +794,21 @@ $('moviePlay').onclick=()=>{
   st.raf=requestAnimationFrame(movieLoop);
 };
 $('movieSkip').onclick=()=>{if(movieState&&movieState.seen)finishMovie();};
-globalThis.__movieTest={MOVIES,MOVIE_IDS,movieIdForRace,movieCoversDialogue,buildPreMovie,buildEndingMovie,playMovie,finishMovie,getState:()=>movieState};
+// Tap the stage to move to the next scene once the current line has had a
+// moment on screen. Scene durations are maximum reading time, so a fast
+// reader is never stuck waiting; this is not a skip (every scene is shown,
+// first-view no-skip rule unchanged).
+function advanceMovieScene(){
+  const st=movieState;if(!st||st.pending||!st.playing||!st.scenes)return false;
+  let cur=st.scenes[0];st.scenes.forEach(x=>{if(st.t>=x.data.t)cur=x;});
+  if(st.t-cur.data.t<0.8)return false; // guard against accidental double-taps
+  const next=st.scenes.find(x=>x.data.t>st.t+0.001);
+  if(!next){st.t=st.movie.duration;renderMovie();finishMovie();return true;}
+  st.t=next.data.t;st.last=0;renderMovie();movieSound(st.t);
+  return true;
+}
+$('movieStage').onclick=()=>advanceMovieScene();
+globalThis.__movieTest={MOVIES,MOVIE_IDS,movieIdForRace,movieCoversDialogue,movieLineDuration,buildPreMovie,buildEndingMovie,playMovie,finishMovie,advanceMovieScene,getState:()=>movieState};
 globalThis.__scenarioTest={SCENARIO_RACES,hiddenStageUnlocked,allMainRacesWon,race7Ranking,validateScenario,processScenarioFinish,syncScenarioFlags,getState:()=>scenario_state,setState:v=>{scenario_state=v;},setRace:v=>{race=v;},getRace:()=>race,getMoney:()=>money};
 globalThis.__dialogueTest={trustBand,dialogueSceneId,resolveDialogueLine,flattenDialogueLines,playDialogue,advanceDialogue,finishDialogue,getState:()=>dialogueState,setData:d=>{dialogueData=d;}};
 function switchTab(t){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==t));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));}
