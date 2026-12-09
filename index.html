@@ -87,7 +87,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 </style>
 </head>
 <body>
-<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v33</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
+<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v34</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
 <main>
 <nav class="tabs">
 <button class="tab active" data-tab="garage">GARAGE</button><button class="tab" data-tab="tuning">TUNING</button><button class="tab" data-tab="race">RACE</button><button class="tab" data-tab="scenario">SCENARIO</button>
@@ -408,7 +408,7 @@ $('dialogueSkip').onclick=e=>{e.stopPropagation();if(dialogueState&&dialogueStat
 
 // ---- Pre-race movies (stills + CSS motion graphics; reusable for 9 movies) ----
 const MOVIES={
-  movie_race01_pre:{duration:15,scenes:[
+  movie_race01_pre:{duration:15,coversDialogue:'race01_pre',scenes:[
     {t:0,narr:'港の夜。<br>ガレージの前に、<br>一台だけ灯りがついていた。'},
     {t:2.6,img:'avatar-jarvis.webp',imgClass:'avatar movie-zoom',alt:'ジャービス',name:'ジャービス',line:'「やあ、待ってたよ。招待状を持ってきたのは、君だよね？」'},
     {t:5.8,img:'avatar-jarvis.webp',imgClass:'avatar movie-pan',alt:'ジャービス',name:'ジャービス',line:'「僕はジャービス。ここの案内役。入るには、一本走ってもらう決まりなんだ。」'},
@@ -419,6 +419,7 @@ const MOVIES={
 };
 let movieState=null,movieAudio=null;
 function movieIdForRace(raceIndex,phase){return (raceIndex===0&&phase==='pre')?'movie_race01_pre':null;}
+function movieCoversDialogue(movieId,sceneId){const m=MOVIES[movieId];return !!(m&&sceneId&&m.coversDialogue===sceneId);}
 function movieEngineTone(at,dur,f0,f1){if(!movieAudio)return;try{const o=movieAudio.createOscillator(),g=movieAudio.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f0,movieAudio.currentTime+at);o.frequency.exponentialRampToValueAtTime(f1,movieAudio.currentTime+at+dur);g.gain.setValueAtTime(.0001,movieAudio.currentTime+at);g.gain.exponentialRampToValueAtTime(.06,movieAudio.currentTime+at+.08);g.gain.exponentialRampToValueAtTime(.0001,movieAudio.currentTime+at+dur);o.connect(g).connect(movieAudio.destination);o.start(movieAudio.currentTime+at);o.stop(movieAudio.currentTime+at+dur+.05);}catch(e){}}
 function movieSound(){try{movieAudio=movieAudio||new (window.AudioContext||window.webkitAudioContext)();movieAudio.resume();movieEngineTone(0,1.2,55,90);movieEngineTone(8.8,1.4,70,180);movieEngineTone(13.2,.8,90,240);}catch(e){}}
 function buildMovieScenes(movie){
@@ -461,7 +462,7 @@ function movieLoop(now){
 function playMovie(movieId,onDone){
   const done=typeof onDone==='function'?onDone:()=>{};
   const movie=MOVIES[movieId];
-  if(!movie||movieState||!$('movieOverlay')){done();return false;} // fail-safe: proceed without movie
+  if(!movie||movieState||!$('movieOverlay')){done(false);return false;} // fail-safe: no movie -> caller shows dialogue as before
   try{
     const seen=scenario_state.scenes_seen.includes(movieId);
     movieState={movieId,movie,t:0,playing:false,last:0,raf:null,seen,onDone:done,scenes:buildMovieScenes(movie)};
@@ -471,7 +472,7 @@ function playMovie(movieId,onDone){
     $('movieOverlay').classList.remove('hidden');
     renderMovie();
     return true;
-  }catch(e){movieState=null;done();return false;}
+  }catch(e){movieState=null;done(false);return false;}
 }
 function finishMovie(){
   const st=movieState;if(!st)return;
@@ -479,11 +480,16 @@ function finishMovie(){
   st.scenes.forEach(x=>{if(x.typeTimer)clearInterval(x.typeTimer);});
   movieState=null;
   $('movieOverlay').classList.add('hidden');
-  if(!scenario_state.scenes_seen.includes(st.movieId)){
-    scenario_state.scenes_seen.push(st.movieId);
-    saveScenario(); // kept on restart; no effect on win/loss, trust, rewards, loss_count
-  }
-  st.onDone();
+  // Movie already covers the pre-race dialogue: mark both seen (kept on restart;
+  // no effect on win/loss, trust, rewards, loss_count), save once if changed.
+  let seenChanged=false;
+  [st.movieId,st.movie.coversDialogue].forEach(id=>{
+    if(id&&SCENE_SEEN_IDS.includes(id)&&!scenario_state.scenes_seen.includes(id)){
+      scenario_state.scenes_seen.push(id);seenChanged=true;
+    }
+  });
+  if(seenChanged)saveScenario();
+  st.onDone(true);
 }
 $('moviePlay').onclick=()=>{
   const st=movieState;if(!st)return;
@@ -493,7 +499,7 @@ $('moviePlay').onclick=()=>{
   st.raf=requestAnimationFrame(movieLoop);
 };
 $('movieSkip').onclick=()=>{if(movieState&&movieState.seen)finishMovie();};
-globalThis.__movieTest={MOVIES,movieIdForRace,playMovie,finishMovie,getState:()=>movieState};
+globalThis.__movieTest={MOVIES,movieIdForRace,movieCoversDialogue,playMovie,finishMovie,getState:()=>movieState};
 globalThis.__dialogueTest={trustBand,dialogueSceneId,resolveDialogueLine,flattenDialogueLines,playDialogue,advanceDialogue,finishDialogue,getState:()=>dialogueState,setData:d=>{dialogueData=d;}};
 function switchTab(t){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==t));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
@@ -538,7 +544,13 @@ $('scenarioStage02Start').onclick=()=>{
   const raceIndex=Math.min(scenario_state.stage_02_race_index,2);
   const sceneId=dialogueSceneId(raceIndex,'pre');
   switchTab('race');
-  playMovie(movieIdForRace(raceIndex,'pre'),()=>playDialogue(sceneId,()=>startRace('stage_02')));
+  const movieId=movieIdForRace(raceIndex,'pre');
+  playMovie(movieId,played=>{
+    // Played/skipped movie already told this scene: go straight to the race.
+    // Movie absent/failed: show the dialogue exactly as before.
+    if(played&&movieCoversDialogue(movieId,sceneId))startRace('stage_02');
+    else playDialogue(sceneId,()=>startRace('stage_02'));
+  });
 };
 $('carList').onclick=e=>{let b=e.target.closest('[data-car]');if(!b)return;let c=cars.find(x=>x.id===b.dataset.car);if(!owned.has(c.id)){if(money<c.price)return alert('資金が足りません');money-=c.price;owned.add(c.id)}selected=c.id;saveGame();render()};
 $('upgradeList').onclick=e=>{let b=e.target.closest('[data-up]');if(!b)return;let p=parts.find(x=>x.id===b.dataset.up),lv=level(p.id),cost=p.base*(lv+1);if(lv>=5||money<cost)return alert('資金またはレベルが不足しています');money-=cost;levels[selected+'_'+p.id]=lv+1;saveGame();render()};
