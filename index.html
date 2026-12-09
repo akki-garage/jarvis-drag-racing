@@ -52,10 +52,17 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 .starter.swing{animation:swingdown .55s ease}
 .starter-plate{margin-top:2px;display:inline-block;background:#101214e6;color:#f2f0eb;border:1px solid #6b7280;border-radius:4px;font-size:9px;font-weight:800;letter-spacing:.18em;padding:2px 7px}
 @media(min-width:700px){.starter{height:200px}}
+.dialogue-overlay{position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,#101216f2,#191b1ff5);display:flex;align-items:center;justify-content:center;padding:14px}
+.dialogue-box{width:min(480px,100%);max-height:94vh;overflow:auto;background:linear-gradient(145deg,#26292f,#17191c);border:1px solid #4a5058;border-radius:16px;padding:16px;box-shadow:0 18px 50px #000c;text-align:center}
+.dialogue-avatar{width:min(62vw,260px);height:min(52vh,340px);object-fit:cover;object-position:top center;border-radius:12px;border:1px solid #4a5058;background:#101216}
+.dialogue-name{margin:12px 0 6px;font-weight:900;letter-spacing:.14em;color:var(--accent);min-height:1.4em}
+.dialogue-text{min-height:84px;font-size:18px;line-height:1.75;text-align:left;background:#101216;border:1px solid #33373d;border-radius:12px;padding:14px;white-space:pre-wrap}
+.dialogue-actions{display:flex;gap:9px;align-items:center;margin-top:12px}.dialogue-actions .small{flex:1;text-align:left}
+.dialogue-skip{border:1px solid #6b7280;background:#26384a;color:var(--text);border-radius:10px;padding:10px 18px;font-weight:800}
 </style>
 </head>
 <body>
-<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v30</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
+<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v31</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
 <main>
 <nav class="tabs">
 <button class="tab active" data-tab="garage">GARAGE</button><button class="tab" data-tab="tuning">TUNING</button><button class="tab" data-tab="race">RACE</button><button class="tab" data-tab="scenario">SCENARIO</button>
@@ -127,6 +134,14 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
   </div>
 </section>
 </main>
+<div id="dialogueOverlay" class="dialogue-overlay hidden" role="dialog" aria-modal="true" aria-label="シナリオ会話">
+  <div class="dialogue-box">
+    <img id="dialogueAvatar" class="dialogue-avatar" src="avatar-jarvis.webp" alt="">
+    <div id="dialogueName" class="dialogue-name"></div>
+    <div id="dialogueText" class="dialogue-text"></div>
+    <div class="dialogue-actions"><span class="small">タップで次へ</span><button id="dialogueSkip" class="dialogue-skip hidden">SKIP</button></div>
+  </div>
+</div>
 <footer>JARVIS DRAG RACING · Original fan-inspired prototype, not affiliated with CSR Racing.</footer>
 <script>
 const cars=[
@@ -151,6 +166,7 @@ const SCENARIO_STAGES={
     {id:'race3',name:'最終選抜レース',carId:'mustang',dist:402,targetTime:5.260,rewardBonus:5000}
   ]}
 };
+const DIALOGUE_SCENE_IDS=['race01_pre','race01_win','race01_lose','race02_pre','race02_win','race02_lose','race03_pre','race03_win','race03_lose'];
 function defaultScenarioState(){return{
   version:2,
   current_stage_id:'stage_00',
@@ -203,7 +219,7 @@ function validateScenario(d){
   st.stage_02_results.forEach(r=>{if(r.cleared&&!st.stage_02_rewarded_races.includes(r.race_id))st.stage_02_rewarded_races.push(r.race_id)});
   st.reputation=Number.isFinite(d.reputation)?Math.max(0,Math.min(100,Math.round(d.reputation))):50;
   st.loss_count=(Number.isSafeInteger(d.loss_count)&&d.loss_count>=0)?d.loss_count:0;
-  st.scenes_seen=Array.isArray(d.scenes_seen)?[...new Set(d.scenes_seen.filter(x=>typeof x==='string'))]:[];
+  st.scenes_seen=Array.isArray(d.scenes_seen)?[...new Set(d.scenes_seen.filter(x=>DIALOGUE_SCENE_IDS.includes(x)))]:[];
   if(st.stage_02_cleared){st.stage_01_cleared=true;st.stage_01_unlocked=true;st.stage_02_unlocked=true;st.current_stage_id='stage_02_clear';st.stage_02_race_index=3;}
   if(st.stage_01_cleared){st.stage_01_unlocked=true;st.stage_02_unlocked=true;if(st.current_stage_id==='stage_00'||st.current_stage_id==='stage_01'||st.current_stage_id==='stage_01_clear')st.current_stage_id='stage_02';}
   if(!st.stage_02_cleared&&st.stage_02_race_index>2)st.stage_02_race_index=2;
@@ -281,6 +297,76 @@ function render(){
  $('upgradeList').innerHTML=parts.map(p=>{let lv=level(p.id),cost=p.base*(lv+1);return `<div class="carrow"><div><b>${p.name}</b><div class="small">LEVEL ${lv}/5 · ${p.power?`+${p.power} hp / level`:'handling & drivetrain'}</div></div><button class="primary" data-up="${p.id}" ${lv>=5?'disabled':''}>¢ ${fmt(cost)}</button></div>`}).join('');
  $('gear').value=gearRatio;$('gearValue').textContent=gearRatio.toFixed(2);$('grip').value=grip;$('gripValue').textContent=['','低','標準','高'][grip];
 }
+
+// ---- Scenario dialogue (battles 1-3) ----
+const DIALOGUE_AVATARS={jarvis:'avatar-jarvis.webp',kit:'avatar-kit.webp',vision:'avatar-vision.webp',friday:'friday-starter.webp'};
+let dialogueData=null,dialogueLoadPromise=null,dialogueState=null;
+function trustBand(reputation){const r=Number.isFinite(reputation)?reputation:50;return r<=34?'low':r<=65?'mid':'high';}
+function dialogueSceneId(raceIndex,phase){const b=raceIndex+1;if(b<1||b>3||!['pre','win','lose'].includes(phase))return null;return 'race0'+b+'_'+phase;}
+function resolveDialogueLine(line,band){if(line&&line.trust&&(band==='low'||band==='high')&&typeof line.trust[band]==='string')return line.trust[band];return line?line.text:'';}
+function flattenDialogueLines(scene){
+  const out=[];const interrupts=Array.isArray(scene.interrupts)?scene.interrupts:[];
+  (Array.isArray(scene.lines)?scene.lines:[]).forEach((line,i)=>{
+    out.push(line);
+    interrupts.filter(x=>x&&x.after_line===line.id).forEach(x=>{(Array.isArray(x.lines)?x.lines:[]).forEach(l=>out.push(l));});
+  });
+  return out;
+}
+function loadDialogue(){
+  if(dialogueData)return Promise.resolve(dialogueData);
+  if(dialogueLoadPromise)return dialogueLoadPromise;
+  dialogueLoadPromise=fetch('./scenario-dialogue.json').then(r=>{if(!r.ok)throw new Error('dialogue fetch '+r.status);return r.json();})
+    .then(d=>{if(!d||!Array.isArray(d.scenes))throw new Error('dialogue format');dialogueData=d;return d;})
+    .catch(()=>{dialogueLoadPromise=null;return null;}); // fail-open: race proceeds without dialogue
+  return dialogueLoadPromise;
+}
+function playDialogue(sceneId,onDone){
+  const done=typeof onDone==='function'?onDone:()=>{};
+  if(!DIALOGUE_SCENE_IDS.includes(sceneId)||dialogueState){done();return Promise.resolve(false);}
+  return loadDialogue().then(data=>{
+    const scene=data&&data.scenes.find(x=>x&&x.id===sceneId);
+    const lines=scene?flattenDialogueLines(scene).filter(l=>l&&typeof l.text==='string'):[];
+    if(!scene||!lines.length){done();return false;}
+    const seen=scenario_state.scenes_seen.includes(sceneId);
+    const band=trustBand(scenario_state.reputation);
+    dialogueState={sceneId,lines,index:0,seen,band,typing:false,timer:null,onDone:done,fullText:''};
+    const overlay=$('dialogueOverlay'),skip=$('dialogueSkip');
+    skip.classList.toggle('hidden',!seen); // first view: no skip
+    overlay.classList.remove('hidden');
+    showDialogueLine();
+    return true;
+  }).catch(()=>{done();return false;});
+}
+function showDialogueLine(){
+  const st=dialogueState;if(!st)return;
+  const line=st.lines[st.index];
+  const avatar=DIALOGUE_AVATARS[line.speaker]||DIALOGUE_AVATARS[st.sceneId.slice(0,6)==='race01'?'jarvis':st.sceneId.slice(0,6)==='race02'?'kit':'vision'];
+  $('dialogueAvatar').src=avatar;
+  $('dialogueName').textContent=line.name||'';
+  st.fullText=resolveDialogueLine(line,st.band);
+  const el=$('dialogueText');el.textContent='';st.typing=true;
+  let i=0;clearInterval(st.timer);
+  st.timer=setInterval(()=>{i++;el.textContent=st.fullText.slice(0,i);if(i>=st.fullText.length){clearInterval(st.timer);st.typing=false;}},24);
+}
+function finishDialogue(){
+  const st=dialogueState;if(!st)return;
+  clearInterval(st.timer);dialogueState=null;
+  $('dialogueOverlay').classList.add('hidden');
+  if(!st.seen&&!scenario_state.scenes_seen.includes(st.sceneId)){
+    scenario_state.scenes_seen.push(st.sceneId);
+    saveScenario(); // scenes_seen persists; kept on restart (restart does not clear it)
+  }
+  st.onDone();
+}
+function advanceDialogue(){
+  const st=dialogueState;if(!st)return;
+  if(st.typing){clearInterval(st.timer);st.typing=false;$('dialogueText').textContent=st.fullText;return;}
+  st.index++;
+  if(st.index>=st.lines.length)finishDialogue();else showDialogueLine();
+}
+$('dialogueOverlay').onclick=()=>advanceDialogue();
+$('dialogueSkip').onclick=e=>{e.stopPropagation();if(dialogueState&&dialogueState.seen)finishDialogue();};
+globalThis.__dialogueTest={trustBand,dialogueSceneId,resolveDialogueLine,flattenDialogueLines,playDialogue,advanceDialogue,finishDialogue,getState:()=>dialogueState,setData:d=>{dialogueData=d;}};
 function switchTab(t){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==t));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 $('scenarioContinue').onclick=()=>{
@@ -320,9 +406,10 @@ $('scenarioStart').onclick=()=>{
   startRace('stage_01');
 };
 $('scenarioStage02Start').onclick=()=>{
-  if(!scenario_state.stage_02_unlocked||scenario_state.stage_02_cleared)return;
+  if(!scenario_state.stage_02_unlocked||scenario_state.stage_02_cleared||dialogueState)return;
+  const sceneId=dialogueSceneId(Math.min(scenario_state.stage_02_race_index,2),'pre');
   switchTab('race');
-  startRace('stage_02');
+  playDialogue(sceneId,()=>startRace('stage_02'));
 };
 $('carList').onclick=e=>{let b=e.target.closest('[data-car]');if(!b)return;let c=cars.find(x=>x.id===b.dataset.car);if(!owned.has(c.id)){if(money<c.price)return alert('資金が足りません');money-=c.price;owned.add(c.id)}selected=c.id;saveGame();render()};
 $('upgradeList').onclick=e=>{let b=e.target.closest('[data-up]');if(!b)return;let p=parts.find(x=>x.id===b.dataset.up),lv=level(p.id),cost=p.base*(lv+1);if(lv>=5||money<cost)return alert('資金またはレベルが不足しています');money-=cost;levels[selected+'_'+p.id]=lv+1;saveGame();render()};
@@ -404,25 +491,27 @@ function finish(){
     `${judged.toFixed(3)} SEC<br>
     <span class="small">BASE ¢ ${fmt(baseReward)} · TIME BONUS +¢ ${fmt(timeBonus)}<br>
     FINISH · REWARD ¢ ${fmt(reward)}</span>`;
+  let dialogueScene=null;
   if(scenario_race_active&&race.scenarioStage){
-    processScenarioFinish(judged);
+    dialogueScene=processScenarioFinish(judged);
     scenario_race_active=false;
     renderScenario();
   }
   $('raceButton').disabled=false;
   $('raceButton').textContent='RACE AGAIN';
   $('raceMessage').textContent='ゴール！速いタイムほどタイムボーナスが増えます。もう一度走るか、チューニングしてタイムを縮めよう。';
+  if(dialogueScene)playDialogue(dialogueScene,()=>{});
 }
 function processScenarioFinish(judged){
   const st=scenario_state;
   if(!Number.isFinite(judged)){
     $('result').innerHTML+='<br><span style="color:var(--red)">SCENARIO · RETRY</span>';
     renderScenario();
-    return;
+    return null;
   }
-  if(race.scenarioStage==='stage_02'&&st.stage_02_cleared){renderScenario();return;}
+  if(race.scenarioStage==='stage_02'&&st.stage_02_cleared){renderScenario();return null;}
   const snapshot=JSON.parse(JSON.stringify(st));
-  let bonusDue=false,bonusRace=null,scenarioHtml='';
+  let bonusDue=false,bonusRace=null,scenarioHtml='',dialogueScene=null;
   if(race.scenarioStage==='stage_01'){
     const cleared=judged<=SCENARIO_TARGET_TIME;
     if(st.best_time===null||judged<st.best_time)st.best_time=judged;
@@ -440,8 +529,10 @@ function processScenarioFinish(judged){
     }
   }else if(race.scenarioStage==='stage_02'){
     const def=SCENARIO_STAGES.stage_02;
-    const r=def.races[Math.min(st.stage_02_race_index,2)];
+    const raceIndex=Math.min(st.stage_02_race_index,2);
+    const r=def.races[raceIndex];
     const cleared=judged<=r.targetTime;
+    dialogueScene=dialogueSceneId(raceIndex,cleared?'win':'lose');
     st.stage_02_results.push({race_id:r.id,time:judged,shift_misses:race.shiftMisses,transmission:race.mode,nitro_used:race.nitroUsed,cleared});
     if(cleared){
       st.reputation=Math.min(100,st.reputation+5);
@@ -475,13 +566,14 @@ function processScenarioFinish(judged){
     for(const k of Object.keys(snapshot))st[k]=snapshot[k];
     $('result').innerHTML+='<br><span style="color:var(--red)">SAVE ERROR · RETRY</span><br><span class="small">進行状況を保存できなかったため、結果は記録されませんでした。もう一度挑戦できます。</span>';
     renderScenario();
-    return;
+    return null; // rollback: no dialogue
   }
   $('result').innerHTML+=scenarioHtml;
   if(bonusDue&&bonusRace){
     money+=bonusRace.rewardBonus;saveGame();$('money').textContent=fmt(money);
   }
   renderScenario();
+  return dialogueScene;
 }
 function stepPhysics(dt){
   const prevMeters=race.meters,prevElapsed=race.elapsed;
