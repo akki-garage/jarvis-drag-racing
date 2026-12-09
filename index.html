@@ -55,7 +55,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 </style>
 </head>
 <body>
-<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v29</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
+<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v30</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
 <main>
 <nav class="tabs">
 <button class="tab active" data-tab="garage">GARAGE</button><button class="tab" data-tab="tuning">TUNING</button><button class="tab" data-tab="race">RACE</button><button class="tab" data-tab="scenario">SCENARIO</button>
@@ -123,6 +123,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
       <p>招待選抜戦を突破した。次の招待が届くまで、ガレージでマシンを整えておこう。</p>
     </div>
     <p class="small" id="scenarioStatus">進行状況：Stage 00</p>
+    <button class="danger wide hidden" id="restartScenario">シナリオを最初からやり直す</button>
   </div>
 </section>
 </main>
@@ -162,7 +163,9 @@ function defaultScenarioState(){return{
   stage_02_race_index:0,
   stage_02_results:[],
   stage_02_rewarded_races:[],
-  reputation:50
+  reputation:50,
+  loss_count:0,
+  scenes_seen:[]
 };}
 let scenario_state=defaultScenarioState();
 let scenario_save_future=false;
@@ -199,6 +202,8 @@ function validateScenario(d){
   // 旧セーブ互換：勝利記録があるレースは報酬付与済みとみなす
   st.stage_02_results.forEach(r=>{if(r.cleared&&!st.stage_02_rewarded_races.includes(r.race_id))st.stage_02_rewarded_races.push(r.race_id)});
   st.reputation=Number.isFinite(d.reputation)?Math.max(0,Math.min(100,Math.round(d.reputation))):50;
+  st.loss_count=(Number.isSafeInteger(d.loss_count)&&d.loss_count>=0)?d.loss_count:0;
+  st.scenes_seen=Array.isArray(d.scenes_seen)?[...new Set(d.scenes_seen.filter(x=>typeof x==='string'))]:[];
   if(st.stage_02_cleared){st.stage_01_cleared=true;st.stage_01_unlocked=true;st.stage_02_unlocked=true;st.current_stage_id='stage_02_clear';st.stage_02_race_index=3;}
   if(st.stage_01_cleared){st.stage_01_unlocked=true;st.stage_02_unlocked=true;if(st.current_stage_id==='stage_00'||st.current_stage_id==='stage_01'||st.current_stage_id==='stage_01_clear')st.current_stage_id='stage_02';}
   if(!st.stage_02_cleared&&st.stage_02_race_index>2)st.stage_02_race_index=2;
@@ -262,6 +267,11 @@ function renderScenario(){
   if(st.best_time!==null){
     $('scenarioStatus').textContent+=' · BEST '+st.best_time.toFixed(3)+' SEC';
   }
+  const restartButton=$('restartScenario');
+  if(restartButton){
+    restartButton.classList.toggle('hidden',!st.stage_01_cleared);
+    restartButton.disabled=scenario_race_active;
+  }
 }
 function render(){
  $('money').textContent=fmt(money);$('carName').textContent=car().name;$('carDesc').textContent=car().desc;$('garageCar').style.setProperty('--car',car().color);$('garageCarImg').src='car-'+car().id+'.webp';$('trackCarImg').src='car-'+car().id+'-rear.webp';$('trackCar').style.setProperty('--car',car().color);$('vmark').style.background=car().color;
@@ -279,6 +289,31 @@ $('scenarioContinue').onclick=()=>{
   saveScenario();
   renderScenario();
 };
+$('restartScenario').onclick=()=>{
+  if(scenario_race_active)return;
+  if(!scenario_state.stage_01_cleared)return;
+  if(!confirm('Stage 02の進行状況をリセットして、最初からやり直しますか？\n\n信頼度と敗北回数は初期化されます。\n所持金・ベストタイム・獲得済み報酬は維持されます。'))return;
+  const snapshot=JSON.parse(JSON.stringify(scenario_state));
+  const st=scenario_state;
+  st.stage_01_unlocked=true;
+  st.stage_01_cleared=true;
+  st.current_stage_id='stage_02';
+  st.stage_02_unlocked=true;
+  st.stage_02_cleared=false;
+  st.stage_02_rewarded=false;
+  st.stage_02_race_index=0;
+  st.reputation=50;
+  st.loss_count=0;
+  // 維持: money / best_time / stage_02_results / stage_02_rewarded_races / scenes_seen
+  if(!saveScenario()){
+    scenario_state=snapshot;
+    renderScenario();
+    alert('保存に失敗しました。進行状況は変更されていません。');
+    return;
+  }
+  renderScenario();
+  alert('Stage 02を最初から再開します。');
+};
 $('scenarioStart').onclick=()=>{
   if(!scenario_state.stage_01_unlocked||scenario_state.stage_01_cleared)return;
   switchTab('race');
@@ -295,10 +330,11 @@ $('gear').oninput=e=>{$('gearValue').textContent=(+e.target.value).toFixed(2)};
 $('grip').oninput=e=>{$('gripValue').textContent=['','低','標準','高'][+e.target.value]};
 $('saveSetup').onclick=()=>{gearRatio=+$('gear').value;grip=+$('grip').value;saveGame();alert('セッティングを保存しました')};
 function resetRace(){if(raf)cancelAnimationFrame(raf);race=null;last=0;physicsAccumulator=0;$('speed').textContent='0';$('gearNow').textContent='N';$('distanceNow').textContent='0';$('rpmText').textContent='0';$('rpmFill').style.width='0%';$('trackCar').style.bottom='28px';$('trackCar').style.transform='translateX(-50%) scale(1)';$('vfill').style.height='0%';$('vmark').style.bottom='0%';$('raceButton').disabled=false;$('raceButton').textContent='RACE START';$('nitro').disabled=true;$('result').classList.add('hidden');$('raceMessage').textContent='レースを開始するとカウントダウンが始まります。MTはシフトボタンで変速します。';$('shiftHint').textContent='スタート準備';['l1','l2','l3'].forEach(x=>$(x).classList.remove('on'));const si=$('starterImg');if(si){si.src='friday-starter.webp';si.classList.remove('swing')}}
-$('resetRace').onclick=resetRace;
+$('resetRace').onclick=()=>{resetRace();scenario_race_active=false;renderScenario();};
 function startRace(scenarioStage=null){
   resetRace();
   scenario_race_active=!!scenarioStage;
+  renderScenario();
   let mode=$('transmission').value;
   let dist,racePower,raceDrag,raceGearRatio,raceGrip,targetTime=null,raceLabel='準備…';
   if(scenarioStage==='stage_02'){
@@ -346,6 +382,7 @@ function finish(){
     $('result').classList.remove('hidden');
     $('result').innerHTML='INVALID TIME<br><span class="small">SCENARIO · RETRY</span>';
     scenario_race_active=false;
+    renderScenario();
     $('raceButton').disabled=false;
     $('raceButton').textContent='RACE AGAIN';
     $('raceMessage').textContent='タイムを計測できませんでした。もう一度走ってください。';
@@ -370,6 +407,7 @@ function finish(){
   if(scenario_race_active&&race.scenarioStage){
     processScenarioFinish(judged);
     scenario_race_active=false;
+    renderScenario();
   }
   $('raceButton').disabled=false;
   $('raceButton').textContent='RACE AGAIN';
@@ -426,6 +464,7 @@ function processScenarioFinish(judged){
       }
     }else{
       st.reputation=Math.max(0,st.reputation-2);
+      st.loss_count++;
       scenarioHtml=
         `<br><span style="color:var(--red)">SCENARIO · RETRY</span>
         <br><span class="small">目標タイムに届かなかった。同じレースに再挑戦できます。</span>`;
