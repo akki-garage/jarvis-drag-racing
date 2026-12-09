@@ -59,10 +59,35 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 .dialogue-text{min-height:84px;font-size:18px;line-height:1.75;text-align:left;background:#101216;border:1px solid #33373d;border-radius:12px;padding:14px;white-space:pre-wrap}
 .dialogue-actions{display:flex;gap:9px;align-items:center;margin-top:12px}.dialogue-actions .small{flex:1;text-align:left}
 .dialogue-skip{border:1px solid #6b7280;background:#26384a;color:var(--text);border-radius:10px;padding:10px 18px;font-weight:800}
+
+.movie-overlay{position:fixed;inset:0;z-index:60;background:#0b0d10f5;display:flex;align-items:center;justify-content:center;padding:12px}
+.movie-wrap{width:min(480px,100%)}
+.movie-stage{position:relative;width:100%;aspect-ratio:3/4;max-height:68vh;background:linear-gradient(#101722 0%,#1a2433 42%,#2a2f36 62%,#15171a 100%);border-radius:14px;overflow:hidden;border:1px solid #333;color:#f2f2f2}
+.movie-strip{position:absolute;left:0;right:0;bottom:0;height:38%;background:repeating-linear-gradient(90deg,#22262c 0 46px,#262b32 46px 92px);transform:perspective(300px) rotateX(52deg);transform-origin:bottom}
+.movie-lane{position:absolute;left:50%;bottom:0;width:6px;height:38%;background:repeating-linear-gradient(#e8e3d5 0 18px,transparent 18px 34px);transform:translateX(-50%)}
+.movie-lights{position:absolute;top:9%;left:0;right:0;display:flex;justify-content:space-around;opacity:.9}
+.movie-lights i{width:10px;height:10px;border-radius:50%;background:#ffd98a;box-shadow:0 0 22px 8px rgba(255,205,110,.55)}
+.movie-scene{position:absolute;inset:0;opacity:0;transition:opacity .45s;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:18px 22px;text-align:center;pointer-events:none}
+.movie-scene.on{opacity:1}
+.movie-narr{font-size:19px;line-height:1.8;text-shadow:0 2px 10px #000}
+.movie-scene img.avatar{width:50%;max-width:220px;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.65)}
+.movie-zoom{animation:movieZoom 3.2s ease forwards}@keyframes movieZoom{from{transform:scale(1.06) translateY(8px)}to{transform:scale(1.16) translateY(-4px)}}
+.movie-pan{animation:moviePan 3s ease forwards}@keyframes moviePan{from{transform:translateX(18px) scale(1.05)}to{transform:translateX(-18px) scale(1.12)}}
+.movie-scene img.car{width:86%;margin-top:36px;max-width:410px;filter:drop-shadow(0 16px 18px rgba(0,0,0,.7))}
+.movie-scene img.starter{width:34%;max-width:150px;border-radius:10px}
+.movie-name{margin-top:12px;font-weight:800;letter-spacing:.18em;color:#ffd98a}
+.movie-line{margin-top:8px;font-size:18px;line-height:1.65;font-weight:700;text-shadow:0 2px 10px #000;min-height:66px}
+.movie-vs{font-size:54px;font-weight:900;letter-spacing:.08em}
+.movie-title{font-size:30px;font-weight:900;line-height:1.35}
+.movie-sub{margin-top:10px;color:#cfd6df;line-height:1.7}
+.movie-bar{height:8px;background:#262c35;border-radius:99px;margin-top:12px;overflow:hidden}.movie-fill{height:100%;width:0;background:#e8b34b}
+.movie-meta{display:flex;justify-content:space-between;color:#aeb7c2;font-size:13px;margin-top:6px}
+.movie-controls{display:flex;gap:8px;margin-top:12px}
+.movie-controls button{flex:1;padding:12px 8px;border-radius:10px;border:1px solid #444;background:#1c2129;color:#fff;font-size:15px;font-weight:700}
 </style>
 </head>
 <body>
-<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v31</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
+<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v32</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
 <main>
 <nav class="tabs">
 <button class="tab active" data-tab="garage">GARAGE</button><button class="tab" data-tab="tuning">TUNING</button><button class="tab" data-tab="race">RACE</button><button class="tab" data-tab="scenario">SCENARIO</button>
@@ -142,6 +167,18 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
     <div class="dialogue-actions"><span class="small">タップで次へ</span><button id="dialogueSkip" class="dialogue-skip hidden">SKIP</button></div>
   </div>
 </div>
+
+<div id="movieOverlay" class="movie-overlay hidden" role="dialog" aria-modal="true" aria-label="対戦前ムービー">
+  <div class="movie-wrap">
+    <div class="movie-stage" id="movieStage">
+      <div class="movie-lights"><i></i><i></i><i></i><i></i></div><div class="movie-strip"></div><div class="movie-lane"></div>
+      <div id="movieScenes"></div>
+    </div>
+    <div class="movie-bar"><div class="movie-fill" id="movieFill"></div></div>
+    <div class="movie-meta"><span id="movieTime">0.0 / 15.0秒</span><span id="movieHint">タップで再生</span></div>
+    <div class="movie-controls"><button id="moviePlay">▶ 再生</button><button id="movieSkip" class="hidden">スキップ ≫</button></div>
+  </div>
+</div>
 <footer>JARVIS DRAG RACING · Original fan-inspired prototype, not affiliated with CSR Racing.</footer>
 <script>
 const cars=[
@@ -167,6 +204,8 @@ const SCENARIO_STAGES={
   ]}
 };
 const DIALOGUE_SCENE_IDS=['race01_pre','race01_win','race01_lose','race02_pre','race02_win','race02_lose','race03_pre','race03_win','race03_lose'];
+const MOVIE_IDS=['movie_race01_pre'];
+const SCENE_SEEN_IDS=[...DIALOGUE_SCENE_IDS,...MOVIE_IDS];
 function defaultScenarioState(){return{
   version:2,
   current_stage_id:'stage_00',
@@ -219,7 +258,7 @@ function validateScenario(d){
   st.stage_02_results.forEach(r=>{if(r.cleared&&!st.stage_02_rewarded_races.includes(r.race_id))st.stage_02_rewarded_races.push(r.race_id)});
   st.reputation=Number.isFinite(d.reputation)?Math.max(0,Math.min(100,Math.round(d.reputation))):50;
   st.loss_count=(Number.isSafeInteger(d.loss_count)&&d.loss_count>=0)?d.loss_count:0;
-  st.scenes_seen=Array.isArray(d.scenes_seen)?[...new Set(d.scenes_seen.filter(x=>DIALOGUE_SCENE_IDS.includes(x)))]:[];
+  st.scenes_seen=Array.isArray(d.scenes_seen)?[...new Set(d.scenes_seen.filter(x=>SCENE_SEEN_IDS.includes(x)))]:[];
   if(st.stage_02_cleared){st.stage_01_cleared=true;st.stage_01_unlocked=true;st.stage_02_unlocked=true;st.current_stage_id='stage_02_clear';st.stage_02_race_index=3;}
   if(st.stage_01_cleared){st.stage_01_unlocked=true;st.stage_02_unlocked=true;if(st.current_stage_id==='stage_00'||st.current_stage_id==='stage_01'||st.current_stage_id==='stage_01_clear')st.current_stage_id='stage_02';}
   if(!st.stage_02_cleared&&st.stage_02_race_index>2)st.stage_02_race_index=2;
@@ -366,6 +405,95 @@ function advanceDialogue(){
 }
 $('dialogueOverlay').onclick=()=>advanceDialogue();
 $('dialogueSkip').onclick=e=>{e.stopPropagation();if(dialogueState&&dialogueState.seen)finishDialogue();};
+
+// ---- Pre-race movies (stills + CSS motion graphics; reusable for 9 movies) ----
+const MOVIES={
+  movie_race01_pre:{duration:15,scenes:[
+    {t:0,narr:'港の夜。<br>ガレージの前に、<br>一台だけ灯りがついていた。'},
+    {t:2.6,img:'avatar-jarvis.webp',imgClass:'avatar movie-zoom',alt:'ジャービス',name:'ジャービス',line:'「やあ、待ってたよ。招待状を持ってきたのは、君だよね？」'},
+    {t:5.8,img:'avatar-jarvis.webp',imgClass:'avatar movie-pan',alt:'ジャービス',name:'ジャービス',line:'「僕はジャービス。ここの案内役。入るには、一本走ってもらう決まりなんだ。」'},
+    {t:9.0,img:'car-raven.webp',imgClass:'car movie-pan',alt:'Raven S',line:'「ここは、走りで挨拶する場所だからさ。」'},
+    {t:11.2,img:'avatar-jarvis.webp',imgClass:'avatar movie-zoom',alt:'ジャービス',name:'ジャービス',line:'「手加減は……ちゃんとする。たぶんね。」',sub:'彼が笑う。エンジンが、思ったより低く唸った。'},
+    {t:13.4,img:'friday-starter.webp',imgClass:'starter',alt:'スターター',vs:'VS',title:'第1戦<br>ジャービス',sub:'RACE 1 — 夜の港、ガレージ前の直線'}
+  ]}
+};
+let movieState=null,movieAudio=null;
+function movieIdForRace(raceIndex,phase){return (raceIndex===0&&phase==='pre')?'movie_race01_pre':null;}
+function movieEngineTone(at,dur,f0,f1){if(!movieAudio)return;try{const o=movieAudio.createOscillator(),g=movieAudio.createGain();o.type='sawtooth';o.frequency.setValueAtTime(f0,movieAudio.currentTime+at);o.frequency.exponentialRampToValueAtTime(f1,movieAudio.currentTime+at+dur);g.gain.setValueAtTime(.0001,movieAudio.currentTime+at);g.gain.exponentialRampToValueAtTime(.06,movieAudio.currentTime+at+.08);g.gain.exponentialRampToValueAtTime(.0001,movieAudio.currentTime+at+dur);o.connect(g).connect(movieAudio.destination);o.start(movieAudio.currentTime+at);o.stop(movieAudio.currentTime+at+dur+.05);}catch(e){}}
+function movieSound(){try{movieAudio=movieAudio||new (window.AudioContext||window.webkitAudioContext)();movieAudio.resume();movieEngineTone(0,1.2,55,90);movieEngineTone(8.8,1.4,70,180);movieEngineTone(13.2,.8,90,240);}catch(e){}}
+function buildMovieScenes(movie){
+  const host=$('movieScenes');host.innerHTML='';
+  return movie.scenes.map(sc=>{
+    const el=document.createElement('section');el.className='movie-scene';
+    if(sc.narr){const d=document.createElement('div');d.className='movie-narr';d.innerHTML=sc.narr;el.appendChild(d);}
+    if(sc.img){const im=document.createElement('img');im.src=sc.img;im.className=sc.imgClass||'';im.alt=sc.alt||'';im.onerror=()=>{im.style.display='none';};el.appendChild(im);} // fail-safe: missing asset hides, movie continues
+    if(sc.name){const d=document.createElement('div');d.className='movie-name';d.textContent=sc.name;el.appendChild(d);}
+    if(sc.vs){const d=document.createElement('div');d.className='movie-vs';d.textContent=sc.vs;el.appendChild(d);}
+    if(sc.title){const d=document.createElement('div');d.className='movie-title';d.innerHTML=sc.title;el.appendChild(d);}
+    let lineEl=null;
+    if(sc.line){lineEl=document.createElement('div');lineEl.className='movie-line';el.appendChild(lineEl);}
+    if(sc.sub){const d=document.createElement('div');d.className='movie-sub';d.textContent=sc.sub;el.appendChild(d);}
+    host.appendChild(el);
+    return {data:sc,el,lineEl,typed:false};
+  });
+}
+function renderMovie(){
+  const st=movieState;if(!st)return;
+  let cur=st.scenes[0];
+  st.scenes.forEach(x=>{if(st.t>=x.data.t)cur=x;});
+  st.scenes.forEach(x=>x.el.classList.toggle('on',x===cur));
+  if(cur.lineEl&&st.playing&&!cur.typed){
+    cur.typed=true;const text=cur.data.line;let i=0;
+    cur.typeTimer=setInterval(()=>{i++;cur.lineEl.textContent=text.slice(0,i);if(i>=text.length)clearInterval(cur.typeTimer);},42);
+  }
+  if(cur.lineEl&&st.t>=st.movie.duration)cur.lineEl.textContent=cur.data.line;
+  $('movieFill').style.width=(st.t/st.movie.duration*100)+'%';
+  $('movieTime').textContent=st.t.toFixed(1)+' / '+st.movie.duration.toFixed(1)+'秒';
+}
+function movieLoop(now){
+  const st=movieState;if(!st||!st.playing)return;
+  if(st.last)st.t+=(now-st.last)/1000;
+  st.last=now;
+  if(st.t>=st.movie.duration){st.t=st.movie.duration;renderMovie();finishMovie();return;}
+  renderMovie();
+  if(movieState&&movieState.playing)st.raf=requestAnimationFrame(movieLoop);
+}
+function playMovie(movieId,onDone){
+  const done=typeof onDone==='function'?onDone:()=>{};
+  const movie=MOVIES[movieId];
+  if(!movie||movieState||!$('movieOverlay')){done();return false;} // fail-safe: proceed without movie
+  try{
+    const seen=scenario_state.scenes_seen.includes(movieId);
+    movieState={movieId,movie,t:0,playing:false,last:0,raf:null,seen,onDone:done,scenes:buildMovieScenes(movie)};
+    $('movieSkip').classList.toggle('hidden',!seen); // first view: no skip (same rule as dialogue)
+    $('movieHint').textContent=seen?'スキップ可':'タップで再生';
+    $('moviePlay').textContent='▶ 再生';
+    $('movieOverlay').classList.remove('hidden');
+    renderMovie();
+    return true;
+  }catch(e){movieState=null;done();return false;}
+}
+function finishMovie(){
+  const st=movieState;if(!st)return;
+  st.playing=false;if(st.raf)cancelAnimationFrame(st.raf);
+  st.scenes.forEach(x=>{if(x.typeTimer)clearInterval(x.typeTimer);});
+  movieState=null;
+  $('movieOverlay').classList.add('hidden');
+  if(!scenario_state.scenes_seen.includes(st.movieId)){
+    scenario_state.scenes_seen.push(st.movieId);
+    saveScenario(); // kept on restart; no effect on win/loss, trust, rewards, loss_count
+  }
+  st.onDone();
+}
+$('moviePlay').onclick=()=>{
+  const st=movieState;if(!st)return;
+  if(st.playing){st.playing=false;$('moviePlay').textContent='▶ 再生';return;}
+  st.playing=true;st.last=0;$('moviePlay').textContent='❚❚ 一時停止';
+  movieSound(); // tap-to-start: audio only after user tap
+  st.raf=requestAnimationFrame(movieLoop);
+};
+$('movieSkip').onclick=()=>{if(movieState&&movieState.seen)finishMovie();};
+globalThis.__movieTest={MOVIES,movieIdForRace,playMovie,finishMovie,getState:()=>movieState};
 globalThis.__dialogueTest={trustBand,dialogueSceneId,resolveDialogueLine,flattenDialogueLines,playDialogue,advanceDialogue,finishDialogue,getState:()=>dialogueState,setData:d=>{dialogueData=d;}};
 function switchTab(t){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==t));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
@@ -406,10 +534,11 @@ $('scenarioStart').onclick=()=>{
   startRace('stage_01');
 };
 $('scenarioStage02Start').onclick=()=>{
-  if(!scenario_state.stage_02_unlocked||scenario_state.stage_02_cleared||dialogueState)return;
-  const sceneId=dialogueSceneId(Math.min(scenario_state.stage_02_race_index,2),'pre');
+  if(!scenario_state.stage_02_unlocked||scenario_state.stage_02_cleared||dialogueState||movieState)return;
+  const raceIndex=Math.min(scenario_state.stage_02_race_index,2);
+  const sceneId=dialogueSceneId(raceIndex,'pre');
   switchTab('race');
-  playDialogue(sceneId,()=>startRace('stage_02'));
+  playMovie(movieIdForRace(raceIndex,'pre'),()=>playDialogue(sceneId,()=>startRace('stage_02')));
 };
 $('carList').onclick=e=>{let b=e.target.closest('[data-car]');if(!b)return;let c=cars.find(x=>x.id===b.dataset.car);if(!owned.has(c.id)){if(money<c.price)return alert('資金が足りません');money-=c.price;owned.add(c.id)}selected=c.id;saveGame();render()};
 $('upgradeList').onclick=e=>{let b=e.target.closest('[data-up]');if(!b)return;let p=parts.find(x=>x.id===b.dataset.up),lv=level(p.id),cost=p.base*(lv+1);if(lv>=5||money<cost)return alert('資金またはレベルが不足しています');money-=cost;levels[selected+'_'+p.id]=lv+1;saveGame();render()};
