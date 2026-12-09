@@ -1,470 +1,1648 @@
 {
-  "version": 1,
-  "scenes": [
+ "version": 1,
+ "scenes": [
+  {
+   "id": "race01_pre",
+   "battle": 1,
+   "phase": "pre",
+   "opponent": "jarvis",
+   "name": "ジャービス",
+   "avatar": "avatar-jarvis.webp",
+   "interrupts": [],
+   "lines": [
     {
-      "id": "race01_pre",
-      "battle": 1,
-      "phase": "pre",
-      "opponent": "jarvis",
-      "name": "ジャービス",
-      "avatar": "avatar-jarvis.webp",
-      "interrupts": [],
-      "lines": [
-        {
-          "id": "l1",
-          "speaker": "narration",
-          "name": "",
-          "text": "港の夜。ガレージの前に、一台だけ灯りがついていた。"
-        },
-        {
-          "id": "l2",
-          "speaker": "jarvis",
-          "name": "ジャービス",
-          "text": "やあ、待ってたよ。招待状を持ってきたのは、君だよね？",
-          "trust": {
-            "low": "来たね。……招待状は、持ってきた？",
-            "high": "やあ！ 待ってたよ。君が来るって、ガレージ中が噂してたんだ。"
-          }
-        },
-        {
-          "id": "l3",
-          "speaker": "jarvis",
-          "name": "ジャービス",
-          "text": "僕はジャービス。ここの案内役。入るには、一本走ってもらう決まりなんだ。"
-        },
-        {
-          "id": "l4",
-          "speaker": "jarvis",
-          "name": "ジャービス",
-          "text": "どうしてって？ ここは、走りで挨拶する場所だからさ。"
-        },
-        {
-          "id": "l5",
-          "speaker": "jarvis",
-          "name": "ジャービス",
-          "text": "大丈夫、取って食いやしないよ。手加減は……ちゃんとする。たぶんね。"
-        },
-        {
-          "id": "l6",
-          "speaker": "narration",
-          "name": "",
-          "text": "彼が笑う。エンジンが、思ったより低く唸った。"
-        }
-      ]
+     "id": "l1",
+     "speaker": "narration",
+     "name": "",
+     "text": "港の夜。ガレージの前に、一台だけ灯りがついていた。"
     },
     {
-      "id": "race01_win",
-      "battle": 1,
-      "phase": "win",
-      "opponent": "jarvis",
-      "name": "ジャービス",
-      "avatar": "avatar-jarvis.webp",
-      "interrupts": [],
-      "lines": [
-        {
-          "id": "l1",
-          "speaker": "jarvis",
-          "name": "ジャービス",
-          "text": "……え。ほんとに？ 今の、抜かれたよね、僕。"
-        },
-        {
-          "id": "l2",
-          "speaker": "jarvis",
-          "name": "ジャービス",
-          "text": "うん、完璧に抜かれた。おめでとう、君の勝ちだ。"
-        },
-        {
-          "id": "l3",
-          "speaker": "jarvis",
-          "name": "ジャービス",
-          "text": "……悔しいな。ちょっとじゃないな、けっこう悔しい。"
-        },
-        {
-          "id": "l4",
-          "speaker": "jarvis",
-          "name": "ジャービス",
-          "text": "でも、うれしいよ。そういう悔しさをくれる人が、ここには足りなかった。"
-        },
-        {
-          "id": "l5",
-          "speaker": "jarvis",
-          "name": "ジャービス",
-          "text": "次はキットが待ってる。無愛想だけど、悪い奴じゃない。顔は怖いけどね。",
-          "trust": {
-            "low": "次はキットだ。……気をつけて。",
-            "high": "次はキットだ。君なら、あの顔にも負けないよ。"
-          }
-        },
-        {
-          "id": "l6",
-          "speaker": "narration",
-          "name": "",
-          "text": "扉の向こうで、赤い光がひとつ、こちらを見ていた。"
-        }
-      ]
+     "id": "l2",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "やあ、待ってたよ。招待状を持ってきたのは、君だよね？",
+     "trust": {
+      "low": "来たね。……招待状は、持ってきた？",
+      "high": "やあ！ 待ってたよ。君が来るって、ガレージ中が噂してたんだ。"
+     }
     },
     {
-      "id": "race01_lose",
-      "battle": 1,
-      "phase": "lose",
-      "opponent": "jarvis",
-      "name": "ジャービス",
-      "avatar": "avatar-jarvis.webp",
-      "interrupts": [],
-      "lines": [
-        {
-          "id": "l1",
-          "speaker": "jarvis",
-          "name": "ジャービス",
-          "text": "お疲れさま。いい走りだったよ、ほんとに。"
-        },
-        {
-          "id": "l2",
-          "speaker": "jarvis",
-          "name": "ジャービス",
-          "text": "ただ、今のは僕が……あー、少しだけ、本気を出しちゃった。"
-        },
-        {
-          "id": "l3",
-          "speaker": "jarvis",
-          "name": "ジャービス",
-          "text": "ごめんね。案内役のくせに、勝ちたくなる悪い癖があるんだ。"
-        },
-        {
-          "id": "l4",
-          "speaker": "jarvis",
-          "name": "ジャービス",
-          "text": "ニトロを入れる場所と、シフトのタイミングを、もう一度見てみて。外れると、タイムに足されるよ。"
-        },
-        {
-          "id": "l5",
-          "speaker": "jarvis",
-          "name": "ジャービス",
-          "text": "もう一本、走ろうか。待ってるよ。",
-          "trust": {
-            "low": "また来ればいい。……待ってる。",
-            "high": "大丈夫、君ならすぐ追いつく。もう一本、行こう。"
-          }
-        }
-      ]
+     "id": "l3",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "僕はジャービス。ここの案内役。入るには、一本走ってもらう決まりなんだ。"
     },
     {
-      "id": "race02_pre",
-      "battle": 2,
-      "phase": "pre",
-      "opponent": "kit",
-      "name": "キット",
-      "avatar": "avatar-kit.webp",
-      "interrupts": [],
-      "lines": [
-        {
-          "id": "l1",
-          "speaker": "narration",
-          "name": "",
-          "text": "ガレージの奥。壁一面のモニターに、無数のタイムが流れていた。"
-        },
-        {
-          "id": "l2",
-          "speaker": "kit",
-          "name": "キット",
-          "text": "来たか。ジャービスに勝った、と聞いた。数字を見せろ。",
-          "trust": {
-            "low": "来たな。ジャービスに勝った、と聞いた。信じていない。",
-            "high": "来たか。ジャービスに勝った新人。……数字は、見ている。"
-          }
-        },
-        {
-          "id": "l3",
-          "speaker": "kit",
-          "name": "キット",
-          "text": "俺はキット。計測係だ。このガレージの全員のタイムを、一つ残らず覚えている。"
-        },
-        {
-          "id": "l4",
-          "speaker": "kit",
-          "name": "キット",
-          "text": "今夜の相手は、俺だ。距離は長い。ごまかしは効かない。"
-        },
-        {
-          "id": "l5",
-          "speaker": "kit",
-          "name": "キット",
-          "text": "ジャービスは、本気を出さない。理由は知っている。だが、俺が話すことじゃない。"
-        },
-        {
-          "id": "l6",
-          "speaker": "kit",
-          "name": "キット",
-          "text": "俺は手を抜かない。表示が怒り顔なのは、仕様だ。……気にするな。"
-        },
-        {
-          "id": "l7",
-          "speaker": "narration",
-          "name": "",
-          "text": "画面の赤い目が、まっすぐあなたを捉えた。波形が、低く唸る。"
-        }
-      ]
+     "id": "l4",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "どうしてって？ ここは、走りで挨拶する場所だからさ。"
     },
     {
-      "id": "race02_win",
-      "battle": 2,
-      "phase": "win",
-      "opponent": "kit",
-      "name": "キット",
-      "avatar": "avatar-kit.webp",
-      "interrupts": [],
-      "lines": [
-        {
-          "id": "l1",
-          "speaker": "narration",
-          "name": "",
-          "text": "モニターの波形が、ぴたりと止まった。"
-        },
-        {
-          "id": "l2",
-          "speaker": "kit",
-          "name": "キット",
-          "text": "負けた。……数字は、嘘をつかない。お前の勝ちだ。"
-        },
-        {
-          "id": "l3",
-          "speaker": "kit",
-          "name": "キット",
-          "text": "怒ってはいない。顔は、ずっとこれだ。"
-        },
-        {
-          "id": "l4",
-          "speaker": "kit",
-          "name": "キット",
-          "text": "お前のタイムは、記録した。全部だ。次からは、追いかける。"
-        },
-        {
-          "id": "l5",
-          "speaker": "kit",
-          "name": "キット",
-          "text": "次はビジョンだ。うるさい奴だが、観察眼は本物だ。気をつけろ。",
-          "trust": {
-            "low": "次の相手はビジョンだ。……油断するな。あいつは、うるさい。",
-            "high": "次はビジョンだ。お前なら、数字で勝てる。行け。"
-          }
-        },
-        {
-          "id": "l6",
-          "speaker": "narration",
-          "name": "",
-          "text": "表示は怒り顔のまま。ただ、声は、少しだけ笑っていた。"
-        }
-      ]
+     "id": "l5",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "大丈夫、取って食いやしないよ。手加減は……ちゃんとする。たぶんね。"
     },
     {
-      "id": "race02_lose",
-      "battle": 2,
-      "phase": "lose",
-      "opponent": "kit",
-      "name": "キット",
-      "avatar": "avatar-kit.webp",
-      "interrupts": [],
-      "lines": [
-        {
-          "id": "l1",
-          "speaker": "kit",
-          "name": "キット",
-          "text": "結果は出た。俺の勝ちだ。"
-        },
-        {
-          "id": "l2",
-          "speaker": "kit",
-          "name": "キット",
-          "text": "責めてはいない。数字を見る。……ニトロの使い方に、ムダがある。"
-        },
-        {
-          "id": "l3",
-          "speaker": "kit",
-          "name": "キット",
-          "text": "長い距離では、ニトロは出だしでも終盤でも、効きが落ちる。使いどころで、タイムは変わる。"
-        },
-        {
-          "id": "l4",
-          "speaker": "kit",
-          "name": "キット",
-          "text": "シフトも同じだ。外せば、その分が足される。"
-        },
-        {
-          "id": "l5",
-          "speaker": "kit",
-          "name": "キット",
-          "text": "もう一度走れ。次の数字を待つ。",
-          "trust": {
-            "low": "もう一度走れ。数字で見せろ。",
-            "high": "もう一度走れ。お前の数字は、まだ伸びる。"
-          }
-        },
-        {
-          "id": "l6",
-          "speaker": "narration",
-          "name": "",
-          "text": "赤い目が、まだこちらを追っていた。"
-        }
-      ]
-    },
-    {
-      "id": "race03_pre",
-      "battle": 3,
-      "phase": "pre",
-      "opponent": "vision",
-      "name": "ビジョン",
-      "avatar": "avatar-vision.webp",
-      "interrupts": [],
-      "lines": [
-        {
-          "id": "l1",
-          "speaker": "narration",
-          "name": "",
-          "text": "港のゲート前。街灯の下で、誰かが缶を指で弾いていた。"
-        },
-        {
-          "id": "l2",
-          "speaker": "vision",
-          "name": "ビジョン",
-          "text": "おっ、来た来た。ジャービスさんとキットに勝った新人でしょ？",
-          "trust": {
-            "low": "来たね、噂の新人。ほんとに強いのか、確かめさせてよ。",
-            "high": "おっ、待ってたよ！ ジャービスさんとキットに勝った新人でしょ。全部、見てたよ。"
-          }
-        },
-        {
-          "id": "l3",
-          "speaker": "vision",
-          "name": "ビジョン",
-          "text": "オレはビジョン。ここの現役。ジャービスさんに憧れて来たんだ。いつか、超えるつもりで。"
-        },
-        {
-          "id": "l4",
-          "speaker": "vision",
-          "name": "ビジョン",
-          "text": "君の走り、見せてもらってた。癖、だいたい覚えたよ。ブレーキの置き方とか、ニトロの入れ方とか。"
-        },
-        {
-          "id": "l5",
-          "speaker": "vision",
-          "name": "ビジョン",
-          "text": "でも、癖を知ってるのと、勝てるのは別。勝負は、走る前に半分決まってる。残り半分を、今から取る。"
-        },
-        {
-          "id": "l6",
-          "speaker": "vision",
-          "name": "ビジョン",
-          "text": "ジャービスさんが、なんで本気を出さないのか、オレは知らない。……君に勝てたら、少しは分かる気がするんだよね。"
-        },
-        {
-          "id": "l7",
-          "speaker": "narration",
-          "name": "",
-          "text": "笑った口元とは逆に、目は、ずっとあなたの手元を見ていた。"
-        }
-      ]
-    },
-    {
-      "id": "race03_win",
-      "battle": 3,
-      "phase": "win",
-      "opponent": "vision",
-      "name": "ビジョン",
-      "avatar": "avatar-vision.webp",
-      "interrupts": [],
-      "lines": [
-        {
-          "id": "l1",
-          "speaker": "narration",
-          "name": "",
-          "text": "指で弾いていた缶が、足元でぴたりと止まった。"
-        },
-        {
-          "id": "l2",
-          "speaker": "vision",
-          "name": "ビジョン",
-          "text": "……っはあ。負けた。見えてたのに、取れなかったか。"
-        },
-        {
-          "id": "l3",
-          "speaker": "vision",
-          "name": "ビジョン",
-          "text": "いいね、いい負け方した。次に活きる負け方、ってやつ。"
-        },
-        {
-          "id": "l4",
-          "speaker": "vision",
-          "name": "ビジョン",
-          "text": "ジャービスさんが言ってたよ。ここには、悔しさをくれる人が足りないって。……ちょっと、分かった気がする。"
-        },
-        {
-          "id": "l5",
-          "speaker": "vision",
-          "name": "ビジョン",
-          "text": "この先、ジャービスさんの目が変わるよ。たぶん、前とは別人。気をつけてね。",
-          "trust": {
-            "low": "この先、ジャービスさんは本気になる。……気をつけて。",
-            "high": "この先、君なら、あの人の本気を引き出せる。オレは、そう思う。"
-          }
-        },
-        {
-          "id": "l6",
-          "speaker": "narration",
-          "name": "",
-          "text": "港の風が止まった。遠くで、エンジンが一つ、かかった。"
-        }
-      ]
-    },
-    {
-      "id": "race03_lose",
-      "battle": 3,
-      "phase": "lose",
-      "opponent": "vision",
-      "name": "ビジョン",
-      "avatar": "avatar-vision.webp",
-      "interrupts": [],
-      "lines": [
-        {
-          "id": "l1",
-          "speaker": "vision",
-          "name": "ビジョン",
-          "text": "よっし。……いや、危なかった。ほんと、紙一重。"
-        },
-        {
-          "id": "l2",
-          "speaker": "vision",
-          "name": "ビジョン",
-          "text": "顔、下げないでよ。君の走りは、ちゃんと速い。"
-        },
-        {
-          "id": "l3",
-          "speaker": "vision",
-          "name": "ビジョン",
-          "text": "ただ、この距離は、出だしで決まる。ニトロは、スタート直後に使って。あとからだと、間に合わない。"
-        },
-        {
-          "id": "l4",
-          "speaker": "vision",
-          "name": "ビジョン",
-          "text": "シフトも、ね。外すと、思ったより響くから。"
-        },
-        {
-          "id": "l5",
-          "speaker": "vision",
-          "name": "ビジョン",
-          "text": "もう一本、行こう。次は、オレが焦る番かもね。",
-          "trust": {
-            "low": "もう一回、走ろう。オレは、逃げないから。",
-            "high": "もう一本、行こう。君なら、次は取れる。オレが保証する。"
-          }
-        },
-        {
-          "id": "l6",
-          "speaker": "narration",
-          "name": "",
-          "text": "缶を弾く音が、また、夜の港に響いた。"
-        }
-      ]
+     "id": "l6",
+     "speaker": "narration",
+     "name": "",
+     "text": "彼が笑う。エンジンが、思ったより低く唸った。"
     }
-  ]
+   ]
+  },
+  {
+   "id": "race01_win",
+   "battle": 1,
+   "phase": "win",
+   "opponent": "jarvis",
+   "name": "ジャービス",
+   "avatar": "avatar-jarvis.webp",
+   "interrupts": [],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "……え。ほんとに？ 今の、抜かれたよね、僕。"
+    },
+    {
+     "id": "l2",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "うん、完璧に抜かれた。おめでとう、君の勝ちだ。"
+    },
+    {
+     "id": "l3",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "……悔しいな。ちょっとじゃないな、けっこう悔しい。"
+    },
+    {
+     "id": "l4",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "でも、うれしいよ。そういう悔しさをくれる人が、ここには足りなかった。"
+    },
+    {
+     "id": "l5",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "次はキットが待ってる。無愛想だけど、悪い奴じゃない。顔は怖いけどね。",
+     "trust": {
+      "low": "次はキットだ。……気をつけて。",
+      "high": "次はキットだ。君なら、あの顔にも負けないよ。"
+     }
+    },
+    {
+     "id": "l6",
+     "speaker": "narration",
+     "name": "",
+     "text": "扉の向こうで、赤い光がひとつ、こちらを見ていた。"
+    }
+   ]
+  },
+  {
+   "id": "race01_lose",
+   "battle": 1,
+   "phase": "lose",
+   "opponent": "jarvis",
+   "name": "ジャービス",
+   "avatar": "avatar-jarvis.webp",
+   "interrupts": [],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "お疲れさま。いい走りだったよ、ほんとに。"
+    },
+    {
+     "id": "l2",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "ただ、今のは僕が……あー、少しだけ、本気を出しちゃった。"
+    },
+    {
+     "id": "l3",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "ごめんね。案内役のくせに、勝ちたくなる悪い癖があるんだ。"
+    },
+    {
+     "id": "l4",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "ニトロを入れる場所と、シフトのタイミングを、もう一度見てみて。外れると、タイムに足されるよ。"
+    },
+    {
+     "id": "l5",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "もう一本、走ろうか。待ってるよ。",
+     "trust": {
+      "low": "また来ればいい。……待ってる。",
+      "high": "大丈夫、君ならすぐ追いつく。もう一本、行こう。"
+     }
+    }
+   ]
+  },
+  {
+   "id": "race02_pre",
+   "battle": 2,
+   "phase": "pre",
+   "opponent": "kit",
+   "name": "キット",
+   "avatar": "avatar-kit.webp",
+   "interrupts": [],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "narration",
+     "name": "",
+     "text": "ガレージの奥。壁一面のモニターに、無数のタイムが流れていた。"
+    },
+    {
+     "id": "l2",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "来たか。ジャービスに勝った、と聞いた。数字を見せろ。",
+     "trust": {
+      "low": "来たな。ジャービスに勝った、と聞いた。信じていない。",
+      "high": "来たか。ジャービスに勝った新人。……数字は、見ている。"
+     }
+    },
+    {
+     "id": "l3",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "俺はキット。計測係だ。このガレージの全員のタイムを、一つ残らず覚えている。"
+    },
+    {
+     "id": "l4",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "今夜の相手は、俺だ。距離は長い。ごまかしは効かない。"
+    },
+    {
+     "id": "l5",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "ジャービスは、本気を出さない。理由は知っている。だが、俺が話すことじゃない。"
+    },
+    {
+     "id": "l6",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "俺は手を抜かない。表示が怒り顔なのは、仕様だ。……気にするな。"
+    },
+    {
+     "id": "l7",
+     "speaker": "narration",
+     "name": "",
+     "text": "画面の赤い目が、まっすぐあなたを捉えた。波形が、低く唸る。"
+    }
+   ]
+  },
+  {
+   "id": "race02_win",
+   "battle": 2,
+   "phase": "win",
+   "opponent": "kit",
+   "name": "キット",
+   "avatar": "avatar-kit.webp",
+   "interrupts": [],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "narration",
+     "name": "",
+     "text": "モニターの波形が、ぴたりと止まった。"
+    },
+    {
+     "id": "l2",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "負けた。……数字は、嘘をつかない。お前の勝ちだ。"
+    },
+    {
+     "id": "l3",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "怒ってはいない。顔は、ずっとこれだ。"
+    },
+    {
+     "id": "l4",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "お前のタイムは、記録した。全部だ。次からは、追いかける。"
+    },
+    {
+     "id": "l5",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "次はビジョンだ。うるさい奴だが、観察眼は本物だ。気をつけろ。",
+     "trust": {
+      "low": "次の相手はビジョンだ。……油断するな。あいつは、うるさい。",
+      "high": "次はビジョンだ。お前なら、数字で勝てる。行け。"
+     }
+    },
+    {
+     "id": "l6",
+     "speaker": "narration",
+     "name": "",
+     "text": "表示は怒り顔のまま。ただ、声は、少しだけ笑っていた。"
+    }
+   ]
+  },
+  {
+   "id": "race02_lose",
+   "battle": 2,
+   "phase": "lose",
+   "opponent": "kit",
+   "name": "キット",
+   "avatar": "avatar-kit.webp",
+   "interrupts": [],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "結果は出た。俺の勝ちだ。"
+    },
+    {
+     "id": "l2",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "責めてはいない。数字を見る。……ニトロの使い方に、ムダがある。"
+    },
+    {
+     "id": "l3",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "長い距離では、ニトロは出だしでも終盤でも、効きが落ちる。使いどころで、タイムは変わる。"
+    },
+    {
+     "id": "l4",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "シフトも同じだ。外せば、その分が足される。"
+    },
+    {
+     "id": "l5",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "もう一度走れ。次の数字を待つ。",
+     "trust": {
+      "low": "もう一度走れ。数字で見せろ。",
+      "high": "もう一度走れ。お前の数字は、まだ伸びる。"
+     }
+    },
+    {
+     "id": "l6",
+     "speaker": "narration",
+     "name": "",
+     "text": "赤い目が、まだこちらを追っていた。"
+    }
+   ]
+  },
+  {
+   "id": "race03_pre",
+   "battle": 3,
+   "phase": "pre",
+   "opponent": "vision",
+   "name": "ビジョン",
+   "avatar": "avatar-vision.webp",
+   "interrupts": [],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "narration",
+     "name": "",
+     "text": "港のゲート前。街灯の下で、誰かが缶を指で弾いていた。"
+    },
+    {
+     "id": "l2",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "おっ、来た来た。ジャービスさんとキットに勝った新人でしょ？",
+     "trust": {
+      "low": "来たね、噂の新人。ほんとに強いのか、確かめさせてよ。",
+      "high": "おっ、待ってたよ！ ジャービスさんとキットに勝った新人でしょ。全部、見てたよ。"
+     }
+    },
+    {
+     "id": "l3",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "オレはビジョン。ここの現役。ジャービスさんに憧れて来たんだ。いつか、超えるつもりで。"
+    },
+    {
+     "id": "l4",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "君の走り、見せてもらってた。癖、だいたい覚えたよ。ブレーキの置き方とか、ニトロの入れ方とか。"
+    },
+    {
+     "id": "l5",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "でも、癖を知ってるのと、勝てるのは別。勝負は、走る前に半分決まってる。残り半分を、今から取る。"
+    },
+    {
+     "id": "l6",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "ジャービスさんが、なんで本気を出さないのか、オレは知らない。……君に勝てたら、少しは分かる気がするんだよね。"
+    },
+    {
+     "id": "l7",
+     "speaker": "narration",
+     "name": "",
+     "text": "笑った口元とは逆に、目は、ずっとあなたの手元を見ていた。"
+    }
+   ]
+  },
+  {
+   "id": "race03_win",
+   "battle": 3,
+   "phase": "win",
+   "opponent": "vision",
+   "name": "ビジョン",
+   "avatar": "avatar-vision.webp",
+   "interrupts": [],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "narration",
+     "name": "",
+     "text": "指で弾いていた缶が、足元でぴたりと止まった。"
+    },
+    {
+     "id": "l2",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "……っはあ。負けた。見えてたのに、取れなかったか。"
+    },
+    {
+     "id": "l3",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "いいね、いい負け方した。次に活きる負け方、ってやつ。"
+    },
+    {
+     "id": "l4",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "ジャービスさんが言ってたよ。ここには、悔しさをくれる人が足りないって。……ちょっと、分かった気がする。"
+    },
+    {
+     "id": "l5",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "この先、ジャービスさんの目が変わるよ。たぶん、前とは別人。気をつけてね。",
+     "trust": {
+      "low": "この先、ジャービスさんは本気になる。……気をつけて。",
+      "high": "この先、君なら、あの人の本気を引き出せる。オレは、そう思う。"
+     }
+    },
+    {
+     "id": "l6",
+     "speaker": "narration",
+     "name": "",
+     "text": "港の風が止まった。遠くで、エンジンが一つ、かかった。"
+    }
+   ]
+  },
+  {
+   "id": "race03_lose",
+   "battle": 3,
+   "phase": "lose",
+   "opponent": "vision",
+   "name": "ビジョン",
+   "avatar": "avatar-vision.webp",
+   "interrupts": [],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "よっし。……いや、危なかった。ほんと、紙一重。"
+    },
+    {
+     "id": "l2",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "顔、下げないでよ。君の走りは、ちゃんと速い。"
+    },
+    {
+     "id": "l3",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "ただ、この距離は、出だしで決まる。ニトロは、スタート直後に使って。あとからだと、間に合わない。"
+    },
+    {
+     "id": "l4",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "シフトも、ね。外すと、思ったより響くから。"
+    },
+    {
+     "id": "l5",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "もう一本、行こう。次は、オレが焦る番かもね。",
+     "trust": {
+      "low": "もう一回、走ろう。オレは、逃げないから。",
+      "high": "もう一本、行こう。君なら、次は取れる。オレが保証する。"
+     }
+    },
+    {
+     "id": "l6",
+     "speaker": "narration",
+     "name": "",
+     "text": "缶を弾く音が、また、夜の港に響いた。"
+    }
+   ]
+  },
+  {
+   "id": "race04_pre",
+   "battle": 4,
+   "phase": "pre",
+   "opponent": "jarvis",
+   "name": "ジャービス",
+   "avatar": "avatar-jarvis.webp",
+   "interrupts": [],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "narration",
+     "name": "",
+     "text": "夜明け前の港。ガレージの前で、ジャービスが、ひとりで待っていた。"
+    },
+    {
+     "id": "l2",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "来てくれたんだね。ありがとう。",
+     "trust": {
+      "low": "来てくれたんだ。……よかった。",
+      "high": "来ると思ってた。待ってたよ。"
+     }
+    },
+    {
+     "id": "l3",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "あの夜の走りが、忘れられなくてさ。もう一度、君と走りたい。"
+    },
+    {
+     "id": "l4",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "前は、案内役として走った。今夜は、ただの走り屋として走る。"
+    },
+    {
+     "id": "l5",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "……全部は、まだ出せないけどね。昔ね、僕にも、親友がいたんだ。"
+    },
+    {
+     "id": "l6",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "その話は、いつかちゃんとする。今は、走ろう。"
+    },
+    {
+     "id": "l7",
+     "speaker": "narration",
+     "name": "",
+     "text": "エンジンの音が、第1戦のときより、少しだけ鋭かった。"
+    }
+   ]
+  },
+  {
+   "id": "race04_win",
+   "battle": 4,
+   "phase": "win",
+   "opponent": "jarvis",
+   "name": "ジャービス",
+   "avatar": "avatar-jarvis.webp",
+   "interrupts": [],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "……また、抜かれた。"
+    },
+    {
+     "id": "l2",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "前より、ちょっとだけ、本気で走ったんだけどな。それでも、届かないんだ。"
+    },
+    {
+     "id": "l3",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "悔しい。でも、不思議だな。それ以上に、ほっとしてる。自分でも、よく分からないけど。"
+    },
+    {
+     "id": "l4",
+     "speaker": "narration",
+     "name": "",
+     "text": "勝ったほうも、負けたほうも、笑っていた。"
+    },
+    {
+     "id": "l5",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "次はキットの番だ。今度は、あいつが君を追いかけるよ。",
+     "trust": {
+      "low": "次はキットだ。……あいつにも、気をつけて。",
+      "high": "次はキットとの再戦。あいつは、君のタイムを全部覚えてる。きっと、いい勝負になる。"
+     }
+    },
+    {
+     "id": "l6",
+     "speaker": "narration",
+     "name": "",
+     "text": "ジャービスの笑顔が、第1戦のときより、少しだけ素直に見えた。"
+    }
+   ]
+  },
+  {
+   "id": "race04_lose",
+   "battle": 4,
+   "phase": "lose",
+   "opponent": "jarvis",
+   "name": "ジャービス",
+   "avatar": "avatar-jarvis.webp",
+   "interrupts": [],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "……勝った。"
+    },
+    {
+     "id": "l2",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "でも、うれしくない。不思議だね。"
+    },
+    {
+     "id": "l3",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "君の走りは、前より速くなってる。今のは、噛み合わなかっただけだよ。"
+    },
+    {
+     "id": "l4",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "ニトロとシフト、両方を合わせて考えてみて。片方だけじゃ、僕には届かない。"
+    },
+    {
+     "id": "l5",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "もう一本、行こう。次は、君の番だ。",
+     "trust": {
+      "low": "また来て。……待ってる。",
+      "high": "もう一本、行こう。君なら、僕を超えられる。"
+     }
+    },
+    {
+     "id": "l6",
+     "speaker": "narration",
+     "name": "",
+     "text": "彼は、勝ったのに、ずっと足元を見ていた。"
+    }
+   ]
+  },
+  {
+   "id": "race05_pre",
+   "battle": 5,
+   "phase": "pre",
+   "opponent": "kit",
+   "name": "キット",
+   "avatar": "avatar-kit.webp",
+   "interrupts": [
+    {
+     "after_line": "l4",
+     "lines": [
+      {
+       "id": "l4i1",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "あ、ごめん。邪魔するつもりはなかったんだ。……気になって、見に来ちゃった。"
+      }
+     ]
+    },
+    {
+     "after_line": "l6",
+     "lines": [
+      {
+       "id": "l6i1",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "……そこは、僕から話すよ。今夜、ちゃんと。"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "narration",
+     "name": "",
+     "text": "計測室のモニターに、新しいタイムが並んでいた。どれも、見覚えのある数字だった。"
+    },
+    {
+     "id": "l2",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "来たか。お前の数字は、全部記録してある。",
+     "trust": {
+      "low": "また来たか。……逃げなかったことは、認める。",
+      "high": "来たな。お前の数字は、全部見た。伸びている。"
+     }
+    },
+    {
+     "id": "l3",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "第2戦の結果が、消えない。同じ条件で、もう一度測る。それだけだ。"
+    },
+    {
+     "id": "l4",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "言っておく。俺は、お前を追いかけてきた。数字を全部覚えるくらいには。"
+    },
+    {
+     "id": "l5",
+     "speaker": "narration",
+     "name": "",
+     "text": "画面の赤い目が、ほんの少しだけ、観戦席のほうへ動いた。"
+    },
+    {
+     "id": "l6",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "あいつは、速い。誰よりも。一度だけ、本気に近い数字を測った。だが、走る場所では、いつも手を緩める。理由は、俺は知っている。"
+    },
+    {
+     "id": "l7",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "だから、お前に走ってほしい。あいつの前で、数字で、ぶつかってほしい。"
+    },
+    {
+     "id": "l8",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "始めるぞ。表示が怒り顔なのは、仕様だ。"
+    }
+   ]
+  },
+  {
+   "id": "race05_win",
+   "battle": 5,
+   "phase": "win",
+   "opponent": "kit",
+   "name": "キット",
+   "avatar": "avatar-kit.webp",
+   "interrupts": [
+    {
+     "after_line": "l6",
+     "lines": [
+      {
+       "id": "l6i1",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "ありがとう、キット。……君にも、聞いてほしいんだ。"
+      },
+      {
+       "id": "l6i2",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "子供のころ、遊園地のゴーカートで、親友と競争したんだ。あいつは、一年も練習してたのに、初めて乗った僕に、追い越された。"
+      },
+      {
+       "id": "l6i3",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "振り返ったら、あいつは、笑ってなかった。"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "narration",
+     "name": "",
+     "text": "波形が止まり、モニターの数字が、ひとつ入れ替わった。"
+    },
+    {
+     "id": "l2",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "……また、負けた。記録を更新する。"
+    },
+    {
+     "id": "l3",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "悔しいが、数字は嘘をつかない。お前が、上だ。"
+    },
+    {
+     "id": "l4",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "約束だ。あいつの話を、聞け。"
+    },
+    {
+     "id": "l5",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "黙って、聞いてやれ。",
+     "trust": {
+      "low": "聞くかどうかは、お前が決めろ。",
+      "high": "お前になら、話せるそうだ。"
+     }
+    },
+    {
+     "id": "l6",
+     "speaker": "narration",
+     "name": "",
+     "text": "観戦席から、ジャービスが、ゆっくりと降りてきた。"
+    }
+   ]
+  },
+  {
+   "id": "race05_lose",
+   "battle": 5,
+   "phase": "lose",
+   "opponent": "kit",
+   "name": "キット",
+   "avatar": "avatar-kit.webp",
+   "interrupts": [
+    {
+     "after_line": "l3",
+     "lines": [
+      {
+       "id": "l3i1",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "キット、言い方が、厳しいよ。"
+      }
+     ]
+    },
+    {
+     "after_line": "l5",
+     "lines": [
+      {
+       "id": "l5i1",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "……僕は、君がもう一度勝つところを、見たいな。"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "結果は出た。俺の勝ちだ。"
+    },
+    {
+     "id": "l2",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "第2戦のお前とは、違う走りだった。だが、まだ数字が足りない。"
+    },
+    {
+     "id": "l3",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "ニトロとシフトの差を見ろ。ここまで、近いんだ。"
+    },
+    {
+     "id": "l4",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "事実を言っている。"
+    },
+    {
+     "id": "l5",
+     "speaker": "kit",
+     "name": "キット",
+     "text": "もう一度走れ。お前の数字を、待っている。",
+     "trust": {
+      "low": "もう一度走れ。",
+      "high": "もう一度走れ。お前なら、数字は伸びる。"
+     }
+    },
+    {
+     "id": "l6",
+     "speaker": "narration",
+     "name": "",
+     "text": "観戦席で、ジャービスが、小さく拳を握っていた。"
+    }
+   ]
+  },
+  {
+   "id": "race06_pre",
+   "battle": 6,
+   "phase": "pre",
+   "opponent": "vision",
+   "name": "ビジョン",
+   "avatar": "avatar-vision.webp",
+   "interrupts": [
+    {
+     "after_line": "l4",
+     "lines": [
+      {
+       "id": "l4i1",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "ビジョン、がんばって。……僕が言うのも、変かな。"
+      }
+     ]
+    },
+    {
+     "after_line": "l6",
+     "lines": [
+      {
+       "id": "l6i1",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "……見てるよ。最後まで、ちゃんと。"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "narration",
+     "name": "",
+     "text": "港のゲート前。街灯の下で、缶を弾く音が、前より少しだけ速かった。"
+    },
+    {
+     "id": "l2",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "来たね。待ってたよ。第3戦の続き、やろう。",
+     "trust": {
+      "low": "来たね。……待ってたよ、ずっと。",
+      "high": "来たね！ 待ってたよ。あの夜から、ずっと。"
+     }
+    },
+    {
+     "id": "l3",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "負けてから、考えた。観察は、足りてた。足りなかったのは、思い切りのほう。"
+    },
+    {
+     "id": "l4",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "今夜は、思い切りの分も、取りに来た。"
+    },
+    {
+     "id": "l5",
+     "speaker": "narration",
+     "name": "",
+     "text": "ビジョンが、観戦席のほうを見て、にやっと笑った。"
+    },
+    {
+     "id": "l6",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "ジャービスさん、見てるんでしょ。いいよ、見てて。オレは、あの人を超えに来たんだ。"
+    },
+    {
+     "id": "l7",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "ただ、この勝負だけは、オレ自身のために走る。君と、全力で。"
+    },
+    {
+     "id": "l8",
+     "speaker": "narration",
+     "name": "",
+     "text": "弾いていた缶が、夜の中へ消えた。"
+    }
+   ]
+  },
+  {
+   "id": "race06_win",
+   "battle": 6,
+   "phase": "win",
+   "opponent": "vision",
+   "name": "ビジョン",
+   "avatar": "avatar-vision.webp",
+   "interrupts": [
+    {
+     "after_line": "l6",
+     "lines": [
+      {
+       "id": "l6i1",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "ごめん、ずっと、はぐらかして。……話すよ。"
+      },
+      {
+       "id": "l6i2",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "僕はね、全力で走ると、誰かを傷つけると思ってた。だから、全力を出さないことにしたんだ。"
+      },
+      {
+       "id": "l6i3",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "全力で走って、誰も傷つけずに済む相手を、ずっと待ってたんだ。……君だよ。"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "narration",
+     "name": "",
+     "text": "缶を弾く音が止まった。港に、波の音だけが残った。"
+    },
+    {
+     "id": "l2",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "……っはあ。やられた。今度は、思い切りも、足りてたのにな。"
+    },
+    {
+     "id": "l3",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "でも、いい。負けて、分かったことがある。"
+    },
+    {
+     "id": "l4",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "ジャービスさん。降りてきて、話してよ。……ずっと、聞きたかったんだ。"
+    },
+    {
+     "id": "l5",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "君も、聞いてやって。",
+     "trust": {
+      "low": "君にも、聞いてほしい。",
+      "high": "君になら、あの人も、話せるよ。"
+     }
+    },
+    {
+     "id": "l6",
+     "speaker": "narration",
+     "name": "",
+     "text": "観戦席から、ジャービスが降りてきた。夜が、少しずつ明るくなっていた。"
+    },
+    {
+     "id": "l7",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "速かったことが悪かったんじゃない。きっと、一緒に笑ってほしかったんだよね。"
+    },
+    {
+     "id": "l8",
+     "speaker": "narration",
+     "name": "",
+     "text": "ジャービスの顔に、初めて、迷いのない笑顔が浮かんだ。"
+    }
+   ]
+  },
+  {
+   "id": "race06_lose",
+   "battle": 6,
+   "phase": "lose",
+   "opponent": "vision",
+   "name": "ビジョン",
+   "avatar": "avatar-vision.webp",
+   "interrupts": [
+    {
+     "after_line": "l3",
+     "lines": [
+      {
+       "id": "l3i1",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "ビジョン、教えすぎじゃない？"
+      }
+     ]
+    },
+    {
+     "after_line": "l5",
+     "lines": [
+      {
+       "id": "l5i1",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "……僕も、待ってる。"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "よっし。……ふう、手が震えてる。"
+    },
+    {
+     "id": "l2",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "負けたからって、顔、下げないでよ。さっきの走り、ほんとに速かった。"
+    },
+    {
+     "id": "l3",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "ニトロとシフト、ひとつの流れにすると、見えてくるよ。"
+    },
+    {
+     "id": "l4",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "ジャービスさんの前だし、ね。フェアにやりたいじゃん。"
+    },
+    {
+     "id": "l5",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "もう一本、行こう。観客も、待ってる。",
+     "trust": {
+      "low": "もう一回、行こう。逃げないでよ。",
+      "high": "もう一本、行こう。次は、君の勝ちだよ。"
+     }
+    },
+    {
+     "id": "l6",
+     "speaker": "narration",
+     "name": "",
+     "text": "観戦席から、拍手がひとつだけ、聞こえた。"
+    }
+   ]
+  },
+  {
+   "id": "race07_pre",
+   "battle": 7,
+   "phase": "pre",
+   "opponent": "jarvis",
+   "name": "ジャービス",
+   "avatar": "avatar-jarvis.webp",
+   "interrupts": [
+    {
+     "after_line": "l4",
+     "lines": [
+      {
+       "id": "l4i1",
+       "speaker": "kit",
+       "name": "キット",
+       "text": "俺は、今夜も数字を取る。誰の数字でも、だ。"
+      }
+     ]
+    },
+    {
+     "after_line": "l5",
+     "lines": [
+      {
+       "id": "l5i1",
+       "speaker": "kit",
+       "name": "キット",
+       "text": "……了解した。あいつの数字を、堂々と記録できるのは、初めてだ。"
+      }
+     ]
+    },
+    {
+     "after_line": "l7",
+     "lines": [
+      {
+       "id": "l7i1",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "それは、こっちの台詞だよ。"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "narration",
+     "name": "",
+     "text": "ガレージ前の直線。四台のエンジンが、並んでいた。"
+    },
+    {
+     "id": "l2",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "来てくれて、ありがとう。今夜が、最後の一本だ。",
+     "trust": {
+      "low": "来てくれて、ありがとう。……今夜で、最後にしよう。",
+      "high": "待ってたよ。今夜が、最後の一本。君と、全員で走りたかった。"
+     }
+    },
+    {
+     "id": "l3",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "ここの決まりは、覚えてるよね。名前より先に、走りで挨拶する。"
+    },
+    {
+     "id": "l4",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "最後は、全員で走って、決めよう。君と、キットと、ビジョンと、僕で。"
+    },
+    {
+     "id": "l5",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "キット。今夜の僕の数字は、隠さなくていい。"
+    },
+    {
+     "id": "l6",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "ジャービスさんの全力を、真正面から見られるなんてね。ここまで来た甲斐があったよ。"
+    },
+    {
+     "id": "l7",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "でも、勝つのはオレだ。君にも、ジャービスさんにも、渡さない。"
+    },
+    {
+     "id": "l8",
+     "speaker": "narration",
+     "name": "",
+     "text": "四台のエンジンが、同時に吠えた。"
+    }
+   ]
+  },
+  {
+   "id": "race07_win",
+   "battle": 7,
+   "phase": "win",
+   "opponent": "jarvis",
+   "name": "ジャービス",
+   "avatar": "avatar-jarvis.webp",
+   "interrupts": [
+    {
+     "after_line": "l4",
+     "lines": [
+      {
+       "id": "l4i1",
+       "speaker": "kit",
+       "name": "キット",
+       "text": "数字は、記録した。ジャービス、お前の全力は、俺の想像より、速かった。"
+      }
+     ]
+    },
+    {
+     "after_line": "l5",
+     "lines": [
+      {
+       "id": "l5i1",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "ビジョンも、速かったよ。一瞬、危なかった。"
+      }
+     ]
+    },
+    {
+     "after_line": "l7",
+     "lines": [
+      {
+       "id": "l7i1",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "うん。……いつか、一緒に走れたら、いいな。"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "narration",
+     "name": "",
+     "text": "先にゴールを越えたのは、あなたの車だった。"
+    },
+    {
+     "id": "l2",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "……全力で走った。初めて、迷わずに、全力で。"
+    },
+    {
+     "id": "l3",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "負けた。完璧に。……なのに、なんだろう、この気持ち。"
+    },
+    {
+     "id": "l4",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "うれしい。ただ、ただ、うれしいんだ。"
+    },
+    {
+     "id": "l5",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "あー、負けた！ 悔しい！ ……でも、いいもの見たなぁ。"
+    },
+    {
+     "id": "l6",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "ありがとう。君に会えて、本当によかった。",
+     "trust": {
+      "low": "ありがとう。君に会えて、よかった。",
+      "high": "ありがとう。君は、僕が待っていた人だった。"
+     }
+    },
+    {
+     "id": "l7",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "ねえ、ジャービスさん。あの親友にも、この走り、見せたいね。"
+    },
+    {
+     "id": "l8",
+     "speaker": "narration",
+     "name": "",
+     "text": "夜が明けた。四台のエンジンの熱が、朝の空気に、ゆっくりと溶けていった。",
+     "alt_hidden": "夜が明けた。……ガレージの屋上で、誰かが、一部始終を見ていた。"
+    }
+   ]
+  },
+  {
+   "id": "race07_lose",
+   "battle": 7,
+   "phase": "lose",
+   "opponent": "jarvis",
+   "name": "ジャービス",
+   "avatar": "avatar-jarvis.webp",
+   "interrupts": [
+    {
+     "after_line": "l3",
+     "lines": [
+      {
+       "id": "l3i1",
+       "speaker": "kit",
+       "name": "キット",
+       "text": "数字を見た。ニトロとシフトの精度が、あと少しで、届く。"
+      }
+     ]
+    },
+    {
+     "after_line": "l5",
+     "lines": [
+      {
+       "id": "l5i1",
+       "speaker": "vision",
+       "name": "ビジョン",
+       "text": "オレも、いるからね。"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "narration",
+     "name": "",
+     "text": "先にゴールを越えたのは、ジャービスの車だった。"
+    },
+    {
+     "id": "l2",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "……全力で、走れた。でも、勝って、こんなに静かな気持ちになるなんて。"
+    },
+    {
+     "id": "l3",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "君の走りは、まだ伸びる。僕には、分かる。"
+    },
+    {
+     "id": "l4",
+     "speaker": "vision",
+     "name": "ビジョン",
+     "text": "ちぇっ、オレも届かなかったか。"
+    },
+    {
+     "id": "l5",
+     "speaker": "jarvis",
+     "name": "ジャービス",
+     "text": "もう一本、走ろう。次も、全力で行く。",
+     "trust": {
+      "low": "もう一本、走ろう。僕は、逃げない。",
+      "high": "もう一本、走ろう。君なら、僕に勝てる。"
+     }
+    },
+    {
+     "id": "l6",
+     "speaker": "narration",
+     "name": "",
+     "text": "夜明け前の空に、四台のエンジンが、もう一度、静かに唸りはじめた。"
+    }
+   ]
+  },
+  {
+   "id": "race08_pre",
+   "battle": 8,
+   "phase": "pre",
+   "opponent": "friday",
+   "name": "フライデー",
+   "avatar": "friday-starter.webp",
+   "interrupts": [
+    {
+     "after_line": "l4",
+     "lines": [
+      {
+       "id": "l4i1",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "フライデー……本当に、走るんだね。"
+      }
+     ]
+    },
+    {
+     "after_line": "l6",
+     "lines": [
+      {
+       "id": "l6i1",
+       "speaker": "kit",
+       "name": "キット",
+       "text": "記録によれば、フライデーの走行データは、ゼロだ。……今夜までは。"
+      }
+     ]
+    },
+    {
+     "after_line": "l7",
+     "lines": [
+      {
+       "id": "l7i1",
+       "speaker": "vision",
+       "name": "ビジョン",
+       "text": "うわ、フライデーさんの本気とか、見たことないんだけど。"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "narration",
+     "name": "",
+     "text": "数日後。夜明け前の直線。いつものスタートライン。そこに、いつものスターターが、立っていた。"
+    },
+    {
+     "id": "l2",
+     "speaker": "friday",
+     "name": "フライデー",
+     "text": "ようこそ。ここまで来ましたね。",
+     "trust": {
+      "low": "ようこそ。……ここまで来ましたね。",
+      "high": "ようこそ。待っていましたよ、ここまで来る人を。"
+     }
+    },
+    {
+     "id": "l3",
+     "speaker": "friday",
+     "name": "フライデー",
+     "text": "全部、見ていました。毎晩、スタートの合図を出していたのは、わたしです。"
+    },
+    {
+     "id": "l4",
+     "speaker": "friday",
+     "name": "フライデー",
+     "text": "ジャービスさんの笑顔も、キットさんの数字も、ビジョンさんの観察眼も。そして、あなたの走りも。"
+    },
+    {
+     "id": "l5",
+     "speaker": "friday",
+     "name": "フライデー",
+     "text": "ここには、もうひとつ決まりがあります。一度も負けずに、全員に勝った人にだけ、最後の合図を出す。"
+    },
+    {
+     "id": "l6",
+     "speaker": "friday",
+     "name": "フライデー",
+     "text": "どうして、って顔ですね。……わたしは、ずっと、合図を出すだけでした。走る人たちを、いちばん近くで見ていた。"
+    },
+    {
+     "id": "l7",
+     "speaker": "friday",
+     "name": "フライデー",
+     "text": "見ているうちに、思ったんです。この走りを、いちばん近くで、受け止めてみたいって。"
+    },
+    {
+     "id": "l8",
+     "speaker": "friday",
+     "name": "フライデー",
+     "text": "手加減はしません。わたしは悪役ではありませんが、最後の壁くらいには、なれますよ。"
+    }
+   ]
+  },
+  {
+   "id": "race08_win",
+   "battle": 8,
+   "phase": "win",
+   "opponent": "friday",
+   "name": "フライデー",
+   "avatar": "friday-starter.webp",
+   "interrupts": [
+    {
+     "after_line": "l4",
+     "lines": [
+      {
+       "id": "l4i1",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "うん。……分かるよ。"
+      }
+     ]
+    },
+    {
+     "after_line": "l5",
+     "lines": [
+      {
+       "id": "l5i1",
+       "speaker": "kit",
+       "name": "キット",
+       "text": "記録した。フライデー、お前の数字も、悪くない。"
+      }
+     ]
+    },
+    {
+     "after_line": "l6",
+     "lines": [
+      {
+       "id": "l6i1",
+       "speaker": "vision",
+       "name": "ビジョン",
+       "text": "いいじゃん、それ。"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "narration",
+     "name": "",
+     "text": "先にゴールを越えたのは、あなたの車だった。静かに、夜が明けた。"
+    },
+    {
+     "id": "l2",
+     "speaker": "friday",
+     "name": "フライデー",
+     "text": "……お見事です。わたしの、完敗ですね。"
+    },
+    {
+     "id": "l3",
+     "speaker": "friday",
+     "name": "フライデー",
+     "text": "走ってみて、分かりました。合図を出すだけでは、知らなかったことが、たくさんありました。"
+    },
+    {
+     "id": "l4",
+     "speaker": "friday",
+     "name": "フライデー",
+     "text": "速さのこと。悔しさのこと。……それから、走ったあとの、この静けさのこと。"
+    },
+    {
+     "id": "l5",
+     "speaker": "friday",
+     "name": "フライデー",
+     "text": "ありがとう。あなたが、ここまで走ってきてくれて。",
+     "trust": {
+      "low": "ありがとう。あなたが、最後まで走ってくれて。",
+      "high": "ありがとう。あなたは、このガレージの、新しい顔です。"
+     }
+    },
+    {
+     "id": "l6",
+     "speaker": "friday",
+     "name": "フライデー",
+     "text": "次の合図は、あなたが出す番かもしれませんね。"
+    },
+    {
+     "id": "l7",
+     "speaker": "friday",
+     "name": "フライデー",
+     "text": "……なんて。まだ、走り足りないでしょう？ いつでも、スタートラインで、待っていますよ。"
+    },
+    {
+     "id": "l8",
+     "speaker": "narration",
+     "name": "",
+     "text": "朝の光の中で、五台のエンジンが、同時に、穏やかに鳴った。"
+    }
+   ]
+  },
+  {
+   "id": "race08_lose",
+   "battle": 8,
+   "phase": "lose",
+   "opponent": "friday",
+   "name": "フライデー",
+   "avatar": "friday-starter.webp",
+   "interrupts": [
+    {
+     "after_line": "l3",
+     "lines": [
+      {
+       "id": "l3i1",
+       "speaker": "jarvis",
+       "name": "ジャービス",
+       "text": "大丈夫。君なら、行ける。"
+      }
+     ]
+    },
+    {
+     "after_line": "l5",
+     "lines": [
+      {
+       "id": "l5i1",
+       "speaker": "kit",
+       "name": "キット",
+       "text": "数字は、嘘をつかない。伸びている。"
+      }
+     ]
+    }
+   ],
+   "lines": [
+    {
+     "id": "l1",
+     "speaker": "narration",
+     "name": "",
+     "text": "先にゴールを越えたのは、フライデーの車だった。"
+    },
+    {
+     "id": "l2",
+     "speaker": "friday",
+     "name": "フライデー",
+     "text": "……ふう。はじめて、胸が鳴りました。"
+    },
+    {
+     "id": "l3",
+     "speaker": "friday",
+     "name": "フライデー",
+     "text": "あなたの走りは、本物でした。ただ、最後のひと押しが、少しだけ、足りなかった。"
+    },
+    {
+     "id": "l4",
+     "speaker": "friday",
+     "name": "フライデー",
+     "text": "ニトロの入れどころと、シフトの精度。……そして、ほんの少しの、思い切り。"
+    },
+    {
+     "id": "l5",
+     "speaker": "friday",
+     "name": "フライデー",
+     "text": "もう一度、走りましょう。待っていますよ。",
+     "trust": {
+      "low": "もう一度、スタートラインで、待っています。",
+      "high": "もう一度、走りましょう。あなたなら、必ず、届きます。"
+     }
+    },
+    {
+     "id": "l6",
+     "speaker": "narration",
+     "name": "",
+     "text": "スタートラインに、スターターが、もう一度、立った。"
+    }
+   ]
+  }
+ ]
 }

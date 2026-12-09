@@ -130,7 +130,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 </style>
 </head>
 <body>
-<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v36</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
+<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v37</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
 <main>
 <nav class="tabs">
 <button class="tab active" data-tab="garage">GARAGE</button><button class="tab" data-tab="tuning">TUNING</button><button class="tab" data-tab="race">RACE</button><button class="tab" data-tab="scenario">SCENARIO</button>
@@ -193,9 +193,30 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
       <p class="small" id="scenarioStage02Hint"></p>
       <button class="primary wide" id="scenarioStage02Start">選抜戦を開始</button>
     </div>
+    <div id="scenarioStage03" class="hidden">
+      <h3>STAGE 03 — 再戦ラウンド</h3>
+      <p>ジャービス、キット、ビジョンとの再戦。規定車両・規定仕様、ニトロ使用可能。</p>
+      <div class="stat"><span class="small" id="scenarioStage03Race">RACE 4 / 6</span><b id="scenarioStage03Target">TARGET — SEC</b></div>
+      <p class="small" id="scenarioStage03Car"></p>
+      <button class="primary wide" id="scenarioStage03Start">再戦を開始</button>
+    </div>
+    <div id="scenarioStage04" class="hidden">
+      <h3>STAGE 04 — グランドファイナル</h3>
+      <p>プレイヤー、ジャービス、キット、ビジョンの4台で順位を決める総決算。規定車両はClassic 70、402m。</p>
+      <div class="stat"><span class="small" id="scenarioStage04Race">RACE 7 · 4台</span><b id="scenarioStage04Target">1位を目指そう</b></div>
+      <p class="small" id="scenarioStage04Car"></p>
+      <button class="primary wide" id="scenarioStage04Start">総決算を開始</button>
+    </div>
+    <div id="scenarioStage05" class="hidden">
+      <h3>STAGE 05 — 隠し真最終戦</h3>
+      <p>一度も負けずに全員に勝った人だけに開かれる、最後の合図。</p>
+      <div class="stat"><span class="small">RACE 8 · フライデー</span><b>TARGET 10.000 SEC</b></div>
+      <p class="small">規定車両：Vortex R（ノーマル）· 804m</p>
+      <button class="primary wide" id="scenarioStage05Start">最後の合図を受ける</button>
+    </div>
     <div id="scenarioComplete" class="hidden">
-      <h3>STAGE 02 — CLEAR</h3>
-      <p>招待選抜戦を突破した。次の招待が届くまで、ガレージでマシンを整えておこう。</p>
+      <h3 id="scenarioCompleteTitle">STAGE 02 — CLEAR</h3>
+      <p id="scenarioCompleteText">招待選抜戦を突破した。</p>
     </div>
     <p class="small" id="scenarioStatus">進行状況：Stage 00</p>
     <button class="danger wide hidden" id="restartScenario">シナリオを最初からやり直す</button>
@@ -244,14 +265,23 @@ let scenario_race_active=false;
 const SCENARIO_SAVE_KEY='jdr-scenario-v2';
 const SCENARIO_SAVE_V1_KEY='jdr-scenario-v1';
 const SCENARIO_TARGET_TIME=10.50;
+const SCENARIO_RACES=[
+  {battle:1,id:'race1',stage:'stage_02',name:'基礎走行審査',opponent:'jarvis',opponentName:'ジャービス',carId:'raven',dist:402,targetTime:9.356,rewardBonus:2000},
+  {battle:2,id:'race2',stage:'stage_02',name:'ロングディスタンス審査',opponent:'kit',opponentName:'キット',carId:'vortex',dist:804,targetTime:10.370,rewardBonus:3000},
+  {battle:3,id:'race3',stage:'stage_02',name:'最終選抜レース',opponent:'vision',opponentName:'ビジョン',carId:'mustang',dist:402,targetTime:5.260,rewardBonus:5000},
+  {battle:4,id:'race4',stage:'stage_03',name:'ジャービス再戦',opponent:'jarvis',opponentName:'ジャービス',carId:'raven',dist:402,targetTime:9.200,rewardBonus:6000},
+  {battle:5,id:'race5',stage:'stage_03',name:'キット再戦',opponent:'kit',opponentName:'キット',carId:'vortex',dist:804,targetTime:10.200,rewardBonus:8000},
+  {battle:6,id:'race6',stage:'stage_03',name:'ビジョン再戦',opponent:'vision',opponentName:'ビジョン',carId:'mustang',dist:402,targetTime:5.100,rewardBonus:10000},
+  {battle:7,id:'race7',stage:'stage_04',name:'グランドファイナル',opponent:'jarvis',opponentName:'全員',carId:'mustang',dist:402,targetTime:4.910,rewardBonus:0,rewardsByRank:[15000,10000,5000,2000],aiTimes:[{name:'JARVIS',time:4.910},{name:'KIT',time:5.020},{name:'VISION',time:5.140}]},
+  {battle:8,id:'race8',stage:'stage_05',name:'隠し真最終戦',opponent:'friday',opponentName:'フライデー',carId:'vortex',dist:804,targetTime:10.000,rewardBonus:20000}
+];
 const SCENARIO_STAGES={
-  stage_02:{requiredWins:3,races:[
-    {id:'race1',name:'基礎走行審査',carId:'raven',dist:402,targetTime:9.356,rewardBonus:2000},
-    {id:'race2',name:'ロングディスタンス審査',carId:'vortex',dist:804,targetTime:10.370,rewardBonus:3000},
-    {id:'race3',name:'最終選抜レース',carId:'mustang',dist:402,targetTime:5.260,rewardBonus:5000}
-  ]}
+  stage_02:{requiredWins:3,races:SCENARIO_RACES.slice(0,3)},
+  stage_03:{requiredWins:3,races:SCENARIO_RACES.slice(3,6)},
+  stage_04:{requiredWins:1,races:SCENARIO_RACES.slice(6,7)},
+  stage_05:{requiredWins:1,races:SCENARIO_RACES.slice(7,8)}
 };
-const DIALOGUE_SCENE_IDS=['race01_pre','race01_win','race01_lose','race02_pre','race02_win','race02_lose','race03_pre','race03_win','race03_lose'];
+const DIALOGUE_SCENE_IDS=SCENARIO_RACES.flatMap(r=>['pre','win','lose'].map(ph=>'race0'+r.battle+'_'+ph));
 const MOVIE_IDS=['movie_race01_pre'];
 const SCENE_SEEN_IDS=[...DIALOGUE_SCENE_IDS,...MOVIE_IDS];
 function defaultScenarioState(){return{
@@ -266,6 +296,18 @@ function defaultScenarioState(){return{
   stage_02_race_index:0,
   stage_02_results:[],
   stage_02_rewarded_races:[],
+  stage_03_unlocked:false,
+  stage_03_cleared:false,
+  stage_04_unlocked:false,
+  stage_04_cleared:false,
+  stage_04_completed:false,
+  stage_05_unlocked:false,
+  stage_05_cleared:false,
+  battle_index:0,
+  race_wins:[],
+  race7_rank:null,
+  scenario_results:[],
+  scenario_rewarded_races:[],
   reputation:50,
   loss_count:0,
   scenes_seen:[]
@@ -273,6 +315,27 @@ function defaultScenarioState(){return{
 let scenario_state=defaultScenarioState();
 let scenario_save_future=false;
 let scenario_recovery_pending=false;
+function raceDef(battle){return SCENARIO_RACES.find(r=>r.battle===battle)||null;}
+function allMainRacesWon(st){st=st||scenario_state;return [1,2,3,4,5,6,7].every(b=>st.race_wins.includes('race'+b));}
+function hiddenStageUnlocked(st){st=st||scenario_state;return allMainRacesWon(st)&&st.loss_count===0;}
+function addTrust(st,delta){st.reputation=Math.max(0,Math.min(100,st.reputation+delta));}
+function race7Ranking(judged){const r=raceDef(7);const rows=[{name:'PLAYER',time:judged},...r.aiTimes].sort((a,b)=>a.time-b.time);return rows;}
+function syncScenarioFlags(st){
+  st.stage_02_unlocked=st.stage_01_cleared||st.stage_02_unlocked;
+  st.stage_02_cleared=st.battle_index>=3||st.stage_02_cleared;
+  if(st.stage_02_cleared)st.battle_index=Math.max(st.battle_index,3);
+  st.stage_03_unlocked=st.stage_02_cleared;
+  st.stage_03_cleared=st.battle_index>=6;
+  st.stage_04_unlocked=st.stage_03_cleared;
+  st.stage_04_completed=st.battle_index>=7||st.stage_04_completed;
+  if(st.stage_04_completed)st.battle_index=Math.max(st.battle_index,7);
+  st.stage_04_cleared=st.race_wins.includes('race7');
+  st.stage_05_unlocked=hiddenStageUnlocked(st);
+  st.stage_05_cleared=st.race_wins.includes('race8');
+  st.stage_02_race_index=Math.min(3,st.battle_index);
+  st.current_stage_id=st.stage_05_cleared?'stage_05_clear':st.stage_05_unlocked?'stage_05':st.battle_index>=7?'stage_04_clear':st.battle_index>=6?'stage_04':st.battle_index>=3?'stage_03':st.stage_02_unlocked?'stage_02':st.stage_01_unlocked?'stage_01':'stage_00';
+  return st;
+}
 const $=id=>document.getElementById(id);
 function car(){return cars.find(c=>c.id===selected)}
 function level(id){return levels[selected+'_'+id]||0}
@@ -288,7 +351,7 @@ function round3(v){return Math.round(v*1000)/1000}
 function normalizeBest(v){return (Number.isFinite(v)&&v>0)?round3(v):null}
 function validateScenario(d){
   if(!d||typeof d!=='object'||Array.isArray(d))return null;
-  const ids=['stage_00','stage_01','stage_01_clear','stage_02','stage_02_clear'];
+  const ids=['stage_00','stage_01','stage_01_clear','stage_02','stage_02_clear','stage_03','stage_04','stage_04_clear','stage_05','stage_05_clear'];
   const st=defaultScenarioState();
   st.current_stage_id=ids.includes(d.current_stage_id)?d.current_stage_id:'stage_00';
   st.stage_01_unlocked=!!d.stage_01_unlocked;
@@ -304,14 +367,26 @@ function validateScenario(d){
   st.stage_02_rewarded_races=[...new Set((Array.isArray(d.stage_02_rewarded_races)?d.stage_02_rewarded_races:[]).filter(id=>raceIds.includes(id)))];
   // 旧セーブ互換：勝利記録があるレースは報酬付与済みとみなす
   st.stage_02_results.forEach(r=>{if(r.cleared&&!st.stage_02_rewarded_races.includes(r.race_id))st.stage_02_rewarded_races.push(r.race_id)});
+  const allRaceIds=SCENARIO_RACES.map(r=>r.id);
+  st.stage_03_unlocked=!!d.stage_03_unlocked;st.stage_03_cleared=!!d.stage_03_cleared;
+  st.stage_04_unlocked=!!d.stage_04_unlocked;st.stage_04_cleared=!!d.stage_04_cleared;st.stage_04_completed=!!d.stage_04_completed;
+  st.stage_05_unlocked=!!d.stage_05_unlocked;st.stage_05_cleared=!!d.stage_05_cleared;
+  st.battle_index=(Number.isInteger(d.battle_index)&&d.battle_index>=0&&d.battle_index<=7)?d.battle_index:(st.stage_02_cleared?3:Math.min(2,st.stage_02_race_index));
+  st.race_wins=[...new Set((Array.isArray(d.race_wins)?d.race_wins:[]).filter(id=>allRaceIds.includes(id)))];
+  st.stage_02_results.forEach(r=>{if(r.cleared&&!st.race_wins.includes(r.race_id))st.race_wins.push(r.race_id)});
+  if(st.stage_02_cleared)['race1','race2','race3'].forEach(id=>{if(!st.race_wins.includes(id))st.race_wins.push(id)});
+  st.race7_rank=(Number.isInteger(d.race7_rank)&&d.race7_rank>=1&&d.race7_rank<=4)?d.race7_rank:null;
+  st.scenario_results=(Array.isArray(d.scenario_results)?d.scenario_results:[]).filter(r=>r&&allRaceIds.includes(r.race_id)&&Number.isFinite(r.time)).slice(-100);
+  st.scenario_rewarded_races=[...new Set((Array.isArray(d.scenario_rewarded_races)?d.scenario_rewarded_races:[]).filter(id=>allRaceIds.includes(id)))];
+  st.scenario_results.forEach(r=>{if(r.cleared&&!st.race_wins.includes(r.race_id))st.race_wins.push(r.race_id)});
   st.reputation=Number.isFinite(d.reputation)?Math.max(0,Math.min(100,Math.round(d.reputation))):50;
   st.loss_count=(Number.isSafeInteger(d.loss_count)&&d.loss_count>=0)?d.loss_count:0;
   st.scenes_seen=Array.isArray(d.scenes_seen)?[...new Set(d.scenes_seen.filter(x=>SCENE_SEEN_IDS.includes(x)))]:[];
-  if(st.stage_02_cleared){st.stage_01_cleared=true;st.stage_01_unlocked=true;st.stage_02_unlocked=true;st.current_stage_id='stage_02_clear';st.stage_02_race_index=3;}
-  if(st.stage_01_cleared){st.stage_01_unlocked=true;st.stage_02_unlocked=true;if(st.current_stage_id==='stage_00'||st.current_stage_id==='stage_01'||st.current_stage_id==='stage_01_clear')st.current_stage_id='stage_02';}
-  if(!st.stage_02_cleared&&st.stage_02_race_index>2)st.stage_02_race_index=2;
-  if(!st.stage_02_unlocked){st.stage_02_cleared=false;st.stage_02_rewarded=false;st.stage_02_race_index=0;st.stage_02_results=[];st.stage_02_rewarded_races=[];}
+  if(st.battle_index>=3||st.stage_02_cleared){st.stage_01_cleared=true;st.stage_01_unlocked=true;st.stage_02_unlocked=true;}
+  if(st.stage_01_cleared){st.stage_01_unlocked=true;st.stage_02_unlocked=true;}
+  if(!st.stage_02_unlocked){st.stage_02_cleared=false;st.stage_02_rewarded=false;st.stage_02_race_index=0;st.stage_02_results=[];st.stage_02_rewarded_races=[];st.battle_index=0;st.race_wins=[];}
   st.stage_02_rewarded=st.stage_02_cleared&&raceIds.every(id=>st.stage_02_rewarded_races.includes(id));
+  syncScenarioFlags(st);
   return st;
 }
 function loadScenario(){
@@ -346,35 +421,42 @@ function loadScenario(){
   }catch(e){}
 }
 function renderScenario(){
-  const st=scenario_state;
+  const st=scenario_state;syncScenarioFlags(st);
   $('scenarioStage00').classList.toggle('hidden',st.stage_01_unlocked);
   $('scenarioStage01').classList.toggle('hidden',!st.stage_01_unlocked||st.stage_01_cleared);
-  $('scenarioStage02').classList.toggle('hidden',!st.stage_02_unlocked||st.stage_02_cleared);
-  $('scenarioComplete').classList.toggle('hidden',!st.stage_02_cleared);
-  if(st.stage_02_unlocked&&!st.stage_02_cleared){
-    const r=SCENARIO_STAGES.stage_02.races[Math.min(st.stage_02_race_index,2)];
-    const c=cars.find(x=>x.id===r.carId);
-    $('scenarioStage02Race').textContent='RACE '+(st.stage_02_race_index+1)+' / 3 · '+r.name;
-    $('scenarioStage02Target').textContent='TARGET '+r.targetTime.toFixed(3)+' SEC';
-    $('scenarioStage02Car').textContent='規定車両：'+c.name+'（ノーマル）· '+r.dist+'m';
-    $('scenarioStage02Hint').textContent=r.id==='race3'?'ヒント：ニトロは序盤（最初の2秒以内）に使うのがおすすめです。':'';
+  $('scenarioStage02').classList.toggle('hidden',!(st.stage_02_unlocked&&st.battle_index<3));
+  $('scenarioStage03').classList.toggle('hidden',!(st.stage_03_unlocked&&st.battle_index>=3&&st.battle_index<6));
+  $('scenarioStage04').classList.toggle('hidden',!(st.stage_04_unlocked&&(!st.stage_04_completed||!st.stage_04_cleared)));
+  $('scenarioStage05').classList.toggle('hidden',!(st.stage_05_unlocked&&!st.stage_05_cleared));
+  const showComplete=st.stage_05_cleared||(st.stage_04_completed&&st.stage_04_cleared&&!st.stage_05_unlocked);
+  $('scenarioComplete').classList.toggle('hidden',!showComplete);
+  if(showComplete){
+    $('scenarioCompleteTitle').textContent=st.stage_05_cleared?'STAGE 05 — CLEAR':'STAGE 04 — CLEAR';
+    $('scenarioCompleteText').textContent=st.stage_05_cleared?'隠し真最終戦を突破した。次の合図は、あなたが出す番かもしれませんね。':'グランドファイナルを制した。';
   }
-  $('scenarioStatus').textContent=st.stage_02_cleared
-    ?'進行状況：Stage 02 CLEAR'
-    :st.stage_02_unlocked
-      ?'進行状況：Stage 02 挑戦可能'
-      :st.stage_01_unlocked
-        ?'進行状況：Stage 01 挑戦可能'
-        :'進行状況：Stage 00';
-  $('scenarioStatus').textContent+=' · 信頼度 '+st.reputation;
-  if(st.best_time!==null){
-    $('scenarioStatus').textContent+=' · BEST '+st.best_time.toFixed(3)+' SEC';
-  }
+  const fill=(prefix,battle)=>{
+    const r=raceDef(battle);if(!r)return;const c=cars.find(x=>x.id===r.carId);
+    const raceEl=$(prefix+'Race'),targetEl=$(prefix+'Target'),carEl=$(prefix+'Car');
+    if(raceEl)raceEl.textContent='RACE '+battle+' · '+r.name+'（'+r.opponentName+'）';
+    if(targetEl)targetEl.textContent=battle===7?'1位を目指そう':'TARGET '+r.targetTime.toFixed(3)+' SEC';
+    if(carEl)carEl.textContent='規定車両：'+c.name+'（ノーマル）· '+r.dist+'m'+(battle===7&&st.race7_rank?' · 前回 '+st.race7_rank+'位':'');
+  };
+  if(st.battle_index<3)fill('scenarioStage02',st.battle_index+1);
+  if(st.battle_index>=3&&st.battle_index<6)fill('scenarioStage03',st.battle_index+1);
+  fill('scenarioStage04',7);
+  $('scenarioStage02Hint').textContent=st.battle_index===2?'ヒント：ニトロは序盤（最初の2秒以内）に使うのがおすすめです。':'';
+  let status='進行状況：Stage 00';
+  if(st.stage_05_cleared)status='進行状況：Stage 05 CLEAR';
+  else if(st.stage_05_unlocked)status='進行状況：Stage 05 挑戦可能';
+  else if(st.stage_04_completed)status='進行状況：Stage 04 '+(st.race7_rank?st.race7_rank+'位':'完了');
+  else if(st.battle_index>=6)status='進行状況：Stage 04 挑戦可能';
+  else if(st.battle_index>=3)status='進行状況：Stage 03 RACE '+(st.battle_index+1);
+  else if(st.stage_02_unlocked)status='進行状況：Stage 02 RACE '+(st.battle_index+1);
+  else if(st.stage_01_unlocked)status='進行状況：Stage 01 挑戦可能';
+  $('scenarioStatus').textContent=status+' · 信頼度 '+st.reputation+' · 敗北 '+st.loss_count;
+  if(st.best_time!==null)$('scenarioStatus').textContent+=' · BEST '+st.best_time.toFixed(3)+' SEC';
   const restartButton=$('restartScenario');
-  if(restartButton){
-    restartButton.classList.toggle('hidden',!st.stage_01_cleared);
-    restartButton.disabled=scenario_race_active;
-  }
+  if(restartButton){restartButton.classList.toggle('hidden',!st.stage_01_cleared);restartButton.disabled=scenario_race_active;}
 }
 function render(){
  $('money').textContent=fmt(money);$('carName').textContent=car().name;$('carDesc').textContent=car().desc;$('garageCar').style.setProperty('--car',car().color);$('garageCarImg').src='car-'+car().id+'.webp';$('trackCarImg').src='car-'+car().id+'-rear.webp';$('trackCar').style.setProperty('--car',car().color);$('vmark').style.background=car().color;
@@ -385,11 +467,11 @@ function render(){
  $('gear').value=gearRatio;$('gearValue').textContent=gearRatio.toFixed(2);$('grip').value=grip;$('gripValue').textContent=['','低','標準','高'][grip];
 }
 
-// ---- Scenario dialogue (battles 1-3) ----
+// ---- Scenario dialogue (battles 1-8) ----
 const DIALOGUE_AVATARS={jarvis:'avatar-jarvis.webp',kit:'avatar-kit.webp',vision:'avatar-vision.webp',friday:'friday-starter.webp'};
 let dialogueData=null,dialogueLoadPromise=null,dialogueState=null;
 function trustBand(reputation){const r=Number.isFinite(reputation)?reputation:50;return r<=34?'low':r<=65?'mid':'high';}
-function dialogueSceneId(raceIndex,phase){const b=raceIndex+1;if(b<1||b>3||!['pre','win','lose'].includes(phase))return null;return 'race0'+b+'_'+phase;}
+function dialogueSceneId(raceIndex,phase){const b=raceIndex+1;if(b<1||b>8||!['pre','win','lose'].includes(phase))return null;return 'race0'+b+'_'+phase;}
 function resolveDialogueLine(line,band){if(line&&line.trust&&(band==='low'||band==='high')&&typeof line.trust[band]==='string')return line.trust[band];return line?line.text:'';}
 function flattenDialogueLines(scene){
   const out=[];const interrupts=Array.isArray(scene.interrupts)?scene.interrupts:[];
@@ -412,7 +494,7 @@ function playDialogue(sceneId,onDone){
   if(!DIALOGUE_SCENE_IDS.includes(sceneId)||dialogueState){done();return Promise.resolve(false);}
   return loadDialogue().then(data=>{
     const scene=data&&data.scenes.find(x=>x&&x.id===sceneId);
-    const lines=scene?flattenDialogueLines(scene).filter(l=>l&&typeof l.text==='string'):[];
+    const lines=scene?flattenDialogueLines(scene).filter(l=>l&&typeof l.text==='string').map(l=>(l.alt_hidden&&hiddenStageUnlocked())?{...l,text:l.alt_hidden}:l):[];
     if(!scene||!lines.length){done();return false;}
     const seen=scenario_state.scenes_seen.includes(sceneId);
     const band=trustBand(scenario_state.reputation);
@@ -427,7 +509,7 @@ function playDialogue(sceneId,onDone){
 function showDialogueLine(){
   const st=dialogueState;if(!st)return;
   const line=st.lines[st.index];
-  const avatar=DIALOGUE_AVATARS[line.speaker]||DIALOGUE_AVATARS[st.sceneId.slice(0,6)==='race01'?'jarvis':st.sceneId.slice(0,6)==='race02'?'kit':'vision'];
+  const battle=parseInt(st.sceneId.slice(4,6),10);const avatar=DIALOGUE_AVATARS[line.speaker]||DIALOGUE_AVATARS[(raceDef(battle)||{}).opponent]||DIALOGUE_AVATARS.jarvis;
   $('dialogueAvatar').src=avatar;
   $('dialogueName').textContent=line.name||'';
   st.fullText=resolveDialogueLine(line,st.band);
@@ -599,6 +681,7 @@ $('moviePlay').onclick=()=>{
 };
 $('movieSkip').onclick=()=>{if(movieState&&movieState.seen)finishMovie();};
 globalThis.__movieTest={MOVIES,movieIdForRace,movieCoversDialogue,playMovie,finishMovie,getState:()=>movieState};
+globalThis.__scenarioTest={SCENARIO_RACES,hiddenStageUnlocked,allMainRacesWon,race7Ranking,validateScenario,processScenarioFinish,syncScenarioFlags,getState:()=>scenario_state,setState:v=>{scenario_state=v;},setRace:v=>{race=v;},getRace:()=>race,getMoney:()=>money};
 globalThis.__dialogueTest={trustBand,dialogueSceneId,resolveDialogueLine,flattenDialogueLines,playDialogue,advanceDialogue,finishDialogue,getState:()=>dialogueState,setData:d=>{dialogueData=d;}};
 function switchTab(t){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('hidden',v.id!==t));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
@@ -611,46 +694,41 @@ $('scenarioContinue').onclick=()=>{
 $('restartScenario').onclick=()=>{
   if(scenario_race_active)return;
   if(!scenario_state.stage_01_cleared)return;
-  if(!confirm('Stage 02の進行状況をリセットして、最初からやり直しますか？\n\n信頼度と敗北回数は初期化されます。\n所持金・ベストタイム・獲得済み報酬は維持されます。'))return;
+  if(!confirm('本編（第1〜8戦）の進行状況をリセットして、最初からやり直しますか？\n\n信頼度と敗北回数は初期化されます。\n所持金・ベストタイム・獲得済み報酬・会話の既読は維持されます。'))return;
   const snapshot=JSON.parse(JSON.stringify(scenario_state));
   const st=scenario_state;
-  st.stage_01_unlocked=true;
-  st.stage_01_cleared=true;
-  st.current_stage_id='stage_02';
-  st.stage_02_unlocked=true;
-  st.stage_02_cleared=false;
-  st.stage_02_rewarded=false;
-  st.stage_02_race_index=0;
-  st.reputation=50;
-  st.loss_count=0;
-  // 維持: money / best_time / stage_02_results / stage_02_rewarded_races / scenes_seen
-  if(!saveScenario()){
-    scenario_state=snapshot;
-    renderScenario();
-    alert('保存に失敗しました。進行状況は変更されていません。');
-    return;
-  }
-  renderScenario();
-  alert('Stage 02を最初から再開します。');
+  st.stage_01_unlocked=true;st.stage_01_cleared=true;
+  st.battle_index=0;st.race_wins=[];st.race7_rank=null;
+  st.stage_02_cleared=false;st.stage_02_rewarded=false;st.stage_02_race_index=0;
+  st.stage_03_cleared=false;st.stage_04_cleared=false;st.stage_04_completed=false;st.stage_05_cleared=false;
+  st.reputation=50;st.loss_count=0;
+  syncScenarioFlags(st);
+  // 維持: money / best_time / results / rewarded records / scenes_seen
+  if(!saveScenario()){scenario_state=snapshot;renderScenario();alert('保存に失敗しました。進行状況は変更されていません。');return;}
+  renderScenario();alert('本編を最初から再開します。');
 };
 $('scenarioStart').onclick=()=>{
   if(!scenario_state.stage_01_unlocked||scenario_state.stage_01_cleared)return;
   switchTab('race');
   startRace('stage_01');
 };
-$('scenarioStage02Start').onclick=()=>{
-  if(!scenario_state.stage_02_unlocked||scenario_state.stage_02_cleared||dialogueState||movieState)return;
-  const raceIndex=Math.min(scenario_state.stage_02_race_index,2);
-  const sceneId=dialogueSceneId(raceIndex,'pre');
+function startScenarioBattle(battle){
+  if(dialogueState||movieState)return;
+  const r=raceDef(battle);if(!r)return;
+  if(battle<=7&&battle!==scenario_state.battle_index+1&&!(battle===7&&scenario_state.stage_04_completed&&!scenario_state.stage_04_cleared))return;
+  if(battle===8&&!hiddenStageUnlocked())return;
+  const sceneId=dialogueSceneId(battle-1,'pre');
   switchTab('race');
-  const movieId=movieIdForRace(raceIndex,'pre');
+  const movieId=movieIdForRace(battle-1,'pre');
   playMovie(movieId,played=>{
-    // Played/skipped movie already told this scene: go straight to the race.
-    // Movie absent/failed: show the dialogue exactly as before.
-    if(played&&movieCoversDialogue(movieId,sceneId))startRace('stage_02');
-    else playDialogue(sceneId,()=>startRace('stage_02'));
+    if(played&&movieCoversDialogue(movieId,sceneId))startRace(r.stage,battle);
+    else playDialogue(sceneId,()=>startRace(r.stage,battle));
   });
-};
+}
+$('scenarioStage02Start').onclick=()=>startScenarioBattle(scenario_state.battle_index+1);
+$('scenarioStage03Start').onclick=()=>startScenarioBattle(scenario_state.battle_index+1);
+$('scenarioStage04Start').onclick=()=>startScenarioBattle(7);
+$('scenarioStage05Start').onclick=()=>startScenarioBattle(8);
 $('carList').onclick=e=>{let b=e.target.closest('[data-car]');if(!b)return;let c=cars.find(x=>x.id===b.dataset.car);if(!owned.has(c.id)){if(money<c.price)return alert('資金が足りません');money-=c.price;owned.add(c.id)}selected=c.id;saveGame();render()};
 $('upgradeList').onclick=e=>{let b=e.target.closest('[data-up]');if(!b)return;let p=parts.find(x=>x.id===b.dataset.up),lv=level(p.id),cost=p.base*(lv+1);if(lv>=5||money<cost)return alert('資金またはレベルが不足しています');money-=cost;levels[selected+'_'+p.id]=lv+1;saveGame();render()};
 $('gear').oninput=e=>{$('gearValue').textContent=(+e.target.value).toFixed(2)};
@@ -658,17 +736,18 @@ $('grip').oninput=e=>{$('gripValue').textContent=['','低','標準','高'][+e.ta
 $('saveSetup').onclick=()=>{gearRatio=+$('gear').value;grip=+$('grip').value;saveGame();alert('セッティングを保存しました')};
 function resetRace(){if(raf)cancelAnimationFrame(raf);race=null;last=0;physicsAccumulator=0;$('speed').textContent='0';$('gearNow').textContent='N';$('distanceNow').textContent='0';$('rpmText').textContent='0';$('rpmFill').style.width='0%';$('trackCar').style.bottom='28px';$('trackCar').style.transform='translateX(-50%) scale(1)';$('vfill').style.height='0%';$('vmark').style.bottom='0%';$('raceButton').disabled=false;$('raceButton').textContent='RACE START';$('nitro').disabled=true;$('result').classList.add('hidden');$('raceMessage').textContent='レースを開始するとカウントダウンが始まります。MTはシフトボタンで変速します。';$('shiftHint').textContent='スタート準備';['l1','l2','l3'].forEach(x=>$(x).classList.remove('on'));const si=$('starterImg');if(si){si.src='friday-starter.webp';si.classList.remove('swing')}}
 $('resetRace').onclick=()=>{resetRace();scenario_race_active=false;renderScenario();};
-function startRace(scenarioStage=null){
+function startRace(scenarioStage=null,scenarioBattle=null){
   resetRace();
   scenario_race_active=!!scenarioStage;
   renderScenario();
   let mode=$('transmission').value;
   let dist,racePower,raceDrag,raceGearRatio,raceGrip,targetTime=null,raceLabel='準備…';
-  if(scenarioStage==='stage_02'){
-    const r=SCENARIO_STAGES.stage_02.races[Math.min(scenario_state.stage_02_race_index,2)];
+  if(scenarioStage&&scenarioStage!=='stage_01'){
+    const battle=scenarioBattle||(scenario_state.battle_index+1);
+    const r=raceDef(battle);scenarioBattle=battle;
     const c=cars.find(x=>x.id===r.carId);
     dist=r.dist;racePower=c.power;raceDrag=c.drag;raceGearRatio=3.5;raceGrip=2;targetTime=r.targetTime;
-    raceLabel='STAGE 02 · '+r.name;
+    raceLabel=r.stage.replace('_',' ').toUpperCase()+' · RACE '+battle+' '+r.name;
     $('trackCarImg').src='car-'+c.id+'-rear.webp';$('trackCar').style.setProperty('--car',c.color);$('vmark').style.background=c.color;
   }else{
     dist=scenarioStage==='stage_01'?402:+$('distance').value;
@@ -676,7 +755,7 @@ function startRace(scenarioStage=null){
     if(scenarioStage==='stage_01'){targetTime=SCENARIO_TARGET_TIME;raceLabel='STAGE 01 · 実力テスト';}
   }
   physicsAccumulator=0;
-  race={state:'count',count:0,dist,mode,meters:0,speed:0,rpm:0,gear:1,elapsed:0,nitro:false,nitroUsed:false,done:false,finishHandled:false,shiftPenalty:0,shiftMisses:0,launchUsed:false,scenarioStage,targetTime,racePower,raceDrag,raceGearRatio,raceGrip};
+  race={state:'count',count:0,dist,mode,meters:0,speed:0,rpm:0,gear:1,elapsed:0,nitro:false,nitroUsed:false,done:false,finishHandled:false,shiftPenalty:0,shiftMisses:0,launchUsed:false,scenarioStage,scenarioBattle,targetTime,racePower,raceDrag,raceGearRatio,raceGrip};
   $('pgoal').textContent=dist+'m';
   $('raceButton').disabled=false;
   $('raceButton').textContent=mode==='manual'?'SHIFT / LAUNCH':'LAUNCH';
@@ -746,72 +825,78 @@ function processScenarioFinish(judged){
   const st=scenario_state;
   if(!Number.isFinite(judged)){
     $('result').innerHTML+='<br><span style="color:var(--red)">SCENARIO · RETRY</span>';
-    renderScenario();
-    return null;
+    renderScenario();return null;
   }
-  if(race.scenarioStage==='stage_02'&&st.stage_02_cleared){renderScenario();return null;}
   const snapshot=JSON.parse(JSON.stringify(st));
-  let bonusDue=false,bonusRace=null,scenarioHtml='',dialogueScene=null;
+  let bonusDue=false,bonusAmount=0,scenarioHtml='',dialogueScene=null;
   if(race.scenarioStage==='stage_01'){
     const cleared=judged<=SCENARIO_TARGET_TIME;
     if(st.best_time===null||judged<st.best_time)st.best_time=judged;
     if(cleared){
-      st.stage_01_cleared=true;
-      st.stage_02_unlocked=true;
-      st.current_stage_id='stage_02';
-      scenarioHtml=
-        `<br><span style="color:var(--green)">SCENARIO · CLEAR</span>
-        <br><span class="small">実力テスト突破！Stage 02「招待選抜戦」が解放されました。</span>`;
+      st.stage_01_cleared=true;st.stage_02_unlocked=true;
+      scenarioHtml=`<br><span style="color:var(--green)">SCENARIO · CLEAR</span><br><span class="small">実力テスト突破！Stage 02「招待選抜戦」が解放されました。</span>`;
     }else{
-      scenarioHtml=
-        `<br><span style="color:var(--red)">SCENARIO · RETRY</span>
-        <br><span class="small">目標タイムに届かなかった。シナリオ画面から再挑戦できます。</span>`;
+      scenarioHtml=`<br><span style="color:var(--red)">SCENARIO · RETRY</span><br><span class="small">目標タイムに届かなかった。シナリオ画面から再挑戦できます。</span>`;
     }
-  }else if(race.scenarioStage==='stage_02'){
-    const def=SCENARIO_STAGES.stage_02;
-    const raceIndex=Math.min(st.stage_02_race_index,2);
-    const r=def.races[raceIndex];
-    const cleared=judged<=r.targetTime;
-    dialogueScene=dialogueSceneId(raceIndex,cleared?'win':'lose');
-    st.stage_02_results.push({race_id:r.id,time:judged,shift_misses:race.shiftMisses,transmission:race.mode,nitro_used:race.nitroUsed,cleared});
-    if(cleared){
-      st.reputation=Math.min(100,st.reputation+5);
-      bonusDue=!st.stage_02_rewarded_races.includes(r.id);bonusRace=r;
-      if(bonusDue)st.stage_02_rewarded_races.push(r.id);
-      st.stage_02_race_index++;
-      if(st.stage_02_race_index>=def.requiredWins){
-        st.stage_02_cleared=true;
-        st.current_stage_id='stage_02_clear';
-        st.reputation=Math.min(100,st.reputation+5);
-        st.stage_02_rewarded=SCENARIO_STAGES.stage_02.races.every(x=>st.stage_02_rewarded_races.includes(x.id));
-        const bonusText=bonusDue?`<br><span class="small">勝利ボーナス ¢ ${fmt(r.rewardBonus)}</span>`:'';
-        scenarioHtml=
-          `<br><span style="color:var(--green)">SCENARIO · STAGE 02 CLEAR</span>
-          <br><span class="small">招待選抜戦を突破した！</span>`+bonusText;
+  }else if(race.scenarioStage&&race.scenarioBattle){
+    const battle=race.scenarioBattle;const r=raceDef(battle);
+    if(!r){renderScenario();return null;}
+    // Guard: main battles only in order (race7 retry allowed until 1st); race8 only when unlocked
+    if(battle<=7&&battle!==st.battle_index+1&&!(battle===7&&st.stage_04_completed&&!st.stage_04_cleared)){renderScenario();return null;}
+    if(battle===8&&!hiddenStageUnlocked(st)&&!st.stage_05_cleared){renderScenario();return null;}
+    let cleared,rank=null;
+    if(battle===7){
+      const rows=race7Ranking(judged);
+      rank=rows.findIndex(x=>x.name==='PLAYER')+1;
+      cleared=rank===1;
+      st.race7_rank=rank;st.stage_04_completed=true;
+      const rankHtml=rows.map((x,i)=>`${i+1}${['st','nd','rd','th'][i]} ${x.name} ${x.time.toFixed(3)}`).join('<br>');
+      scenarioHtml=`<br><span style="color:var(--${cleared?'green':'red'})">GRAND FINAL — OFFICIAL RESULT · ${rank}位</span><br><span class="small">${rankHtml}</span>`;
+      addTrust(st,[10,5,0,-5][rank-1]);
+      if(!cleared)st.loss_count++;
+      bonusAmount=r.rewardsByRank[rank-1];
+      bonusDue=!st.scenario_rewarded_races.includes(r.id);
+      if(bonusDue)st.scenario_rewarded_races.push(r.id);
+      if(cleared&&!st.race_wins.includes(r.id))st.race_wins.push(r.id);
+      if(st.battle_index<7)st.battle_index=7;
+      if(bonusDue)scenarioHtml+=`<br><span class="small">順位ボーナス ¢ ${fmt(bonusAmount)}</span>`;
+      if(!cleared)scenarioHtml+=`<br><span class="small">1位を目指して再挑戦できます。</span>`;
+      else if(hiddenStageUnlocked(st))scenarioHtml+=`<br><span class="small">隠し真最終戦が解放されました。</span>`;
+    }else{
+      cleared=judged<=r.targetTime;
+      if(cleared){
+        addTrust(st,battle===8?10:5);
+        if(!st.race_wins.includes(r.id))st.race_wins.push(r.id);
+        const rewardedList=battle<=3?st.stage_02_rewarded_races:st.scenario_rewarded_races;
+        bonusDue=!rewardedList.includes(r.id);bonusAmount=r.rewardBonus;
+        if(bonusDue)rewardedList.push(r.id);
+        if(battle<=7&&st.battle_index===battle-1)st.battle_index=battle;
+        if(battle===3||battle===6)addTrust(st,5); // stage02/03 clear bonus
+        scenarioHtml=`<br><span style="color:var(--green)">SCENARIO · ${battle===8?'STAGE 05 CLEAR':'WIN'}</span><br><span class="small">${r.name}を突破。${bonusDue?'勝利ボーナス ¢ '+fmt(bonusAmount)+'。':''}${battle<8?'次はRACE '+(battle+1)+'です。':''}</span>`;
       }else{
-        scenarioHtml=
-          `<br><span style="color:var(--green)">SCENARIO · WIN</span>
-          <br><span class="small">${r.name}を突破。${bonusDue?'勝利ボーナス ¢ '+fmt(r.rewardBonus)+'。':''}次はRACE ${st.stage_02_race_index+1}です。</span>`;
+        addTrust(st,battle===8?-3:-2);
+        if(battle<=7)st.loss_count++; // race8 loss never counts / never revokes unlock
+        scenarioHtml=`<br><span style="color:var(--red)">SCENARIO · RETRY</span><br><span class="small">目標タイムに届かなかった。同じレースに再挑戦できます。</span>`;
       }
-    }else{
-      st.reputation=Math.max(0,st.reputation-2);
-      st.loss_count++;
-      scenarioHtml=
-        `<br><span style="color:var(--red)">SCENARIO · RETRY</span>
-        <br><span class="small">目標タイムに届かなかった。同じレースに再挑戦できます。</span>`;
     }
+    dialogueScene=dialogueSceneId(battle-1,cleared?'win':'lose');
+    const rec={race_id:r.id,time:judged,shift_misses:race.shiftMisses,transmission:race.mode,nitro_used:race.nitroUsed,cleared};
+    if(rank)rec.rank=rank;
+    st.scenario_results.push(rec);st.scenario_results=st.scenario_results.slice(-100);
+    if(battle<=3){st.stage_02_results.push(rec);st.stage_02_results=st.stage_02_results.slice(-50);}
+    st.stage_02_rewarded=st.battle_index>=3&&SCENARIO_STAGES.stage_02.races.every(x=>st.stage_02_rewarded_races.includes(x.id));
+    syncScenarioFlags(st);
   }
+  syncScenarioFlags(st);
   const scenarioSaved=saveScenario();
   if(!scenarioSaved){
+    for(const k of Object.keys(st))delete st[k];
     for(const k of Object.keys(snapshot))st[k]=snapshot[k];
     $('result').innerHTML+='<br><span style="color:var(--red)">SAVE ERROR · RETRY</span><br><span class="small">進行状況を保存できなかったため、結果は記録されませんでした。もう一度挑戦できます。</span>';
-    renderScenario();
-    return null; // rollback: no dialogue
+    renderScenario();return null;
   }
   $('result').innerHTML+=scenarioHtml;
-  if(bonusDue&&bonusRace){
-    money+=bonusRace.rewardBonus;saveGame();$('money').textContent=fmt(money);
-  }
+  if(bonusDue&&bonusAmount){money+=bonusAmount;saveGame();$('money').textContent=fmt(money);}
   renderScenario();
   return dialogueScene;
 }
