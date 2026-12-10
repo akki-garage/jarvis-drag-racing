@@ -46,18 +46,21 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 @media(min-width:700px){.grid{grid-template-columns:repeat(4,1fr)}.track{height:340px}.car-art{height:auto;min-height:200px;display:flex;align-items:flex-end;justify-content:center;padding:14px 16px 16px}}
 
 .track:before{content:"";position:absolute;left:0;right:0;top:0;height:47%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 120' preserveAspectRatio='none'%3E%3Cg fill='%23101215'%3E%3Crect x='18' y='38' width='26' height='82'/%3E%3Crect x='12' y='28' width='38' height='12'/%3E%3Crect x='26' y='52' width='10' height='14' fill='%23ffb700' opacity='.55'/%3E%3Cpath d='M250 120 L258 84 L392 84 L400 120 Z'/%3E%3Crect x='252' y='74' width='140' height='8'/%3E%3Crect x='96' y='20' width='4' height='100'/%3E%3Crect x='300' y='14' width='4' height='106'/%3E%3Ccircle cx='98' cy='18' r='5' fill='%23ffb700' opacity='.5'/%3E%3Ccircle cx='302' cy='12' r='5' fill='%23ffb700' opacity='.5'/%3E%3C/g%3E%3C/svg%3E") bottom left/100% 100% no-repeat;opacity:.85;pointer-events:none}
-.starter-box{position:absolute;right:4%;bottom:20px;z-index:3;text-align:center;pointer-events:none}
-.starter{height:158px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.55))}
+.starter-box{position:absolute;right:2%;bottom:14px;z-index:3;text-align:center;pointer-events:none;opacity:1;visibility:visible;transform-origin:50% 100%;transition:opacity .45s ease,transform .45s ease,visibility 0s}
+.starter-box.racing{opacity:0;visibility:hidden;transform:translateX(42px) scale(.7);transition:opacity .45s ease .55s,transform .45s ease .55s,visibility 0s linear 1.05s}
+.starter-box.at-goal{right:1%;bottom:6px;opacity:1;visibility:visible;transform:scale(.68);transition:opacity .5s ease .35s,transform .5s ease .35s,visibility 0s linear .35s}
+.starter{height:132px;filter:drop-shadow(0 10px 8px rgba(0,0,0,.55))}
 @keyframes swingdown{0%{transform:rotate(0deg)}35%{transform:rotate(-5deg) translateY(4px)}70%{transform:rotate(2deg)}100%{transform:rotate(0deg)}}
 .starter.swing{animation:swingdown .55s ease}
 .starter-plate{margin-top:2px;display:inline-block;background:#101214e6;color:#f2f0eb;border:1px solid #6b7280;border-radius:4px;font-size:9px;font-weight:800;letter-spacing:.18em;padding:2px 7px}
-@media(min-width:700px){.starter{height:200px}}
+@media(min-width:700px){.starter{height:168px}}
+@media(prefers-reduced-motion:reduce){.starter-box,.starter-box.racing,.starter-box.at-goal{transition:none}}
 
 
 /* v47: parallax / opponent / afterfire / launch zoom / parachute */
 .track-scene{position:absolute;inset:0;transform-origin:50% 74%}
 .parallax{position:absolute;inset:0;width:100%;height:100%;z-index:1;pointer-events:none}
-.opp-car{left:64%;width:112px;z-index:1;transition:opacity .2s}
+.opp-car{left:64%;width:112px;z-index:2;transition:opacity .2s}
 .opp-car img{filter:hue-rotate(140deg) saturate(1.15)}
 .opp-plate{position:absolute;left:50%;bottom:-15px;transform:translateX(-50%);background:#101214d9;color:#ffd98a;border:1px solid #6b7280;border-radius:4px;font-size:8px;font-weight:800;letter-spacing:.14em;padding:1px 5px;white-space:nowrap}
 .tail-glow{position:absolute;left:12%;right:12%;bottom:16%;height:9%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,40,40,.95),rgba(255,40,40,0) 70%);opacity:var(--tail,0);filter:blur(3px);pointer-events:none}
@@ -185,7 +188,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 </style>
 </head>
 <body>
-<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v47</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
+<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v48</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
 <main>
 <nav class="tabs">
 <button class="tab active" data-tab="garage">GARAGE</button><button class="tab" data-tab="tuning">TUNING</button><button class="tab" data-tab="race">RACE</button><button class="tab" data-tab="scenario">SCENARIO</button>
@@ -208,7 +211,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 <div><label class="small">距離</label><select id="distance"><option value="402">1/4 MILE · 402m</option><option value="804">1/2 MILE · 804m</option></select></div>
 <div><label class="small">操作方式</label><select id="transmission"><option value="manual">MANUAL · MT</option><option value="auto">AUTOMATIC · AT</option></select></div>
 </div>
-<div class="track-wrap"><div class="track" id="track"><div class="track-scene" id="trackScene"><div class="horizon"></div><div class="road"></div><div class="lane"></div><canvas class="parallax" id="parallax" aria-hidden="true"></canvas><canvas class="speed-lines" id="speedLines" aria-hidden="true"></canvas><div class="speed-vignette" aria-hidden="true"></div><div class="burnout-smoke" aria-hidden="true"></div><div class="opp-gap hidden" id="oppGap">RIVAL ±0m</div><div class="lights"><i class="light" id="l1"></i><i class="light" id="l2"></i><i class="light" id="l3"></i></div><div class="starter-box"><img class="starter" id="starterImg" src="friday-starter.webp?v=47" alt="スターター：フライデー"><br><span class="starter-plate">STARTER · FRIDAY</span></div><div class="trackcar opp-car hidden" id="oppCar"><img id="oppCarImg" src="car-raven-rear.webp" alt="rival car rear"><div class="tail-glow" aria-hidden="true"></div><span class="opp-plate" id="oppPlate">RIVAL</span></div><div class="trackcar" id="trackCar"><svg class="parachute" viewBox="0 0 120 78" aria-hidden="true"><path d="M6 34 Q60 -14 114 34 Q96 24 84 34 Q72 24 60 34 Q48 24 36 34 Q24 24 6 34Z" fill="#e63946" stroke="#f5f5f5" stroke-width="3"/><path d="M14 32 L56 74 M42 30 L58 74 M78 30 L62 74 M106 32 L64 74" stroke="#e8e8e8" stroke-width="1.6" fill="none"/></svg><img id="trackCarImg" src="car-raven-rear.webp" alt="car rear"><svg class="afterfire" viewBox="0 0 60 44" aria-hidden="true"><path d="M30 0 Q44 16 38 30 Q34 40 30 44 Q26 40 22 30 Q16 16 30 0Z" fill="#38b6ff" opacity=".9"/><path d="M30 6 Q38 18 34 28 Q32 34 30 36 Q28 34 26 28 Q22 18 30 6Z" fill="#c8f2ff"/></svg></div><div class="goal-flash" aria-hidden="true"></div><div class="checker-band" aria-hidden="true"></div></div></div>
+<div class="track-wrap"><div class="track" id="track"><div class="track-scene" id="trackScene"><div class="horizon"></div><div class="road"></div><div class="lane"></div><canvas class="parallax" id="parallax" aria-hidden="true"></canvas><canvas class="speed-lines" id="speedLines" aria-hidden="true"></canvas><div class="speed-vignette" aria-hidden="true"></div><div class="burnout-smoke" aria-hidden="true"></div><div class="opp-gap hidden" id="oppGap">RIVAL ±0m</div><div class="lights"><i class="light" id="l1"></i><i class="light" id="l2"></i><i class="light" id="l3"></i></div><div class="starter-box" id="starterBox"><img class="starter" id="starterImg" src="friday-starter.webp?v=48" alt="スターター：フライデー"><br><span class="starter-plate">STARTER · FRIDAY</span></div><div class="trackcar opp-car hidden" id="oppCar"><img id="oppCarImg" src="car-raven-rear.webp" alt="rival car rear"><div class="tail-glow" aria-hidden="true"></div><span class="opp-plate" id="oppPlate">RIVAL</span></div><div class="trackcar" id="trackCar"><svg class="parachute" viewBox="0 0 120 78" aria-hidden="true"><path d="M6 34 Q60 -14 114 34 Q96 24 84 34 Q72 24 60 34 Q48 24 36 34 Q24 24 6 34Z" fill="#e63946" stroke="#f5f5f5" stroke-width="3"/><path d="M14 32 L56 74 M42 30 L58 74 M78 30 L62 74 M106 32 L64 74" stroke="#e8e8e8" stroke-width="1.6" fill="none"/></svg><img id="trackCarImg" src="car-raven-rear.webp" alt="car rear"><svg class="afterfire" viewBox="0 0 60 44" aria-hidden="true"><path d="M30 0 Q44 16 38 30 Q34 40 30 44 Q26 40 22 30 Q16 16 30 0Z" fill="#38b6ff" opacity=".9"/><path d="M30 6 Q38 18 34 28 Q32 34 30 36 Q28 34 26 28 Q22 18 30 6Z" fill="#c8f2ff"/></svg></div><div class="goal-flash" aria-hidden="true"></div><div class="checker-band" aria-hidden="true"></div></div></div>
 <div class="vbar-wrap"><span id="pgoal">402m</span><div class="vbar"><div class="vfill" id="vfill"></div><div class="vmark" id="vmark"></div></div><span>0m</span></div></div><div class="racehud"><div class="stat"><span class="small">SPEED</span><b><span id="speed">0</span> km/h</b></div><div class="stat"><span class="small">GEAR</span><b id="gearNow">N</b></div><div class="stat"><span class="small">DISTANCE</span><b><span id="distanceNow">0</span> m</b></div></div>
 <div class="small">ENGINE RPM · <span id="rpmText">0</span></div><div class="rpmbar"><div class="rpmfill" id="rpmFill"></div></div>
 <div class="shift-zone"><div><div class="small">BEST SHIFT ZONE</div><b id="shiftHint">スタート準備</b></div><button class="primary shift" id="raceButton">RACE START</button></div>
@@ -523,7 +526,7 @@ function render(){
 }
 
 // ---- Scenario dialogue (battles 1-8) ----
-const DIALOGUE_AVATARS={jarvis:'avatar-jarvis.webp',kit:'avatar-kit.webp',vision:'avatar-vision.webp',friday:'friday-starter.webp?v=47'};
+const DIALOGUE_AVATARS={jarvis:'avatar-jarvis.webp',kit:'avatar-kit.webp',vision:'avatar-vision.webp',friday:'friday-starter.webp?v=48'};
 let dialogueData=null,dialogueLoadPromise=null,dialogueState=null;
 function trustBand(reputation){const r=Number.isFinite(reputation)?reputation:50;return r<=34?'low':r<=65?'mid':'high';}
 function dialogueSceneId(raceIndex,phase){const b=raceIndex+1;if(b<1||b>8||!['pre','win','lose'].includes(phase))return null;return 'race0'+b+'_'+phase;}
@@ -684,7 +687,7 @@ function buildEndingMovie(){
     splitCars:[['left','car-raven.webp','YOU'],['right','car-vortex.webp','FRIDAY']],
     scenes:[
       {t:0,kind:'intro',narr:''},
-      {t:1.6,dur:2.4,kind:'rival',name:'',line:'',avatar:'friday-starter.webp?v=47',alt:'フライデー',enter:true},
+      {t:1.6,dur:2.4,kind:'rival',name:'',line:'',avatar:'friday-starter.webp?v=48',alt:'フライデー',enter:true},
       {t:4,kind:'ending',title:'FIN',sub:'JARVIS DRAG RACING',names:'YOU · JARVIS · KIT · VISION · FRIDAY'}
     ]};
 }
@@ -736,7 +739,7 @@ function buildMovieScenes(movie){
     }else if(sc.kind==='tree'){
       const tree=document.createElement('div');tree.className='movie-tree-wrap';
       tree.innerHTML='<i></i><i></i><i></i>';el.appendChild(tree);
-      el.appendChild(movieImg('friday-starter.webp?v=47','movie-starter','スターター：フライデー'));
+      el.appendChild(movieImg('friday-starter.webp?v=48','movie-starter','スターター：フライデー'));
       // No dialogue text here: the final line already ended in its own
       // subtitled scene before the starter entered (v39).
     }else if(sc.kind==='vs'){
@@ -1037,9 +1040,9 @@ function drawParallax(meters,dist){
   const signs=[60,100,200,300,402,600,804].filter(d=>d<=(dist||402));
   ctx.textAlign='center';ctx.textBaseline='middle';
   for(const d of signs){
-    const rel=d-m;const pr=projectTrack(rel,cw,ch);if(!pr||pr.depth<=.03)continue;
+    const rel=d-m;if(rel<-2)continue;const pr=projectTrack(rel,cw,ch);if(!pr||pr.depth<=.03)continue;
     const bw=(30+pr.depth*46)*dpr,bh=(13+pr.depth*20)*dpr;
-    const x=cx+pr.half+30*dpr*pr.scale,y=pr.y-bh*1.7;
+    const x=Math.min(cw-bw/2-3*dpr,cx+pr.half+30*dpr*pr.scale),y=pr.y-bh*1.7;
     ctx.strokeStyle='rgba(200,210,220,.8)';ctx.lineWidth=Math.max(1,2.4*pr.depth)*dpr;
     ctx.beginPath();ctx.moveTo(x,pr.y);ctx.lineTo(x,y+bh/2);ctx.stroke();
     ctx.fillStyle=d===(dist||402)?'#f5f5f5':'#171a1e';
@@ -1143,8 +1146,9 @@ function startGoalDecel(){
   };
   goalDecelRaf=requestAnimationFrame(stepFn);
 }
-globalThis.__fxTest={speedLineIntensity,drawSpeedLines,clearSpeedLines,playGoalCelebration,playShiftShock,getParticleCount:()=>speedParticles.length,reducedMotion,projectTrack,ghostTimeFor,ghostMeters,opponentVisual,drawParallax,updateOpponent,buzz,playAfterfire,startGoalDecel,cancelGoalDecel};
-function resetRace(){if(raf)cancelAnimationFrame(raf);cancelGoalDecel();race=null;hudGear=1;clearTimeout(goalDialogueTimer);clearSpeedLines();const tr=$('track');if(tr)tr.classList.remove('goal-celebrate','goal-slowmo','shift-shock','shift-shock-miss','nitro-on','burnout','launch-zoom');const oc=$('oppCar');if(oc){oc.classList.add('hidden');oc.style.opacity='';oc.style.bottom='28px';oc.style.transform='translateX(-50%) scale(1)';oc.style.setProperty('--tail','0');}const og=$('oppGap');if(og)og.classList.add('hidden');const tc=$('trackCar');if(tc)tc.classList.remove('chute-out','afterfire-on');drawParallax(0,402);const rs=$('result');if(rs)rs.classList.remove('slip-in');last=0;physicsAccumulator=0;$('speed').textContent='0';$('gearNow').textContent='N';$('distanceNow').textContent='0';$('rpmText').textContent='0';$('rpmFill').style.width='0%';$('trackCar').style.bottom='28px';$('trackCar').style.transform='translateX(-50%) scale(1)';$('vfill').style.height='0%';$('vmark').style.bottom='0%';$('raceButton').disabled=false;$('raceButton').textContent='RACE START';$('nitro').disabled=true;$('result').classList.add('hidden');$('raceMessage').textContent='レースを開始するとカウントダウンが始まります。MTはシフトボタンで変速します。';$('shiftHint').textContent='スタート準備';['l1','l2','l3'].forEach(x=>$(x).classList.remove('on'));const si=$('starterImg');if(si){si.src='friday-starter.webp?v=47';si.classList.remove('swing')}}
+function setStarterPhase(phase){const box=$('starterBox'),si=$('starterImg');if(!box||!si)return phase;box.classList.toggle('racing',phase==='racing');box.classList.toggle('at-goal',phase==='goal');if(phase==='idle')si.src='friday-starter.webp?v=48';else if(phase==='ready')si.src='friday-starter-ready.webp?v=48';else if(phase==='go'||phase==='racing'){si.src='friday-starter-go.webp?v=48';if(phase==='go'){si.classList.remove('swing');void si.offsetWidth;si.classList.add('swing');}}else if(phase==='goal'){si.src='friday-starter-go.webp?v=48';si.classList.remove('swing');}return phase;}
+globalThis.__fxTest={setStarterPhase,speedLineIntensity,drawSpeedLines,clearSpeedLines,playGoalCelebration,playShiftShock,getParticleCount:()=>speedParticles.length,reducedMotion,projectTrack,ghostTimeFor,ghostMeters,opponentVisual,drawParallax,updateOpponent,buzz,playAfterfire,startGoalDecel,cancelGoalDecel};
+function resetRace(){if(raf)cancelAnimationFrame(raf);cancelGoalDecel();race=null;hudGear=1;clearTimeout(goalDialogueTimer);clearSpeedLines();const tr=$('track');if(tr)tr.classList.remove('goal-celebrate','goal-slowmo','shift-shock','shift-shock-miss','nitro-on','burnout','launch-zoom');const oc=$('oppCar');if(oc){oc.classList.add('hidden');oc.style.opacity='';oc.style.bottom='28px';oc.style.transform='translateX(-50%) scale(1)';oc.style.setProperty('--tail','0');}const og=$('oppGap');if(og)og.classList.add('hidden');const tc=$('trackCar');if(tc)tc.classList.remove('chute-out','afterfire-on');drawParallax(0,402);const rs=$('result');if(rs)rs.classList.remove('slip-in');last=0;physicsAccumulator=0;$('speed').textContent='0';$('gearNow').textContent='N';$('distanceNow').textContent='0';$('rpmText').textContent='0';$('rpmFill').style.width='0%';$('trackCar').style.bottom='28px';$('trackCar').style.transform='translateX(-50%) scale(1)';$('vfill').style.height='0%';$('vmark').style.bottom='0%';$('raceButton').disabled=false;$('raceButton').textContent='RACE START';$('nitro').disabled=true;$('result').classList.add('hidden');$('raceMessage').textContent='レースを開始するとカウントダウンが始まります。MTはシフトボタンで変速します。';$('shiftHint').textContent='スタート準備';['l1','l2','l3'].forEach(x=>$(x).classList.remove('on'));const si=$('starterImg');if(si)si.classList.remove('swing');setStarterPhase('idle')}
 $('resetRace').onclick=()=>{resetRace();scenario_race_active=false;renderScenario();};
 function startRace(scenarioStage=null,scenarioBattle=null){
   resetRace();
@@ -1175,7 +1179,7 @@ function startRace(scenarioStage=null,scenarioBattle=null){
   $('pgoal').textContent=dist+'m';
   $('raceButton').disabled=false;
   $('raceButton').textContent=mode==='manual'?'SHIFT / LAUNCH':'LAUNCH';
-  $('starterImg').src='friday-starter-ready.webp?v=47';$('raceMessage').textContent=raceLabel;
+  setStarterPhase('ready');$('raceMessage').textContent=raceLabel;
   $('nitro').disabled=false;
   last=performance.now();
   raf=requestAnimationFrame(loop);
@@ -1199,6 +1203,7 @@ function finish(){
   if(!race||race.finishHandled)return;
   race.finishHandled=true;
   race.state='done';
+  setStarterPhase('goal');
   race.done=true;
   const time=race.elapsed+race.shiftPenalty;
   if(!Number.isFinite(time)){
@@ -1362,7 +1367,7 @@ function loop(now){
     race.count+=frameDt;
     if(race.count>1.1)$('l1').classList.add('on');
     if(race.count>2.2)$('l2').classList.add('on');
-    if(race.count>3.3){$('l3').classList.add('on');race.state='run';race.elapsed=0;physicsAccumulator=0;$('raceMessage').textContent='GO!';const si=$('starterImg');si.src='friday-starter-go.webp?v=47';si.classList.remove('swing');void si.offsetWidth;si.classList.add('swing');const tr=$('track');if(tr){tr.classList.remove('burnout','launch-zoom');if(!reducedMotion){void tr.offsetWidth;tr.classList.add('launch-zoom');setTimeout(()=>tr.classList.remove('launch-zoom'),1200);}}buzz(60)}
+    if(race.count>3.3){$('l3').classList.add('on');race.state='run';race.elapsed=0;physicsAccumulator=0;$('raceMessage').textContent='GO!';setStarterPhase('go');setStarterPhase('racing');const tr=$('track');if(tr){tr.classList.remove('burnout','launch-zoom');if(!reducedMotion){void tr.offsetWidth;tr.classList.add('launch-zoom');setTimeout(()=>tr.classList.remove('launch-zoom'),1200);}}buzz(60)}
     renderRaceHud();
   }else if(race.state==='run'){
     physicsAccumulator+=frameDt;
