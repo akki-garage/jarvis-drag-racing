@@ -41,10 +41,11 @@ button,select{font:inherit}button{cursor:pointer}.primary,.secondary,.danger{bor
 .race-controls{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:stretch;gap:9px}
 .race-controls .shift-info{align-self:center;min-width:0}
 .race-controls #nitro,.race-controls #resetRace{min-width:104px;font-size:16px}
-/* v51: phone race screen fits one viewport — NITRO reachable without
+/* v52: phone race screen fits one viewport — NITRO reachable without
    scrolling. Only the RACE tab is compacted (body[data-active-tab]);
    car/track art sizes are kept, track height trims slightly on short
-   screens via dvh. Buttons sit in one row: SHIFT large, NITRO beside. */
+   screens via dvh. Buttons sit in one row: NITRO left, RESET center, SHIFT large right
+   (left thumb NITRO, right thumb SHIFT; sizes unchanged in v52). */
 @media(max-width:699px){
 body[data-active-tab="race"] header{padding:8px 12px 2px}
 body[data-active-tab="race"] .brand{font-size:17px;line-height:1.15}
@@ -65,7 +66,7 @@ body[data-active-tab="race"] .tab{padding:7px 4px;border-radius:10px;font-size:1
 #race .racehud .stat b{font-size:16px;margin-top:1px;white-space:nowrap}
 #race .rpm-row{margin:4px 0 6px;font-size:11px}
 #race .rpmbar{height:9px}
-#race .race-controls{grid-template-columns:1.35fr 1fr .72fr;grid-template-areas:"hint hint hint" "shift nitro reset";gap:6px 8px}
+#race .race-controls{grid-template-columns:1fr .72fr 1.35fr;grid-template-areas:"hint hint hint" "nitro reset shift";gap:6px 8px}
 #race .shift-info{grid-area:hint;display:flex;align-items:baseline;gap:8px}
 #race .shift-info .small{font-size:10px;letter-spacing:.06em}
 #race #shiftHint{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -227,7 +228,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 </style>
 </head>
 <body>
-<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v51</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
+<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v52</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
 <main>
 <nav class="tabs">
 <button class="tab active" data-tab="garage">GARAGE</button><button class="tab" data-tab="tuning">TUNING</button><button class="tab" data-tab="race">RACE</button><button class="tab" data-tab="scenario">SCENARIO</button>
@@ -250,10 +251,10 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 <div><label class="small">距離</label><select id="distance"><option value="402">1/4 MILE · 402m</option><option value="804">1/2 MILE · 804m</option></select></div>
 <div><label class="small">操作方式</label><select id="transmission"><option value="manual">MANUAL · MT</option><option value="auto">AUTOMATIC · AT</option></select></div>
 </div>
-<div class="track-wrap"><div class="track" id="track"><div class="track-scene" id="trackScene"><div class="horizon"></div><div class="road"></div><div class="lane"></div><canvas class="parallax" id="parallax" aria-hidden="true"></canvas><canvas class="speed-lines" id="speedLines" aria-hidden="true"></canvas><div class="speed-vignette" aria-hidden="true"></div><div class="burnout-smoke" aria-hidden="true"></div><div class="opp-gap hidden" id="oppGap">RIVAL ±0m</div><div class="lights"><i class="light" id="l1"></i><i class="light" id="l2"></i><i class="light" id="l3"></i></div><div class="starter-box" id="starterBox"><img class="starter" id="starterImg" src="friday-starter.webp?v=51" alt="スターター：フライデー"><br><span class="starter-plate">STARTER · FRIDAY</span></div><div class="trackcar opp-car hidden" id="oppCar"><img id="oppCarImg" src="car-raven-rear.webp" alt="rival car rear"><div class="tail-glow" aria-hidden="true"></div><span class="opp-plate" id="oppPlate">RIVAL</span></div><div class="trackcar" id="trackCar"><svg class="parachute" viewBox="0 0 120 78" aria-hidden="true"><path d="M6 34 Q60 -14 114 34 Q96 24 84 34 Q72 24 60 34 Q48 24 36 34 Q24 24 6 34Z" fill="#e63946" stroke="#f5f5f5" stroke-width="3"/><path d="M14 32 L56 74 M42 30 L58 74 M78 30 L62 74 M106 32 L64 74" stroke="#e8e8e8" stroke-width="1.6" fill="none"/></svg><img id="trackCarImg" src="car-raven-rear.webp" alt="car rear"><svg class="afterfire" viewBox="0 0 60 44" aria-hidden="true"><path d="M30 0 Q44 16 38 30 Q34 40 30 44 Q26 40 22 30 Q16 16 30 0Z" fill="#38b6ff" opacity=".9"/><path d="M30 6 Q38 18 34 28 Q32 34 30 36 Q28 34 26 28 Q22 18 30 6Z" fill="#c8f2ff"/></svg></div><div class="goal-flash" aria-hidden="true"></div><div class="checker-band" aria-hidden="true"></div></div></div>
+<div class="track-wrap"><div class="track" id="track"><div class="track-scene" id="trackScene"><div class="horizon"></div><div class="road"></div><div class="lane"></div><canvas class="parallax" id="parallax" aria-hidden="true"></canvas><canvas class="speed-lines" id="speedLines" aria-hidden="true"></canvas><div class="speed-vignette" aria-hidden="true"></div><div class="burnout-smoke" aria-hidden="true"></div><div class="opp-gap hidden" id="oppGap">RIVAL ±0m</div><div class="lights"><i class="light" id="l1"></i><i class="light" id="l2"></i><i class="light" id="l3"></i></div><div class="starter-box" id="starterBox"><img class="starter" id="starterImg" src="friday-starter.webp?v=52" alt="スターター：フライデー"><br><span class="starter-plate">STARTER · FRIDAY</span></div><div class="trackcar opp-car hidden" id="oppCar"><img id="oppCarImg" src="car-raven-rear.webp" alt="rival car rear"><div class="tail-glow" aria-hidden="true"></div><span class="opp-plate" id="oppPlate">RIVAL</span></div><div class="trackcar" id="trackCar"><svg class="parachute" viewBox="0 0 120 78" aria-hidden="true"><path d="M6 34 Q60 -14 114 34 Q96 24 84 34 Q72 24 60 34 Q48 24 36 34 Q24 24 6 34Z" fill="#e63946" stroke="#f5f5f5" stroke-width="3"/><path d="M14 32 L56 74 M42 30 L58 74 M78 30 L62 74 M106 32 L64 74" stroke="#e8e8e8" stroke-width="1.6" fill="none"/></svg><img id="trackCarImg" src="car-raven-rear.webp" alt="car rear"><svg class="afterfire" viewBox="0 0 60 44" aria-hidden="true"><path d="M30 0 Q44 16 38 30 Q34 40 30 44 Q26 40 22 30 Q16 16 30 0Z" fill="#38b6ff" opacity=".9"/><path d="M30 6 Q38 18 34 28 Q32 34 30 36 Q28 34 26 28 Q22 18 30 6Z" fill="#c8f2ff"/></svg></div><div class="goal-flash" aria-hidden="true"></div><div class="checker-band" aria-hidden="true"></div></div></div>
 <div class="vbar-wrap"><span id="pgoal">402m</span><div class="vbar"><div class="vfill" id="vfill"></div><div class="vmark" id="vmark"></div></div><span>0m</span></div></div><div class="racehud"><div class="stat"><span class="small">SPEED</span><b><span id="speed">0</span> km/h</b></div><div class="stat"><span class="small">GEAR</span><b id="gearNow">N</b></div><div class="stat"><span class="small">DISTANCE</span><b><span id="distanceNow">0</span> m</b></div></div>
 <div class="rpm-row"><span class="small">ENGINE RPM · <span id="rpmText">0</span></span><div class="rpmbar"><div class="rpmfill" id="rpmFill"></div></div></div>
-<div class="race-controls"><div class="shift-info"><div class="small">BEST SHIFT ZONE</div><b id="shiftHint">スタート準備</b></div><button class="primary shift" id="raceButton">RACE START</button><button class="secondary" id="nitro" disabled>NITRO</button><button class="secondary" id="resetRace">RESET</button></div>
+<div class="race-controls"><div class="shift-info"><div class="small">BEST SHIFT ZONE</div><b id="shiftHint">スタート準備</b></div><button class="secondary" id="nitro" disabled>NITRO</button><button class="secondary" id="resetRace">RESET</button><button class="primary shift" id="raceButton">RACE START</button></div>
 <p class="small" id="raceMessage">レースを開始するとカウントダウンが始まります。MTはシフトボタンで変速します。</p>
 <div id="result" class="result hidden"></div>
 </div>
@@ -564,7 +565,7 @@ function render(){
 }
 
 // ---- Scenario dialogue (battles 1-8) ----
-const DIALOGUE_AVATARS={jarvis:'avatar-jarvis.webp',kit:'avatar-kit.webp',vision:'avatar-vision.webp',friday:'friday-starter.webp?v=51'};
+const DIALOGUE_AVATARS={jarvis:'avatar-jarvis.webp',kit:'avatar-kit.webp',vision:'avatar-vision.webp',friday:'friday-starter.webp?v=52'};
 let dialogueData=null,dialogueLoadPromise=null,dialogueState=null;
 function trustBand(reputation){const r=Number.isFinite(reputation)?reputation:50;return r<=34?'low':r<=65?'mid':'high';}
 function dialogueSceneId(raceIndex,phase){const b=raceIndex+1;if(b<1||b>8||!['pre','win','lose'].includes(phase))return null;return 'race0'+b+'_'+phase;}
@@ -725,7 +726,7 @@ function buildEndingMovie(){
     splitCars:[['left','car-raven.webp','YOU'],['right','car-vortex.webp','FRIDAY']],
     scenes:[
       {t:0,kind:'intro',narr:''},
-      {t:1.6,dur:2.4,kind:'rival',name:'',line:'',avatar:'friday-starter.webp?v=51',alt:'フライデー',enter:true},
+      {t:1.6,dur:2.4,kind:'rival',name:'',line:'',avatar:'friday-starter.webp?v=52',alt:'フライデー',enter:true},
       {t:4,kind:'ending',title:'FIN',sub:'JARVIS DRAG RACING',names:'YOU · JARVIS · KIT · VISION · FRIDAY'}
     ]};
 }
@@ -777,7 +778,7 @@ function buildMovieScenes(movie){
     }else if(sc.kind==='tree'){
       const tree=document.createElement('div');tree.className='movie-tree-wrap';
       tree.innerHTML='<i></i><i></i><i></i>';el.appendChild(tree);
-      el.appendChild(movieImg('friday-starter.webp?v=51','movie-starter','スターター：フライデー'));
+      el.appendChild(movieImg('friday-starter.webp?v=52','movie-starter','スターター：フライデー'));
       // No dialogue text here: the final line already ended in its own
       // subtitled scene before the starter entered (v39).
     }else if(sc.kind==='vs'){
@@ -1194,7 +1195,7 @@ function startGoalDecel(){
   };
   goalDecelRaf=requestAnimationFrame(stepFn);
 }
-function setStarterPhase(phase){const box=$('starterBox'),si=$('starterImg');if(!box||!si)return phase;box.classList.toggle('racing',phase==='racing');box.classList.toggle('at-goal',phase==='goal');if(phase==='idle')si.src='friday-starter.webp?v=51';else if(phase==='ready')si.src='friday-starter-ready.webp?v=51';else if(phase==='go'||phase==='racing'){si.src='friday-starter-go.webp?v=51';if(phase==='go'){si.classList.remove('swing');void si.offsetWidth;si.classList.add('swing');}}else if(phase==='goal'){si.src='friday-starter-go.webp?v=51';si.classList.remove('swing');}return phase;}
+function setStarterPhase(phase){const box=$('starterBox'),si=$('starterImg');if(!box||!si)return phase;box.classList.toggle('racing',phase==='racing');box.classList.toggle('at-goal',phase==='goal');if(phase==='idle')si.src='friday-starter.webp?v=52';else if(phase==='ready')si.src='friday-starter-ready.webp?v=52';else if(phase==='go'||phase==='racing'){si.src='friday-starter-go.webp?v=52';if(phase==='go'){si.classList.remove('swing');void si.offsetWidth;si.classList.add('swing');}}else if(phase==='goal'){si.src='friday-starter-go.webp?v=52';si.classList.remove('swing');}return phase;}
 globalThis.__fxTest={setStarterPhase,speedLineIntensity,drawSpeedLines,clearSpeedLines,playGoalCelebration,playShiftShock,getParticleCount:()=>speedParticles.length,reducedMotion,projectTrack,ghostTimeFor,ghostMeters,opponentVisual,drawParallax,updateOpponent,buzz,playAfterfire,startGoalDecel,cancelGoalDecel};
 function resetRace(){if(raf)cancelAnimationFrame(raf);cancelGoalDecel();race=null;hudGear=1;clearTimeout(goalDialogueTimer);clearTimeout(scenarioReturnTimer);scenarioReturnTimer=0;clearSpeedLines();const tr=$('track');if(tr)tr.classList.remove('goal-celebrate','goal-slowmo','shift-shock','shift-shock-miss','nitro-on','burnout','launch-zoom');const oc=$('oppCar');if(oc){oc.classList.add('hidden');oc.style.opacity='';oc.style.bottom='28px';oc.style.transform='translateX(-50%) scale(1)';oc.style.setProperty('--tail','0');}const og=$('oppGap');if(og)og.classList.add('hidden');const tc=$('trackCar');if(tc)tc.classList.remove('chute-out','afterfire-on');drawParallax(0,402);const rs=$('result');if(rs)rs.classList.remove('slip-in');last=0;physicsAccumulator=0;$('speed').textContent='0';$('gearNow').textContent='N';$('distanceNow').textContent='0';$('rpmText').textContent='0';$('rpmFill').style.width='0%';$('trackCar').style.bottom='28px';$('trackCar').style.transform='translateX(-50%) scale(1)';$('vfill').style.height='0%';$('vmark').style.bottom='0%';$('raceButton').disabled=false;$('raceButton').textContent='RACE START';$('nitro').disabled=true;$('distance').disabled=false;$('transmission').disabled=false;$('result').classList.add('hidden');$('raceMessage').textContent='レースを開始するとカウントダウンが始まります。MTはシフトボタンで変速します。';$('shiftHint').textContent='スタート準備';['l1','l2','l3'].forEach(x=>$(x).classList.remove('on'));const si=$('starterImg');if(si)si.classList.remove('swing');setStarterPhase('idle')}
 $('resetRace').onclick=()=>{resetRace();scenario_race_active=false;renderScenario();};
