@@ -194,7 +194,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 .movie-split{position:absolute;left:0;right:0;top:16%;height:62%;display:flex;flex-direction:column;gap:6px}
 .movie-split-half{flex:1;position:relative;overflow:hidden;background:linear-gradient(90deg,rgba(10,14,20,.55),rgba(10,14,20,.08));border-top:1px solid rgba(255,217,138,.35);border-bottom:1px solid rgba(255,217,138,.35)}
 .movie-split-half img{position:absolute;bottom:2%;width:88%;max-width:400px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.75))}
-.movie-split-half.left img{left:0}.movie-split-half.right img{right:0;transform:scaleX(-1)}
+.movie-split-half.left img{left:0}.movie-split-half.right img{right:0;transform:scaleX(-1);filter:drop-shadow(0 14px 16px rgba(0,0,0,.75)) hue-rotate(140deg) saturate(1.15)}
 .movie-scene.on .movie-split-half.left img{animation:movieSlideL .55s cubic-bezier(.16,1.2,.3,1) both}
 .movie-scene.on .movie-split-half.right img{animation:movieSlideR .55s cubic-bezier(.16,1.2,.3,1) .18s both}
 @keyframes movieSlideL{from{margin-left:-95%}to{margin-left:0}}
@@ -220,7 +220,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 .movie-vs-wrap{position:absolute;inset:13% 0 21% 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 10px}
 .movie-vs-cars{position:relative;width:100%;height:34%;min-height:120px}
 .movie-vs-cars img{position:absolute;bottom:0;width:62%;max-width:300px;filter:drop-shadow(0 14px 16px rgba(0,0,0,.8))}
-.movie-vs-cars img.vs-left{left:0}.movie-vs-cars img.vs-right{right:0;transform:scaleX(-1)}
+.movie-vs-cars img.vs-left{left:0}.movie-vs-cars img.vs-right{right:0;transform:scaleX(-1);filter:drop-shadow(0 14px 16px rgba(0,0,0,.8)) hue-rotate(140deg) saturate(1.15)}
 .movie-scene.on .movie-vs-cars img.vs-left{animation:movieVsL .5s cubic-bezier(.16,1.3,.3,1) both}
 .movie-scene.on .movie-vs-cars img.vs-right{animation:movieVsR .5s cubic-bezier(.16,1.3,.3,1) both}
 @keyframes movieVsL{from{margin-left:-80%}to{margin-left:0}}
@@ -250,7 +250,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 </style>
 </head>
 <body>
-<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v63</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
+<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v64</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
 <main>
 <nav class="tabs">
 <button class="tab active" data-tab="garage">GARAGE</button><button class="tab" data-tab="tuning">TUNING</button><button class="tab" data-tab="race">RACE</button><button class="tab" data-tab="scenario">SCENARIO</button>
@@ -745,8 +745,8 @@ function buildPreMovie(battle,scene){
   t+=MOVIE_TREE_DUR;
   const oppCar='car-'+r.carId+'.webp?v=60';
   const vsCars=battle===7
-    ?['car-raven.webp?v=60','car-mustang.webp?v=60','car-vortex.webp?v=60','car-zenith.webp?v=60']
-    :['car-raven.webp?v=60',oppCar];
+    ?[oppCar,oppCar,oppCar,oppCar]
+    :[oppCar,oppCar]; // v64: movie YOU car = fixed-spec race car
   scenes.push({t,dur:MOVIE_VS_DUR,kind:'vs',
     title:battle===7?'YOU vs ALL':'YOU vs '+meta.en,
     sub:'RACE '+battle+' — '+meta.en+' // '+meta.tag,
@@ -756,7 +756,7 @@ function buildPreMovie(battle,scene){
   const duration=Math.round(t*100)/100;
   return {duration,coversDialogue:'race0'+battle+'_pre',battle,
     roundLabel:'ROUND 0'+battle+' // NIGHT DRAGSTRIP',
-    splitCars:[['left','car-raven.webp?v=60','YOU'],['right',oppCar,meta.en]],
+    splitCars:[['left',oppCar,'YOU'],['right',oppCar,meta.en]],
     scenes};
 }
 function buildEndingMovie(){
@@ -764,7 +764,7 @@ function buildEndingMovie(){
   // including the final one, so nothing is repeated here.
   return {duration:8,coversDialogue:null,battle:8,ending:true,
     roundLabel:'ENDING // NIGHT DRAGSTRIP',
-    splitCars:[['left','car-raven.webp?v=60','YOU'],['right','car-vortex.webp?v=60','FRIDAY']],
+    splitCars:[['left','car-vortex.webp?v=60','YOU'],['right','car-vortex.webp?v=60','FRIDAY']],
     scenes:[
       {t:0,kind:'intro',narr:''},
       {t:1.6,dur:2.4,kind:'rival',name:'',line:'',avatar:'friday-starter.webp?v=60',alt:'フライデー',enter:true},
@@ -1079,7 +1079,7 @@ function startScenarioBattle(battle){
   if(battle<=7&&battle!==scenario_state.battle_index+1&&!(battle===7&&scenario_state.stage_04_completed&&!scenario_state.stage_04_cleared))return;
   if(battle===8&&!hiddenStageUnlocked())return;
   const sceneId=dialogueSceneId(battle-1,'pre');
-  $('distance').value=String(r.dist);$('pgoal').textContent=r.dist+'m'; // v63: distance bar label matches from movie/cutin onward
+  $('distance').value=String(r.dist);$('pgoal').textContent=r.dist+'m'; // v64: distance bar label matches from movie/cutin onward
   switchTab('race');
   const movieId=movieIdForRace(battle-1,'pre');
   const beginRace=()=>playFridayCutin(()=>startRace(r.stage,battle));
