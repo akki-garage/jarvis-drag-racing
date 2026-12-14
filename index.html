@@ -59,7 +59,7 @@ body[data-active-tab="race"] .tab{padding:7px 4px;border-radius:10px;font-size:1
 #race select{padding:7px 8px;font-size:14px}
 #race .track-wrap{margin-top:8px;gap:6px}
 #race .track{height:clamp(215px,34dvh,270px)}
-#race .vbar-wrap{width:30px}
+#race .vbar-wrap{width:34px;flex-basis:34px}#race .vbar-wrap span{white-space:nowrap}
 #race .racehud{gap:6px;margin:6px 0}
 #race .racehud .stat{padding:6px 8px;border-radius:10px}
 #race .racehud .stat .small{font-size:10px}
@@ -250,7 +250,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 </style>
 </head>
 <body>
-<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v62</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
+<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v63</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
 <main>
 <nav class="tabs">
 <button class="tab active" data-tab="garage">GARAGE</button><button class="tab" data-tab="tuning">TUNING</button><button class="tab" data-tab="race">RACE</button><button class="tab" data-tab="scenario">SCENARIO</button>
@@ -1079,7 +1079,7 @@ function startScenarioBattle(battle){
   if(battle<=7&&battle!==scenario_state.battle_index+1&&!(battle===7&&scenario_state.stage_04_completed&&!scenario_state.stage_04_cleared))return;
   if(battle===8&&!hiddenStageUnlocked())return;
   const sceneId=dialogueSceneId(battle-1,'pre');
-  $('distance').value=String(r.dist); // v57: selector shows actual distance from movie/cutin onward
+  $('distance').value=String(r.dist);$('pgoal').textContent=r.dist+'m'; // v63: distance bar label matches from movie/cutin onward
   switchTab('race');
   const movieId=movieIdForRace(battle-1,'pre');
   const beginRace=()=>playFridayCutin(()=>startRace(r.stage,battle));
@@ -1604,7 +1604,8 @@ function stepPhysics(dt){
 }
 function renderRaceHud(){drawSpeedLines(performance.now());drawParallax(race?race.meters:0,race?race.dist:402);if(race)updateOpponent(race.state==='count'?0:race.elapsed,race.meters);if(race&&race.state==='run'&&race.mode==='auto'&&race.gear>hudGear&&race.elapsed>.3){playShiftShock(true);playAfterfire();buzz(20);}if(race)hudGear=race.gear;
   $('speed').textContent=Math.round(race.speed);$('gearNow').textContent=race.gear;$('distanceNow').textContent=Math.round(race.meters);const dr=dispRpm(race);$('rpmText').textContent=Math.round(dr);$('rpmFill').style.width=Math.min(100,dr/9000*100)+'%';const pp=Math.min(1,race.meters/race.dist);$('trackCar').style.bottom=(28+pp*90)+'px';$('trackCar').style.transform='translateX(-50%) scale('+(1-pp*.55)+')';$('vfill').style.height=(pp*100)+'%';$('vmark').style.bottom=(pp*100)+'%';
-  if(race.state==='count')$('shiftHint').textContent=race.launchUsed?'LAUNCH READY':'LAUNCH!';
+  if(race.state==='done')$('shiftHint').textContent='FINISH!';
+  else if(race.state==='count')$('shiftHint').textContent=race.launchUsed?'LAUNCH READY':'LAUNCH!';
   else if(race.mode==='auto')$('shiftHint').textContent='AUTOMATIC SHIFT';
   else if(race.rpm>6500)$('shiftHint').textContent='SHIFT NOW!';
   else $('shiftHint').textContent='BUILDING RPM';

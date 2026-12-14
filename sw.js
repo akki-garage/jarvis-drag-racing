@@ -1,4 +1,4 @@
-const CACHE='jarvis-drag-racing-v62';
+const CACHE='jarvis-drag-racing-v63';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./friday-starter.webp?v=60','./friday-starter-ready.webp?v=60','./friday-starter-go.webp?v=60','./car-raven.webp?v=60','./car-vortex.webp?v=60','./car-mustang.webp?v=60','./car-zenith.webp?v=60','./car-falcon.webp?v=60','./car-raven-rear.webp?v=60','./car-vortex-rear.webp?v=60','./car-mustang-rear.webp?v=60','./car-zenith-rear.webp?v=60','./car-falcon-rear.webp?v=60','./scenario-dialogue.json','./avatar-jarvis.webp?v=61','./avatar-kit.webp?v=61','./avatar-vision.webp?v=61','./movie-bg.webp'];
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(CACHE).then(c=>Promise.all(FILES.map(f=>fetch(new Request(f,{cache:'reload'})).then(r=>{if(r.ok)return c.put(f,r)}).catch(()=>{})))))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
