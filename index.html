@@ -250,7 +250,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 </style>
 </head>
 <body>
-<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v60</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
+<header><div class="brand">JARVIS <span>DRAG RACING</span><div class="small">PWA PROTOTYPE 0.1 · v61</div></div><div class="wallet">¢ <span id="money">5,000</span></div></header>
 <main>
 <nav class="tabs">
 <button class="tab active" data-tab="garage">GARAGE</button><button class="tab" data-tab="tuning">TUNING</button><button class="tab" data-tab="race">RACE</button><button class="tab" data-tab="scenario">SCENARIO</button>
@@ -345,7 +345,7 @@ footer{text-align:center;padding:12px;color:#71869a;font-size:11px}
 </main>
 <div id="dialogueOverlay" class="dialogue-overlay hidden" role="dialog" aria-modal="true" aria-label="シナリオ会話">
   <div class="dialogue-box">
-    <img id="dialogueAvatar" class="dialogue-avatar" src="avatar-jarvis.webp" alt="">
+    <img id="dialogueAvatar" class="dialogue-avatar" src="avatar-jarvis.webp?v=61" alt="">
     <div id="dialogueName" class="dialogue-name"></div>
     <div id="dialogueText" class="dialogue-text"></div>
     <div class="dialogue-actions"><span class="small">タップで次へ</span><button id="dialogueSkip" class="dialogue-skip hidden">SKIP</button></div>
@@ -606,7 +606,7 @@ function render(){
 }
 
 // ---- Scenario dialogue (battles 1-8) ----
-const DIALOGUE_AVATARS={jarvis:'avatar-jarvis.webp',kit:'avatar-kit.webp',vision:'avatar-vision.webp',friday:'friday-starter.webp?v=60'};
+const DIALOGUE_AVATARS={jarvis:'avatar-jarvis.webp?v=61',kit:'avatar-kit.webp?v=61',vision:'avatar-vision.webp?v=61',friday:'friday-starter.webp?v=60'};
 let dialogueData=null,dialogueLoadPromise=null,dialogueState=null;
 function trustBand(reputation){const r=Number.isFinite(reputation)?reputation:50;return r<=34?'low':r<=65?'mid':'high';}
 function dialogueSceneId(raceIndex,phase){const b=raceIndex+1;if(b<1||b>8||!['pre','win','lose'].includes(phase))return null;return 'race0'+b+'_'+phase;}
@@ -815,7 +815,7 @@ function buildMovieScenes(movie){
       });
       el.appendChild(wrap);
     }else if(sc.kind==='rival'){
-      el.appendChild(movieImg(sc.avatar||'avatar-jarvis.webp','movie-rival '+(sc.enter?'enter':'still'),sc.alt||sc.name||''));
+      el.appendChild(movieImg(sc.avatar||'avatar-jarvis.webp?v=61','movie-rival '+(sc.enter?'enter':'still'),sc.alt||sc.name||''));
     }else if(sc.kind==='tree'){
       const tree=document.createElement('div');tree.className='movie-tree-wrap';
       tree.innerHTML='<i></i><i></i><i></i>';el.appendChild(tree);

@@ -7,7 +7,7 @@
    "phase": "pre",
    "opponent": "jarvis",
    "name": "ジャービス",
-   "avatar": "avatar-jarvis.webp",
+   "avatar": "avatar-jarvis.webp?v=61",
    "interrupts": [],
    "lines": [
     {
@@ -58,7 +58,7 @@
    "phase": "win",
    "opponent": "jarvis",
    "name": "ジャービス",
-   "avatar": "avatar-jarvis.webp",
+   "avatar": "avatar-jarvis.webp?v=61",
    "interrupts": [],
    "lines": [
     {
@@ -109,7 +109,7 @@
    "phase": "lose",
    "opponent": "jarvis",
    "name": "ジャービス",
-   "avatar": "avatar-jarvis.webp",
+   "avatar": "avatar-jarvis.webp?v=61",
    "interrupts": [],
    "lines": [
     {
@@ -154,7 +154,7 @@
    "phase": "pre",
    "opponent": "kit",
    "name": "キット",
-   "avatar": "avatar-kit.webp",
+   "avatar": "avatar-kit.webp?v=61",
    "interrupts": [],
    "lines": [
     {
@@ -211,7 +211,7 @@
    "phase": "win",
    "opponent": "kit",
    "name": "キット",
-   "avatar": "avatar-kit.webp",
+   "avatar": "avatar-kit.webp?v=61",
    "interrupts": [],
    "lines": [
     {
@@ -262,7 +262,7 @@
    "phase": "lose",
    "opponent": "kit",
    "name": "キット",
-   "avatar": "avatar-kit.webp",
+   "avatar": "avatar-kit.webp?v=61",
    "interrupts": [],
    "lines": [
     {
@@ -313,7 +313,7 @@
    "phase": "pre",
    "opponent": "vision",
    "name": "ビジョン",
-   "avatar": "avatar-vision.webp",
+   "avatar": "avatar-vision.webp?v=61",
    "interrupts": [],
    "lines": [
     {
@@ -370,7 +370,7 @@
    "phase": "win",
    "opponent": "vision",
    "name": "ビジョン",
-   "avatar": "avatar-vision.webp",
+   "avatar": "avatar-vision.webp?v=61",
    "interrupts": [],
    "lines": [
     {
@@ -421,7 +421,7 @@
    "phase": "lose",
    "opponent": "vision",
    "name": "ビジョン",
-   "avatar": "avatar-vision.webp",
+   "avatar": "avatar-vision.webp?v=61",
    "interrupts": [],
    "lines": [
     {
@@ -472,7 +472,7 @@
    "phase": "pre",
    "opponent": "jarvis",
    "name": "ジャービス",
-   "avatar": "avatar-jarvis.webp",
+   "avatar": "avatar-jarvis.webp?v=61",
    "interrupts": [],
    "lines": [
     {
@@ -529,7 +529,7 @@
    "phase": "win",
    "opponent": "jarvis",
    "name": "ジャービス",
-   "avatar": "avatar-jarvis.webp",
+   "avatar": "avatar-jarvis.webp?v=61",
    "interrupts": [],
    "lines": [
     {
@@ -580,7 +580,7 @@
    "phase": "lose",
    "opponent": "jarvis",
    "name": "ジャービス",
-   "avatar": "avatar-jarvis.webp",
+   "avatar": "avatar-jarvis.webp?v=61",
    "interrupts": [],
    "lines": [
     {
@@ -631,7 +631,7 @@
    "phase": "pre",
    "opponent": "kit",
    "name": "キット",
-   "avatar": "avatar-kit.webp",
+   "avatar": "avatar-kit.webp?v=61",
    "interrupts": [
     {
      "after_line": "l4",
@@ -717,7 +717,7 @@
    "phase": "win",
    "opponent": "kit",
    "name": "キット",
-   "avatar": "avatar-kit.webp",
+   "avatar": "avatar-kit.webp?v=61",
    "interrupts": [
     {
      "after_line": "l6",
@@ -792,7 +792,7 @@
    "phase": "lose",
    "opponent": "kit",
    "name": "キット",
-   "avatar": "avatar-kit.webp",
+   "avatar": "avatar-kit.webp?v=61",
    "interrupts": [
     {
      "after_line": "l3",
@@ -866,7 +866,7 @@
    "phase": "pre",
    "opponent": "vision",
    "name": "ビジョン",
-   "avatar": "avatar-vision.webp",
+   "avatar": "avatar-vision.webp?v=61",
    "interrupts": [
     {
      "after_line": "l4",
@@ -952,7 +952,7 @@
    "phase": "win",
    "opponent": "vision",
    "name": "ビジョン",
-   "avatar": "avatar-vision.webp",
+   "avatar": "avatar-vision.webp?v=61",
    "interrupts": [
     {
      "after_line": "l6",
@@ -1039,7 +1039,7 @@
    "phase": "lose",
    "opponent": "vision",
    "name": "ビジョン",
-   "avatar": "avatar-vision.webp",
+   "avatar": "avatar-vision.webp?v=61",
    "interrupts": [
     {
      "after_line": "l3",
@@ -1113,7 +1113,7 @@
    "phase": "pre",
    "opponent": "jarvis",
    "name": "ジャービス",
-   "avatar": "avatar-jarvis.webp",
+   "avatar": "avatar-jarvis.webp?v=61",
    "interrupts": [
     {
      "after_line": "l4",
@@ -1210,7 +1210,7 @@
    "phase": "win",
    "opponent": "jarvis",
    "name": "ジャービス",
-   "avatar": "avatar-jarvis.webp",
+   "avatar": "avatar-jarvis.webp?v=61",
    "interrupts": [
     {
      "after_line": "l4",
@@ -1308,7 +1308,7 @@
    "phase": "lose",
    "opponent": "jarvis",
    "name": "ジャービス",
-   "avatar": "avatar-jarvis.webp",
+   "avatar": "avatar-jarvis.webp?v=61",
    "interrupts": [
     {
      "after_line": "l3",
